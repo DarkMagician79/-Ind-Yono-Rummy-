@@ -67,9 +67,9 @@ const td = 'px-3 py-2.5';
 
     <!-- Short header: logo, name, status -->
     <header class="mt-5 flex items-center gap-4">
-      <AppTile id={app.id} name={d.name} size={84} icon={d.icon?.src} eager vt class="logo-glow" />
+      <AppTile id={app.id} name={d.name} alt={`${d.name} app logo`} size={84} icon={d.icon?.src} eager vt class="logo-glow" />
       <div class="min-w-0">
-        <h1 class="text-[1.9rem] leading-tight sm:text-[2.4rem]">{d.name}</h1>
+        <h1 class="text-[1.9rem] leading-tight sm:text-[2.4rem]">{d.name}<span class="mt-1 block font-sans text-base font-normal text-ink-3 sm:text-lg">App download, legality &amp; risks</span></h1>
         <p class="mt-2 flex flex-wrap items-center gap-2 text-sm text-ink-3">
           <StatusBadge status={d.verificationStatus} />
           <a href={`/categories/${category.id}/`} data-nav="profile-category">{category.data.short}</a>
@@ -112,7 +112,7 @@ const td = 'px-3 py-2.5';
 
         <!-- Everything else folds away to keep the page short. -->
         <div class="mt-5">
-          <Panel title="Full details">
+          <Panel title={`${d.name} details`}>
             <dl class="grid gap-3 text-sm">
               <div><dt class="font-semibold text-cream">Distribution</dt><dd class="text-ink-2">{DISTRIBUTION_LABEL[d.distribution]}</dd></div>
               {factRows.map(([label, f]) => (
@@ -133,7 +133,7 @@ const td = 'px-3 py-2.5';
           </Panel>
 
           {d.editorialNotes.length > 0 && (
-            <Panel title="What we found" count={d.editorialNotes.length}>
+            <Panel title={`What we found about ${d.name}`} count={d.editorialNotes.length}>
               <ol class="list-decimal space-y-2 pl-5 text-[0.95rem] text-ink-2">
                 {d.editorialNotes.map((n) => <li>{n}</li>)}
               </ol>
@@ -158,7 +158,7 @@ const td = 'px-3 py-2.5';
             </Panel>
           )}
 
-          <Panel title="Safety tips">
+          <Panel title={`Is ${d.name} safe? Tips before you install`}>
             <ul class="list-disc space-y-1.5 pl-5 text-[0.95rem] text-ink-2">
               <li>APK files from download sites skip Google Play's review and can carry malware that reads SMS one-time passwords.</li>
               <li>Never install an app sent to you as an APK on WhatsApp, Telegram or SMS.</li>

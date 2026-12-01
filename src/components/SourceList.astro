@@ -9,7 +9,9 @@ const hasUnlinked = sources.some((s) => s.kind && UNLINKED.has(s.kind));
 ---
 {sources.length > 0 && (
   <section aria-labelledby="sources-h" class={compact ? "" : "mt-10"}>
-    <h2 id="sources-h" class={compact ? "font-sans text-sm font-semibold text-ink-3" : "text-xl"}>{heading}</h2>
+    {compact
+      ? <h3 id="sources-h" class="font-sans text-sm font-semibold text-ink-3">{heading}</h3>
+      : <h2 id="sources-h" class="text-xl">{heading}</h2>}
     <ol class="mt-3 list-decimal space-y-1.5 pl-5 text-sm text-ink-2">
       {sources.map((s) => (
         <li>

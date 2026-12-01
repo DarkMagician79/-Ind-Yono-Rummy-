@@ -51,20 +51,10 @@ const heroApps = HERO.map((id) => byId[id]).filter((a) => a?.data.icon);
         </dl>
       </div>
 
-      <!-- Phones and tablets: swipe rail -->
-      <div class="lg:hidden" aria-label="Jump to an app" role="region">
-        <div class="rail">
-          {heroApps.map((a, i) => <AppLogoTile app={a} i={i} />)}
-        </div>
-      </div>
-      <!-- Desktop: staggered logo grid with a gentle float -->
-      <div class="hidden lg:block" aria-label="Jump to an app" role="region">
-        <div class="anim-scale-in grid grid-cols-4 gap-3 rounded-2xl border border-emerald-700/20 bg-forest-800/80 p-5 shadow-[0_0_60px_-20px_rgb(61_220_151/0.35)] backdrop-blur">
-          {heroApps.map((a, i) => (
-            <div class={i % 3 === 1 ? 'anim-float' : ''} style={`--i:${i}`}>
-              <AppLogoTile app={a} i={i} size={72} />
-            </div>
-          ))}
+      <!-- One list: swipe rail on phones and tablets, logo grid on desktop. -->
+      <div aria-label="Jump to an app" role="region">
+        <div class="rail lg:grid lg:grid-cols-4 lg:justify-items-center lg:gap-3 lg:overflow-visible lg:rounded-2xl lg:border lg:border-emerald-700/20 lg:bg-forest-800/80 lg:p-5 lg:shadow-[0_0_60px_-20px_rgb(61_220_151/0.35)]">
+          {heroApps.map((a, i) => <AppLogoTile app={a} i={i} size={68} />)}
         </div>
       </div>
     </div>

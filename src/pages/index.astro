@@ -1,0 +1,168 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import AppCard from '@/components/AppCard.astro';
+import AppLogoTile from '@/components/AppLogoTile.astro';
+import LegalNotice from '@/components/LegalNotice.astro';
+import CategoryIcon from '@/components/CategoryIcon.astro';
+import { formatDate } from '@/lib/site';
+
+const apps = await getCollection('apps');
+const cats = await getCollection('categories');
+const guides = (await getCollection('guides', (g) => !g.data.draft)).sort((a, b) => a.data.order - b.data.order);
+const catName = Object.fromEntries(cats.map((c) => [c.id, c.data.short]));
+const counts = Object.fromEntries(cats.map((c) => [c.id, apps.filter((a) => a.data.category.id === c.id).length]));
+const byId = Object.fromEntries(apps.map((a) => [a.id, a]));
+const featured = ['yono-rummy', 'yono-games', '567-slots', '789-jackpots', '101z', 'hi-rummy'].map((id) => byId[id]).filter(Boolean);
+const recent = [...apps].sort((a, b) => b.data.addedOn.localeCompare(a.data.addedOn) || a.data.name.localeCompare(b.data.name)).slice(0, 12);
+const lastChecked = apps.map((a) => a.data.lastChecked).sort().at(-1)!;
+
+// Hero logos: Yono-named apps first, then other well-searched names. Only apps with a logo on file.
+const HERO = ['yono-rummy', 'yono-777', 'yono-vip', 'yono-arcade', 'yono-games', 'jaiho-777', '567-slots', 'spin-gold', 'yono-slots', 'hi-rummy', '101z', 'spin-winner'];
+const heroApps = HERO.map((id) => byId[id]).filter((a) => a?.data.icon);
+---
+<Base
+  title="Yono Rummy & All Yono Apps – Independent Directory"
+  description="Independent directory of Yono Rummy, Yono Games and other Yono apps in India: who publishes them, what is verified, the legal position and the risks."
+>
+  <!-- Hero: text first on phones, logo grid beside it on large screens. -->
+  <section class="relative overflow-hidden border-b border-rule bg-gradient-to-b from-forest-800/60 to-paper">
+    <div aria-hidden="true" class="suit-pattern pointer-events-none absolute inset-0"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-emerald-700/15 blur-3xl"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute -left-24 bottom-0 h-64 w-64 rounded-full bg-amber-500/10 blur-3xl"></div>
+    <div class="wrap relative grid grid-cols-[minmax(0,1fr)] gap-6 pb-6 pt-7 sm:pt-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-center lg:gap-12 lg:pb-12">
+      <div class=”min-w-0”>
+        <p class=”anim-fade eyebrow” style=”--i:0”>Independent app information · India</p>
+        <h1 class=”anim-fade mt-2 text-[1.95rem] leading-[1.15] sm:text-[2.6rem]” style=”--i:0”><span class=”text-gold”>Yono Rummy</span> and the “Yono” apps, checked and sourced</h1>
+        <p class=”anim-fade mt-3 max-w-xl text-ink-2” style=”--i:1”>
+          Who publishes each app, what we could verify, and what we couldn't. Every claim is sourced and dated. Download apps directly from each profile.
+        </p>
+        <div class="anim-fade mt-5 flex flex-wrap gap-2" style="--i:2">
+          <a href="/apps/" class="lift btn btn-primary" data-nav="home-hero">
+            Browse all {apps.length} apps
+            <svg class="nudge" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </a>
+          <a href="/guides/is-yono-rummy-legal-in-india/" class="lift btn btn-quiet" data-nav="home-hero">Is it legal?</a>
+        </div>
+        <dl class="anim-fade mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm" style="--i:3">
+          <div><dt class="sr-only">Apps listed</dt><dd><strong class="count-up font-display text-xl text-cream" data-target={apps.length}>0</strong> <span class="text-ink-3">apps listed</span></dd></div>
+          <div><dt class="sr-only">Categories</dt><dd><strong class="count-up font-display text-xl text-cream" data-target={cats.length}>0</strong> <span class="text-ink-3">categories</span></dd></div>
+          <div><dt class="sr-only">Last checked</dt><dd><span class="text-ink-3">Checked</span> <strong class="text-cream">{formatDate(lastChecked)}</strong></dd></div>
+        </dl>
+      </div>
+
+      <!-- Phones and tablets: swipe rail -->
+      <div class="lg:hidden" aria-label="Jump to an app" role="region">
+        <div class="rail">
+          {heroApps.map((a, i) => <AppLogoTile app={a} i={i} />)}
+        </div>
+      </div>
+      <!-- Desktop: staggered logo grid with a gentle float -->
+      <div class="hidden lg:block" aria-label="Jump to an app" role="region">
+        <div class="anim-scale-in grid grid-cols-4 gap-3 rounded-2xl border border-emerald-700/20 bg-forest-800/80 p-5 shadow-[0_0_60px_-20px_rgb(61_220_151/0.35)] backdrop-blur">
+          {heroApps.map((a, i) => (
+            <div class={i % 3 === 1 ? 'anim-float' : ''} style={`--i:${i}`}>
+              <AppLogoTile app={a} i={i} size={72} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap mt-8">
+    <section aria-labelledby="cat-h">
+      <div class="flex items-baseline justify-between gap-4">
+        <h2 id="cat-h" class="text-2xl">Browse by category</h2>
+        <a href="/categories/" class="text-sm" data-nav="home">All categories</a>
+      </div>
+      <ul class="stagger mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+        {cats.map((c, i) => (
+          <li style={`--i:${i}`}>
+            <a href={`/categories/${c.id}/`} data-nav="home-category" data-cat-select={c.id}
+              class="lift group flex min-h-16 items-center gap-3 rounded-lg border border-rule bg-white px-3 py-2 text-cream no-underline hover:border-emerald-600/70">
+              <span class="grow-logo grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">
+                <CategoryIcon id={c.id} size={26} />
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="block font-semibold leading-tight">{c.data.short}</span>
+                <span class="text-xs tabular-nums text-ink-3">{counts[c.id]} apps</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <div class="reveal mt-8"><LegalNotice compact /></div>
+
+    <section aria-labelledby="feat-h" class="mt-10">
+      <h2 id="feat-h" class="text-2xl">In-depth profiles</h2>
+      <ul class="stagger mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        {featured.map((a) => <AppCard app={a} categoryName={catName[a.data.category.id]} />)}
+      </ul>
+    </section>
+
+    <section aria-labelledby="recent-h" class="reveal mt-10">
+      <div class="flex items-baseline justify-between gap-4">
+        <h2 id="recent-h" class="text-2xl">Recently added</h2>
+        <a href="/apps/recent/" class="text-sm" data-nav="home">See all</a>
+      </div>
+      <div class="rail mt-3" role="region" aria-labelledby="recent-h">
+        {recent.map((a, i) => <AppLogoTile app={a} i={i} size={60} anim="none" nav="home-recent" />)}
+      </div>
+    </section>
+
+    <section aria-labelledby="guides-h" class="mt-10">
+      <h2 id="guides-h" class="text-2xl">Guides</h2>
+      <ul class="stagger mt-4 grid gap-2 lg:grid-cols-2">
+        {guides.map((g, i) => (
+          <li style={`--i:${i}`}>
+            <a href={`/guides/${g.id}/`} data-nav="home-guide" class="lift group flex items-start gap-3 rounded-lg border border-rule bg-white px-4 py-3.5 no-underline hover:border-emerald-600/70">
+              <span class="min-w-0 flex-1">
+                <span class="block font-display text-lg leading-snug text-cream group-hover:text-emerald-700">{g.data.title}</span>
+              </span>
+              <svg class="nudge mt-1.5 shrink-0 text-ink-3 group-hover:text-emerald-700" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Number counter animation
+    document.querySelectorAll<HTMLElement>('.count-up').forEach((el) => {
+      const target = parseInt(el.dataset.target || '0', 10);
+      if (!target || reduced) { el.textContent = String(target); return; }
+      const duration = 1200;
+      const start = performance.now();
+      const step = (now: number) => {
+        const t = Math.min((now - start) / duration, 1);
+        const ease = 1 - Math.pow(1 - t, 3);
+        el.textContent = String(Math.round(ease * target));
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+
+    // Staggered children: animate items when their container scrolls into view
+    if (!reduced) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          io.unobserve(e.target);
+          const kids = e.target.children;
+          for (let i = 0; i < kids.length; i++) {
+            const child = kids[i] as HTMLElement;
+            child.style.setProperty('--i', String(i));
+            child.classList.add('anim-bounce');
+          }
+        });
+      }, { threshold: 0.15 });
+      document.querySelectorAll('.stagger').forEach((el) => io.observe(el));
+    }
+  </script>
+</Base>

@@ -1,0 +1,18 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+.DS_Store
+.playwright-mcp/
+.lighthouse/
+dist-gtm/
+
+# Screenshots and dev artifacts
+*.png
+!public/**/*.png
+!LOGO-INDIYONO-RUMMY.png
+
+# Source icon assets (processed copies are in public/icons/)
+WEBP YONO LOGO/

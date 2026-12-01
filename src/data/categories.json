@@ -1,0 +1,7 @@
+[
+  { "id": "rummy", "name": "Rummy apps", "short": "Rummy", "description": "Apps listed under rummy names. Some use 13-card Indian Rummy rules, while others use three-card games under a rummy name. Each profile records what we could confirm." },
+  { "id": "teen-patti", "name": "Teen Patti apps", "short": "Teen Patti", "description": "Three-card games based on Teen Patti (Indian poker). Several well-known Teen Patti titles on Google Play state they use virtual chips only. Under the 2025 Act, playing online for money stakes is an online money game, whatever the card game." },
+  { "id": "slots", "name": "Slots and 777 apps", "short": "Slots & 777", "description": "Slot-machine and spin apps, often using \"777\" or \"Spin\" in the name. Outcomes are determined by chance." },
+  { "id": "arcade-bingo", "name": "Arcade and bingo apps", "short": "Arcade & Bingo", "description": "Apps listed as arcade, bingo or jackpot collections, including fishing-style and crash games." },
+  { "id": "multi-game", "name": "Multi-game apps", "short": "Multi-game", "description": "Apps listed as bundling several game types, or names used as umbrella labels for the wider \"Yono\" family." }
+]

@@ -1,0 +1,23 @@
+---
+// Compact vertical tile (logo + name) for swipe rails and logo grids.
+import AppTile from './AppTile.astro';
+interface Props {
+  app: { id: string; data: { name: string; icon?: { src: string }; downloadUrl?: string } };
+  i?: number;
+  size?: number;
+  anim?: 'pop' | 'none';
+  nav?: string;
+}
+const { app, i = 0, size = 64, anim = 'pop', nav = 'home-rail' } = Astro.props;
+---
+<a href={`/${app.id}/`} data-nav={nav}
+  class:list={['group relative flex w-[84px] flex-col items-center gap-1.5 rounded-xl p-1.5 text-center no-underline', anim === 'pop' && 'anim-pop']}
+  style={`--i:${i}`}>
+  <AppTile id={app.id} name={app.data.name} size={size} icon={app.data.icon?.src} eager={i < 6} class={anim === 'pop' ? 'grow-logo logo-glow glow-pulse' : 'grow-logo logo-glow'} />
+  {app.data.downloadUrl && (
+    <span class="absolute right-0.5 top-0.5 grid h-5 w-5 place-items-center rounded-full bg-emerald-700 text-white shadow-sm" aria-label="Download available">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    </span>
+  )}
+  <span class="line-clamp-2 text-[0.78rem] font-semibold leading-tight text-cream group-hover:text-emerald-700">{app.data.name}</span>
+</a>

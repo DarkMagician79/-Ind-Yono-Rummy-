@@ -1,0 +1,93 @@
+---
+// Answers the search intent behind each profile's approved metadata: the phrases people actually search
+// (Google Autocomplete India, 1 Dec 2026), plus short topic sections chosen per app in scripts/apply-seo-*.mjs.
+import AppCard from './AppCard.astro';
+import Panel from './Panel.astro';
+import { getCollection } from 'astro:content';
+
+interface Props {
+  name: string;
+  seo: { searchPhrases: string[]; topics: string[]; related: string[]; note?: string };
+}
+const { name, seo } = Astro.props;
+const all = await getCollection('apps');
+const cats = await getCollection('categories');
+const catName = Object.fromEntries(cats.map((c) => [c.id, c.data.short]));
+const related = seo.related.map((id) => all.find((a) => a.id === id)).filter((a): a is NonNullable<typeof a> => !!a);
+
+const TOPICS: Record<string, { h: string; body: string; link?: { href: string; text: string } }> = {
+  'old-apk': {
+    h: 'Old and "latest version" APK files',
+    body: `Searches for old or latest versions of ${name} usually lead to APK mirror sites. A file from these sites may be outdated, repackaged or altered, and you cannot confirm who built it. Old versions also miss security fixes. Check the publisher before installing anything, or don't install it at all.`,
+    link: { href: '/guides/yono-apk-safety-checklist/', text: 'APK safety checklist' },
+  },
+  'login-safety': {
+    h: 'Login and account safety',
+    body: `Searches for a ${name} login or password often lead to pages that ask for phone numbers, OTPs or UPI details. Never share an OTP or UPI PIN with an app, a website or a "support agent", and never log in with a password someone else has shared.`,
+  },
+  'promo-codes': {
+    h: 'Codes, rewards and giveaways',
+    body: `Searches pair ${name} with codes, rewards or giveaways. We do not publish codes. Code and giveaway pages are a common route to fake apps: they often ask you to deposit money or install a different APK to "unlock" a reward. A reward that needs a payment first is a red flag.`,
+  },
+  'modded-apk': {
+    h: '"Mod" versions',
+    body: `A "mod" APK of ${name} has been altered by someone other than the publisher. Modified files are a common way to deliver malware that reads SMS messages, including bank OTPs.`,
+    link: { href: '/guides/yono-apk-safety-checklist/', text: 'APK safety checklist' },
+  },
+  'telegram-links': {
+    h: 'APK links shared on Telegram',
+    body: `Links to ${name} are often passed around in Telegram channels. Anyone can post a file there, and channels can change hands, so a link that worked for someone else is no evidence that the file is genuine.`,
+  },
+  'withdrawal-help': {
+    h: 'Withdrawal problems',
+    body: `If money you deposited in ${name} or a similar app is stuck, call 1930 (National Cyber Crime Helpline) as soon as possible. Do not pay any "processing fee" to release a withdrawal.`,
+  },
+  'sbi-confusion': {
+    h: 'Not SBI YONO',
+    body: `${name} has no known connection to YONO, State Bank of India's banking app. Searches often mix the two up.`,
+    link: { href: '/guides/yono-rummy-vs-sbi-yono/', text: 'Yono apps vs YONO by SBI' },
+  },
+  'rummy-rules': {
+    h: 'Looking for rummy rules?',
+    body: 'Some apps with "Rummy" in the name use three-card Teen Patti rules instead. Our guide explains how 13-card Indian Rummy and Teen Patti differ.',
+    link: { href: '/guides/rummy-vs-teen-patti/', text: 'Rummy vs Teen Patti' },
+  },
+  directory: {
+    h: 'Every Yono app in one place',
+    body: 'Our directory lists every app name in the Yono family that we have seen on public sources, with its verification status.',
+    link: { href: '/apps/', text: 'Browse the A–Z directory' },
+  },
+};
+const topics = seo.topics.map((t) => TOPICS[t]).filter(Boolean);
+---
+{seo.note && (
+  <p class="mt-3 rounded-xl border border-rule bg-white px-4 py-3 text-sm text-ink-2"><strong class="text-cream">Which {name}?</strong> {seo.note}</p>
+)}
+
+{(seo.searchPhrases.length > 0 || topics.length > 0) && (
+  <Panel title="What people search for">
+    {seo.searchPhrases.length > 0 && (
+      <>
+        <ul class="flex flex-wrap gap-1.5">
+          {seo.searchPhrases.map((s) => <li class="rounded-full border border-rule px-3 py-1 text-sm text-ink-2">{s}</li>)}
+        </ul>
+        <p class="mt-2 text-xs text-ink-3">Google search suggestions for India, 1 December 2026. We do not provide APK files, download links, codes or login access.</p>
+      </>
+    )}
+    {topics.map((t) => (
+      <div class="mt-4">
+        <h3 class="font-sans text-sm font-semibold text-cream">{t.h}</h3>
+        <p class="mt-1 text-sm text-ink-2">{t.body}{t.link && <> <a href={t.link.href}>{t.link.text}</a></>}</p>
+      </div>
+    ))}
+  </Panel>
+)}
+
+{related.length > 0 && (
+  <Panel title="Similar names" count={related.length}>
+    <p class="text-xs text-ink-3">Easily confused with {name}. A shared word in the name does not mean a shared publisher.</p>
+    <ul class="mt-3 grid gap-2 sm:grid-cols-2">
+      {related.map((a) => <AppCard app={a} categoryName={catName[a.data.category.id]} />)}
+    </ul>
+  </Panel>
+)}

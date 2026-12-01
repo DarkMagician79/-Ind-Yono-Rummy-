@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AppCard from '@/components/AppCard.astro';
+import { formatDate } from '@/lib/site';
+const apps = (await getCollection('apps')).sort((a, b) => b.data.addedOn.localeCompare(a.data.addedOn) || a.data.name.localeCompare(b.data.name));
+const cats = await getCollection('categories');
+const catName = Object.fromEntries(cats.map((c) => [c.id, c.data.short]));
+const groups = Map.groupBy(apps, (a) => a.data.addedOn);
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'All apps', href: '/apps/' }, { name: 'Recently added', href: '/apps/recent/' }];
+---
+<!-- Utility view of the same entries as /apps/: noindex to avoid a duplicate listing page. -->
+<Base title="Recently Added Yono Apps" description="Apps most recently added to the IndYonoRummy directory, grouped by the date they were added, each with its verification status." index={false}>
+  <div class="wrap pt-6">
+    <Breadcrumbs crumbs={crumbs} />
+    <h1 class="mt-3 text-[1.8rem] sm:text-[2.2rem]">Recently added</h1>
+    {[...groups].map(([date, list]) => (
+      <section class="mt-6">
+        <h2 class="font-sans text-base font-semibold text-ink-2"><time datetime={date}>{formatDate(date)}</time> · {list.length} added</h2>
+        <ul class="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{list.map((a) => <AppCard app={a} categoryName={catName[a.data.category.id]} />)}</ul>
+      </section>
+    ))}
+  </div>
+</Base>

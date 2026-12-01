@@ -1,0 +1,26 @@
+---
+import Page from '@/layouts/Page.astro';
+import { SITE } from '@/lib/site';
+---
+<Page title="About IndYonoRummy" description="Who runs IndYonoRummy, why this independent directory of Yono apps exists, how it is funded, and what it will never do." updated="2026-12-01">
+  <p>IndYonoRummy is an <strong>independent information directory</strong> about the many Android apps sold under names like <em>Yono Rummy</em>, <em>Yono Games</em> and <em>Yono 777</em>. We started it because searches for these names in India return mostly APK download mirrors and copied promotional text, with little sign of who makes the apps, whether they are legal, or what happens to people's money.</p>
+  <h2>What we do</h2>
+  <ul>
+    <li>List app names that appear on public sources, and cite where each one was seen.</li>
+    <li>Check facts such as developer, package name and store listings against official sources, and record the date of each check.</li>
+    <li>Label everything we could not confirm as <strong>unverified</strong>, rather than guessing.</li>
+    <li>Explain the law and the risks in plain language.</li>
+  </ul>
+  <h2>What we never do</h2>
+  <ul>
+    <li>Publish referral codes, bonus offers or "earning" claims.</li>
+    <li>Accept payment, affiliate commission or free credit from any app operator.</li>
+    <li>Publish ratings or reviews we did not produce ourselves.</li>
+  </ul>
+  <h2>Who writes this</h2>
+  <p>Content is published by the <strong>IndYonoRummy Editorial Desk</strong> and follows our <a href="/editorial-policy/">editorial policy</a> and <a href="/verification-policy/">verification policy</a>. Research is assisted by software tools, including AI. Every factual claim is checked against a cited source before publication, and the cited source takes precedence over any tool.</p>
+  <h2>Not affiliated</h2>
+  <p>We are not affiliated with State Bank of India, YONO by SBI, any app developer, Google or any government body. "YONO" is a trademark of State Bank of India.</p>
+  <h2>Contact</h2>
+  <p>Corrections, developer submissions and press: <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>, or see <a href="/contact/">Contact us</a>.</p>
+</Page>

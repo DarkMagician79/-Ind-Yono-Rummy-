@@ -1,0 +1,157 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import AppCard from '@/components/AppCard.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import LegalNotice from '@/components/LegalNotice.astro';
+import { breadcrumbLd } from '@/lib/schema';
+
+const apps = (await getCollection('apps')).sort((a, b) => a.data.name.localeCompare(b.data.name, 'en'));
+const cats = await getCollection('categories');
+const catName = Object.fromEntries(cats.map((c) => [c.id, c.data.short]));
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'All apps', href: '/apps/' }];
+const indexed = apps.filter((a) => a.data.indexable);
+const index = apps.map((a) => ({ id: a.id, name: a.data.name, aliases: a.data.aliases, cat: catName[a.data.category.id] }));
+const itemList = {
+  '@type': 'ItemList',
+  name: 'All Yono apps listed on IndYonoRummy',
+  // Only reviewed (indexable) profiles are listed in structured data.
+  numberOfItems: indexed.length,
+  itemListElement: indexed.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: a.data.name, url: `https://indyonorummy.com/${a.id}/` })),
+};
+---
+<Base
+  title="All Yono Apps List: Rummy, Teen Patti, Slots (A–Z)"
+  description={`Searchable A–Z list of ${apps.length} Yono apps named on third-party lists, including Yono Rummy, Yono Games and Yono 777. Each entry shows its verification status and sources.`}
+  jsonLd={[breadcrumbLd(crumbs), itemList]}
+>
+  <div class="wrap pt-6">
+    <Breadcrumbs crumbs={crumbs} />
+    <h1 class="mt-3 text-[1.8rem] sm:text-[2.2rem]">All Yono apps</h1>
+    <p class="mt-2 max-w-2xl text-ink-2">
+      Every app name we have seen on public “Yono” app lists, from A to Z. If a profile is marked <strong>Unverified</strong>, all we have confirmed is that the name appears on those lists.
+    </p>
+
+    <div class="mt-6 grid gap-8 lg:grid-cols-[1fr_300px]">
+      <div class="min-w-0">
+        <div class="sticky top-0 z-10 -mx-4 border-b border-rule bg-paper/95 px-4 pb-3 pt-2 backdrop-blur sm:mx-0 sm:px-0">
+          <label for="dir-q" class="sr-only">Filter apps by name</label>
+          <input id="dir-q" type="search" autocomplete="off" placeholder="Filter by name…"
+            class="min-h-11 w-full rounded-md border border-rule bg-white px-3 focus:border-emerald-600 focus:outline-none" />
+          <div class="mt-2.5 flex items-center gap-2">
+            <div class="-mx-1 flex min-w-0 flex-1 gap-1.5 overflow-x-auto px-1 pb-1" role="group" aria-label="Filter by category">
+              <button type="button" class="chip shrink-0" data-cat="" aria-pressed="true">All</button>
+              {cats.map((c) => <button type="button" class="chip shrink-0" data-cat={c.id} aria-pressed="false">{c.data.short}</button>)}
+            </div>
+            <label for="dir-sort" class="sr-only">Sort</label>
+            <select id="dir-sort" class="min-h-9 shrink-0 rounded-md border border-rule bg-white px-2 text-sm">
+              <option value="relevance" hidden>Best match</option>
+              <option value="az">A–Z</option>
+              <option value="za">Z–A</option>
+              <option value="recent">Recently added</option>
+            </select>
+          </div>
+          <p id="dir-count" class="mt-1.5 text-sm text-ink-3" aria-live="polite">{apps.length} apps</p>
+          <noscript><p class="mt-1 text-sm text-amber-700">Search and filters need JavaScript. All {apps.length} apps are listed below from A to Z.</p></noscript>
+        </div>
+
+        <ul id="dir-list" class="mt-4 grid gap-2 sm:grid-cols-2">
+          {apps.map((a) => <AppCard app={a} categoryName={catName[a.data.category.id]} vt />)}
+        </ul>
+        <p id="dir-empty" hidden class="mt-6 rounded-md border border-dashed border-rule p-6 text-center text-ink-2">
+          No app matches. We list only names we have seen on public sources. If an app is missing, <a href="/contact/">tell us where you saw it</a>.
+        </p>
+      </div>
+      <aside class="space-y-5">
+        <LegalNotice compact />
+        <section class="card p-4 text-sm">
+          <h2 class="font-sans text-base font-semibold">Get the App</h2>
+          <p class="mt-2 text-ink-2">Most apps now have a "Get the App" download button on their profile page. Tap any app to visit its profile and download directly. Sideloaded APKs carry malware risk — check our <a href="/guides/yono-apk-safety-checklist/">APK safety checklist</a> before installing.</p>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <script type="application/json" id="app-index" set:html={JSON.stringify(index).replace(/</g, '\\u003c')} />
+  <script>
+    const w = window as any;
+    const list = document.getElementById('dir-list')!;
+    const items = [...list.querySelectorAll<HTMLLIElement>('.app-item')];
+    const q = document.getElementById('dir-q') as HTMLInputElement;
+    const sort = document.getElementById('dir-sort') as HTMLSelectElement;
+    const relevanceOpt = sort.querySelector('option[value="relevance"]') as HTMLOptionElement;
+    const count = document.getElementById('dir-count')!;
+    const empty = document.getElementById('dir-empty')!;
+    const chips = [...document.querySelectorAll<HTMLButtonElement>('button[data-cat]')];
+    const validCats = new Set(chips.map((b) => b.dataset.cat));
+    const SORTS = ['relevance', 'az', 'za', 'recent'];
+    const params = new URLSearchParams(location.search);
+    let cat = validCats.has(params.get('cat') ?? '') ? params.get('cat')! : '';
+    let fuse: any = null;
+    let trackTimer: number | undefined;
+    let lastTerm = '';
+
+    async function getFuse() {
+      if (fuse) return fuse;
+      const { default: Fuse } = await import('fuse.js');
+      const data = JSON.parse(document.getElementById('app-index')!.textContent!);
+      fuse = new Fuse(data, { keys: [{ name: 'name', weight: 3 }, 'aliases', 'cat'], threshold: 0.34, ignoreLocation: true });
+      return fuse;
+    }
+
+    async function apply() {
+      const term = q.value.trim();
+      // "Best match" is only offered while searching; default to it when a search starts.
+      relevanceOpt.hidden = !term;
+      if (term && !lastTerm && sort.value === 'az') sort.value = 'relevance';
+      if (!term && sort.value === 'relevance') sort.value = 'az';
+      lastTerm = term;
+
+      let rank: Map<string, number> | null = null;
+      if (term) rank = new Map((await getFuse()).search(term).map((r: any, i: number) => [r.item.id, i]));
+      const visible = items.filter((li) => (!cat || li.dataset.cat === cat) && (!rank || rank.has(li.dataset.id!)));
+      const show = new Set(visible);
+      items.forEach((li) => (li.hidden = !show.has(li)));
+
+      const byName = (a: HTMLElement, b: HTMLElement) => a.dataset.name!.localeCompare(b.dataset.name!);
+      const cmp: Record<string, (a: HTMLElement, b: HTMLElement) => number> = {
+        relevance: (a, b) => rank!.get(a.dataset.id!)! - rank!.get(b.dataset.id!)!,
+        az: byName,
+        za: (a, b) => byName(b, a),
+        recent: (a, b) => b.dataset.added!.localeCompare(a.dataset.added!) || byName(a, b),
+      };
+      [...visible].sort(cmp[sort.value] ?? byName).forEach((li) => list.appendChild(li));
+      items.filter((li) => li.hidden).forEach((li) => list.appendChild(li));
+
+      count.textContent = `${visible.length} ${visible.length === 1 ? 'app' : 'apps'}${term ? ` matching “${term}”` : ''}`;
+      empty.hidden = visible.length > 0;
+      chips.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === cat)));
+
+      const url = new URL(location.href);
+      term ? url.searchParams.set('q', term) : url.searchParams.delete('q');
+      cat ? url.searchParams.set('cat', cat) : url.searchParams.delete('cat');
+      sort.value !== 'az' && sort.value !== 'relevance' ? url.searchParams.set('sort', sort.value) : url.searchParams.delete('sort');
+      history.replaceState(null, '', url);
+
+      if (term) {
+        clearTimeout(trackTimer);
+        trackTimer = window.setTimeout(() => w.iyr?.track('directory_search', { search_term: term.slice(0, 60), results_count: visible.length }), 900);
+      }
+    }
+
+    q.value = params.get('q') ?? '';
+    const s0 = params.get('sort') ?? '';
+    sort.value = SORTS.includes(s0) && s0 !== 'relevance' ? s0 : 'az';
+    q.addEventListener('input', apply);
+    q.addEventListener('focus', getFuse, { once: true });
+    sort.addEventListener('change', apply);
+    chips.forEach((b) => b.addEventListener('click', () => {
+      cat = b.dataset.cat ?? '';
+      w.iyr?.track('category_select', { category: cat || 'all', location: 'directory' });
+      apply();
+    }));
+    // Always run once so the UI matches the URL (also after back/forward cache restores).
+    apply();
+    window.addEventListener('pageshow', (e) => { if ((e as PageTransitionEvent).persisted) apply(); });
+  </script>
+</Base>

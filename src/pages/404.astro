@@ -1,0 +1,16 @@
+---
+import Base from '@/layouts/Base.astro';
+---
+<Base title="Page not found" description="The page you were looking for does not exist on IndYonoRummy." index={false}>
+  <div class="wrap py-16 text-center">
+    <p class="eyebrow">404</p>
+    <h1 class="mt-2 text-3xl">We couldn't find that page</h1>
+    <p class="mx-auto mt-3 max-w-md text-ink-2">The app or guide may have been renamed. Try searching the directory.</p>
+    <form action="/apps/" method="get" class="mx-auto mt-6 flex max-w-md gap-2" role="search">
+      <label for="nf-q" class="sr-only">Search apps</label>
+      <input id="nf-q" name="q" type="search" class="min-h-11 flex-1 rounded-md border border-rule bg-white px-3" placeholder="App name" />
+      <button class="btn btn-primary">Search</button>
+    </form>
+    <p class="mt-6"><a href="/">Back to home</a></p>
+  </div>
+</Base>

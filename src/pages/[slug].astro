@@ -1,0 +1,205 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import AppTile from '@/components/AppTile.astro';
+import AppCard from '@/components/AppCard.astro';
+import StatusBadge from '@/components/StatusBadge.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import LegalNotice from '@/components/LegalNotice.astro';
+import SourceList from '@/components/SourceList.astro';
+import AppSearchContext from '@/components/AppSearchContext.astro';
+import Panel from '@/components/Panel.astro';
+import { appProfileLd, breadcrumbLd } from '@/lib/schema';
+import { DISTRIBUTION_LABEL, REAL_MONEY_LABEL } from '@/lib/text';
+import { formatDate } from '@/lib/site';
+
+export async function getStaticPaths() {
+  const apps = await getCollection('apps');
+  return apps.map((app) => ({ params: { slug: app.id }, props: { app } }));
+}
+
+const { app } = Astro.props;
+const d = app.data;
+const category = (await getEntry(d.category))!;
+const all = await getCollection('apps');
+const cats = await getCollection('categories');
+const catName = Object.fromEntries(cats.map((c) => [c.id, c.data.short]));
+
+// Related: same category first (reviewed profiles first), then fill from other reviewed profiles.
+const sameCat = all.filter((a) => a.id !== app.id && a.data.category.id === d.category.id)
+  .sort((a, b) => Number(b.data.indexable) - Number(a.data.indexable) || a.data.name.localeCompare(b.data.name));
+const reviewedElsewhere = all.filter((a) => a.id !== app.id && a.data.indexable && a.data.category.id !== d.category.id);
+const related = [...reviewedElsewhere, ...sameCat].slice(0, 6);
+
+const guides = await getCollection('guides', (g) => !g.data.draft && g.data.relatedApps.some((r) => r.id === app.id));
+const href = `/${app.id}/`;
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'All apps', href: '/apps/' },
+  { name: category.data.short, href: `/categories/${category.id}/` },
+  { name: d.name, href },
+];
+const factRows = [
+  ['Developer', d.facts.developer],
+  ['Package name', d.facts.packageName],
+  ['Version', d.facts.version],
+  ['Android requirement', d.facts.androidRequirement],
+] as const;
+const factText = (f: { value: string | null; status: string }) => (f.status === 'unverified' ? 'Not verified' : f.value);
+
+// Approved per-app metadata (data/apps.json → seo). The fallback only applies to new entries without approved metadata yet.
+const title = d.seo?.title ?? `${d.name} App: Publisher, Sources & Verification Status`;
+const description = d.seo?.description ??
+  `What is known about ${d.name}: who publishes it, where it is distributed and which details are verified, with sources. Last checked ${formatDate(d.lastChecked)}.`;
+const th = 'w-[38%] bg-paper-2/60 px-3 py-2.5 align-top text-sm font-semibold text-ink-2';
+const td = 'px-3 py-2.5';
+---
+<Base
+  title={title}
+  brandSuffix={!d.seo}
+  description={description}
+  index={d.indexable}
+  jsonLd={[breadcrumbLd(crumbs), appProfileLd({ name: d.name, description: d.description, href, lastChecked: d.lastChecked, storeListings: d.storeListings })]}
+  viewEvent={{ event: 'app_profile_view', app_id: app.id, app_category: category.id, verification_status: d.verificationStatus }}
+>
+  <article class="wrap pt-5">
+    <Breadcrumbs crumbs={crumbs} />
+
+    <!-- Short header: logo, name, status -->
+    <header class="mt-5 flex items-center gap-4">
+      <AppTile id={app.id} name={d.name} size={84} icon={d.icon?.src} eager vt class="logo-glow" />
+      <div class="min-w-0">
+        <h1 class="text-[1.9rem] leading-tight sm:text-[2.4rem]">{d.name}</h1>
+        <p class="mt-2 flex flex-wrap items-center gap-2 text-sm text-ink-3">
+          <StatusBadge status={d.verificationStatus} />
+          <a href={`/categories/${category.id}/`} data-nav="profile-category">{category.data.short}</a>
+        </p>
+      </div>
+    </header>
+
+    {d.downloadUrl && (
+      <div class="dl-cta mt-5 rounded-xl border border-emerald-700/30 bg-emerald-50 p-4">
+        <div class="flex items-center gap-4">
+          <div class="min-w-0 flex-1">
+            <p class="text-sm font-semibold text-emerald-700">Download available</p>
+            <p class="mt-0.5 text-xs text-ink-3">Get {d.name} directly — tap the button to start.</p>
+          </div>
+          <a href={d.downloadUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary shrink-0 inline-flex items-center gap-2 !text-base" data-nav="get-app">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Get the App
+          </a>
+        </div>
+      </div>
+    )}
+
+    <div class="mt-6 grid gap-8 lg:grid-cols-[1fr_300px]">
+      <div class="min-w-0">
+        <p class="text-[1.05rem] leading-relaxed text-ink-2">{d.description}</p>
+
+        <!-- Key facts: values only; the full table with notes is in "Full details" below. -->
+        <div class="mt-5 overflow-hidden rounded-xl border border-rule bg-white">
+          <table class="w-full text-left text-[0.95rem]">
+            <caption class="sr-only">Key facts about {d.name}</caption>
+            <tbody class="divide-y divide-rule">
+              <tr><th scope="row" class={th}>Developer</th><td class={td}>{d.facts.developer.status === 'unverified' ? <span class="text-amber-700">Not verified</span> : d.facts.developer.value}</td></tr>
+              {d.website && <tr><th scope="row" class={th}>Website</th><td class={td}><span class="font-mono text-[0.9rem]">{d.website.finalHost ?? d.website.domain}</span> <span class="text-xs text-ink-3">(not linked)</span></td></tr>}
+              <tr><th scope="row" class={th}>Real money</th><td class={td}>{REAL_MONEY_LABEL[d.realMoney]}</td></tr>
+              <tr><th scope="row" class={th}>SBI / YONO</th><td class={td}>No known link</td></tr>
+              <tr><th scope="row" class={th}>Checked</th><td class={td}><time datetime={d.lastChecked}>{formatDate(d.lastChecked)}</time></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Everything else folds away to keep the page short. -->
+        <div class="mt-5">
+          <Panel title="Full details">
+            <dl class="grid gap-3 text-sm">
+              <div><dt class="font-semibold text-cream">Distribution</dt><dd class="text-ink-2">{DISTRIBUTION_LABEL[d.distribution]}</dd></div>
+              {factRows.map(([label, f]) => (
+                <div><dt class="font-semibold text-cream">{label}</dt>
+                  <dd class="text-ink-2">{f.status === 'site-stated' ? <>{f.value} (as stated on its website)</> : factText(f)}{f.note && <span class="block text-ink-3">{f.note}</span>}</dd></div>
+              ))}
+              {d.website && (
+                <div><dt class="font-semibold text-cream">Website (as found)</dt>
+                  <dd class="text-ink-2"><span class="font-mono">{d.website.domain}</span>{d.website.finalHost && <> → <span class="font-mono">{d.website.finalHost}</span></>}
+                    <span class="block text-ink-3">{d.website.registered && <>Registered {formatDate(d.website.registered)}{d.website.registrar && <> via {d.website.registrar.replace(/\.$/, '')}</>}. </>}Checked {formatDate(d.website.checkedOn)}. Not linked: a site matching the app's name does not show who runs the app.</span></dd></div>
+              )}
+              {d.icon && (
+                <div><dt class="font-semibold text-cream">Logo</dt>
+                  <dd class="text-ink-2">{d.icon.source === 'official-store' ? 'Taken from the official store listing.' : "Supplied to us as this app's logo; not checked against an official store listing."}{d.icon.note && <span class="block text-ink-3">{d.icon.note}</span>}</dd></div>
+              )}
+              <div><dt class="font-semibold text-cream">SBI / YONO affiliation</dt><dd class="text-ink-2">None known. <a href="/guides/yono-rummy-vs-sbi-yono/">Why the names overlap</a></dd></div>
+            </dl>
+          </Panel>
+
+          {d.editorialNotes.length > 0 && (
+            <Panel title="What we found" count={d.editorialNotes.length}>
+              <ol class="list-decimal space-y-2 pl-5 text-[0.95rem] text-ink-2">
+                {d.editorialNotes.map((n) => <li>{n}</li>)}
+              </ol>
+            </Panel>
+          )}
+
+          {d.seo && <AppSearchContext name={d.name} seo={d.seo} />}
+
+          {d.storeListings.length > 0 && (
+            <Panel title="Same-name apps on Google Play" count={d.storeListings.length}>
+              <p class="text-sm text-ink-3">These Google Play apps share the name “{d.name}” but are separate apps from other developers, not the {d.name} app on Yono lists.</p>
+              <div class="mt-3 grid gap-3">
+                {d.storeListings.map((s) => (
+                  <div class="rounded-lg border border-rule p-3 text-sm">
+                    <p class="font-semibold text-cream">{s.title} <span class="font-normal text-ink-3">by {s.developer}</span></p>
+                    <p class="mt-1 text-ink-2"><code class="font-mono">{s.packageName}</code> · {s.category}, {s.contentRating}{s.downloads && <> · {s.downloads} installs</>} · updated {formatDate(s.updatedOn)}</p>
+                    {s.noRealMoneyQuote && <p class="mt-1 italic text-ink-3">“{s.noRealMoneyQuote}”</p>}
+                    <p class="mt-1 text-xs text-ink-3">Checked {formatDate(s.checkedOn)} · <a href={s.url} rel="nofollow noopener noreferrer" target="_blank">View store page</a></p>
+                  </div>
+                ))}
+              </div>
+            </Panel>
+          )}
+
+          <Panel title="Safety tips">
+            <ul class="list-disc space-y-1.5 pl-5 text-[0.95rem] text-ink-2">
+              <li>APK files from download sites skip Google Play's review and can carry malware that reads SMS one-time passwords.</li>
+              <li>Never install an app sent to you as an APK on WhatsApp, Telegram or SMS.</li>
+              <li>Under Indian law, apps that take deposits for games of money are prohibited, so deposited money may not be recoverable.</li>
+              <li>If money has already left your account, call <strong>1930</strong>.</li>
+            </ul>
+          </Panel>
+
+          <Panel title="Sources & guides" count={d.sources.length}>
+            {guides.length > 0 && (
+              <ul class="mb-3 space-y-1.5 text-sm">{guides.map((g) => <li><a href={`/guides/${g.id}/`} data-nav="profile-guide">{g.data.title}</a></li>)}</ul>
+            )}
+            <SourceList sources={d.sources} heading="Sources" compact />
+            <p class="mt-3 text-xs text-ink-3">Added {formatDate(d.addedOn)}. <a href={`/contact/?subject=${encodeURIComponent('Correction: ' + d.name)}`}>Send a correction</a></p>
+          </Panel>
+        </div>
+      </div>
+
+      <aside class="space-y-5">
+        <LegalNotice compact />
+        <section aria-labelledby="rel-h">
+          <h2 id="rel-h" class="font-sans text-base font-semibold">Related apps</h2>
+          <ul class="mt-3 grid gap-2">
+            {related.map((a) => <AppCard app={a} categoryName={catName[a.data.category.id]} />)}
+          </ul>
+          <p class="mt-3 text-sm"><a href={`/categories/${category.id}/`}>All {category.data.name.toLowerCase()}</a></p>
+        </section>
+      </aside>
+    </div>
+  </article>
+
+  {d.downloadUrl && (
+    <div class="sticky-dl fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-20 border-t border-emerald-700/30 bg-forest-900/95 px-4 py-2.5 backdrop-blur md:bottom-0 lg:hidden">
+      <div class="flex items-center gap-3">
+        <AppTile id={app.id} name={d.name} size={36} icon={d.icon?.src} />
+        <span class="min-w-0 flex-1 truncate text-sm font-semibold text-cream">{d.name}</span>
+        <a href={d.downloadUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary shrink-0 !min-h-9 !px-4 !text-sm" data-nav="get-app-sticky">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Get App
+        </a>
+      </div>
+    </div>
+  )}
+</Base>

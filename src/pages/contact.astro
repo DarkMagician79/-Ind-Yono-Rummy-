@@ -1,0 +1,24 @@
+---
+import Page from '@/layouts/Page.astro';
+import { SITE } from '@/lib/site';
+const mail = SITE.contactEmail;
+---
+<Page title="Contact Us" description="Contact IndYonoRummy for corrections, developer verification requests or press enquiries. We cannot help with deposits or withdrawals in any app." updated="2026-12-01">
+  <p><strong>We are not customer support for any app.</strong> We cannot help with deposits, withdrawals or accounts. If you have lost money, call <strong>1930</strong> or report at <a href="https://cybercrime.gov.in/" rel="noopener">cybercrime.gov.in</a>.</p>
+  <h2>Write to us</h2>
+  <p>Email <a id="mail" href={`mailto:${mail}`}>{mail}</a>. Please include:</p>
+  <ul>
+    <li><strong>Corrections:</strong> the page URL, what is wrong, and a link to an official source showing the correct information.</li>
+    <li><strong>Developers:</strong> your Google Play developer page or another official listing, and a contact address on a domain you control. We verify ownership before changing any profile. Being listed is free, and we do not accept payment to change a listing.</li>
+    <li><strong>Missing apps:</strong> the name and the public page where you saw it.</li>
+  </ul>
+  <p>We aim to reply to corrections within 7 working days. We do not publish anything you send without your permission.</p>
+  <script is:inline>
+    // Pre-fill the subject from ?subject= (used by "Send a correction" links).
+    (function () {
+      var s = new URLSearchParams(location.search).get('subject');
+      var a = document.getElementById('mail');
+      if (s && a) a.href += '?subject=' + encodeURIComponent(s.slice(0, 120));
+    })();
+  </script>
+</Page>

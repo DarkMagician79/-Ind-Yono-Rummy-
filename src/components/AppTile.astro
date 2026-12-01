@@ -1,0 +1,15 @@
+---
+import { monogram, tileColor } from '@/lib/text';
+// Shows the app's logo when one is on file (data/apps.json → icon), otherwise an original monogram tile.
+// Decorative: the app name is always printed next to it.
+// `vt` sets a view-transition name so the logo glides between a list and the profile. Use it only where
+// each app appears once on the page (duplicate names cancel the transition).
+interface Props { id: string; name: string; size?: number; icon?: string; eager?: boolean; vt?: boolean; class?: string }
+const { id, name, size = 48, icon, eager = false, vt = false, class: extra = '' } = Astro.props;
+const vtStyle = vt ? `view-transition-name:app-${id};` : '';
+---
+{icon
+  ? <img src={icon} alt="" width={size} height={size} loading={eager ? 'eager' : 'lazy'} decoding="async"
+      class={`shrink-0 rounded-[22%] bg-forest-900 ring-1 ring-white/10 ${extra}`} style={`width:${size}px;height:${size}px;${vtStyle}`} />
+  : <span aria-hidden="true" class={`inline-grid shrink-0 place-items-center rounded-[22%] font-display font-bold text-cream ring-1 ring-white/10 ${extra}`}
+      style={`width:${size}px;height:${size}px;background:${tileColor(id)};font-size:${Math.round(size * 0.38)}px;${vtStyle}`}>{monogram(name)}</span>}

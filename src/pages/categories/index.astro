@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import CategoryIcon from '@/components/CategoryIcon.astro';
+import { breadcrumbLd } from '@/lib/schema';
+const cats = await getCollection('categories');
+const apps = await getCollection('apps');
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Categories', href: '/categories/' }];
+---
+<Base title="Yono App Categories: Rummy, Teen Patti, Slots, Arcade" description="Browse Yono apps by type: rummy, Teen Patti, slots and 777, arcade and bingo, and multi-game apps. Each category explains how the games work and what is verified." jsonLd={[breadcrumbLd(crumbs)]}>
+  <div class="wrap pt-6">
+    <Breadcrumbs crumbs={crumbs} />
+    <h1 class="mt-3 text-[1.8rem] sm:text-[2.2rem]">App categories</h1>
+    <p class="mt-2 max-w-2xl text-ink-2">Categories follow how third-party lists group these apps, checked against store descriptions where we have them. A name that says “Rummy” does not always mean rummy rules.</p>
+    <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+      {cats.map((c) => {
+        const n = apps.filter((a) => a.data.category.id === c.id).length;
+        return (
+          <li>
+            <a href={`/categories/${c.id}/`} data-nav="categories" data-cat-select={c.id}
+              class="lift group flex h-full gap-4 rounded-lg border border-rule bg-white p-5 text-ink no-underline hover:border-emerald-600/70">
+              <span class="grow-logo grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">
+                <CategoryIcon id={c.id} size={32} />
+              </span>
+              <span class="min-w-0">
+                <h2 class="text-xl text-cream group-hover:text-emerald-700">{c.data.name}</h2>
+                <span class="mt-0.5 block text-sm text-ink-3">{n} listed</span>
+                <span class="mt-2 block text-ink-2">{c.data.description}</span>
+              </span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</Base>

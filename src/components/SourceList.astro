@@ -1,0 +1,27 @@
+---
+// Sources that are themselves promotional (APK mirrors, "Yono" list sites, search snippets) are cited as
+// plain text, never as links: linking them would facilitate the downloads and bonuses they advertise.
+interface Props { sources: { title: string; url?: string; accessed?: string; kind?: string }[]; heading?: string; compact?: boolean }
+const { sources, heading = 'Sources', compact = false } = Astro.props;
+const UNLINKED = new Set(['apk-mirror', 'third-party-listing', 'search-snippet', 'store-unlinked', 'operator-site']);
+const host = (u: string) => new URL(u).hostname.replace(/^www\./, '');
+const hasUnlinked = sources.some((s) => s.kind && UNLINKED.has(s.kind));
+---
+{sources.length > 0 && (
+  <section aria-labelledby="sources-h" class={compact ? "" : "mt-10"}>
+    <h2 id="sources-h" class={compact ? "font-sans text-sm font-semibold text-ink-3" : "text-xl"}>{heading}</h2>
+    <ol class="mt-3 list-decimal space-y-1.5 pl-5 text-sm text-ink-2">
+      {sources.map((s) => (
+        <li>
+          {!s.url
+            ? <span>{s.title}</span>
+            : s.kind && UNLINKED.has(s.kind)
+            ? <span>{s.title} <span class="text-ink-3">({host(s.url)}, not linked)</span></span>
+            : <a href={s.url} rel="nofollow noopener noreferrer" target="_blank">{s.title}</a>}
+          {s.accessed && <span class="text-ink-3">: accessed {s.accessed}</span>}
+        </li>
+      ))}
+    </ol>
+    {hasUnlinked && <p class="mt-2 text-xs text-ink-3">Sources marked "not linked" promote APK downloads, referral codes or bonuses. We cite them to show where a name or claim appears, but we do not link to them.</p>}
+  </section>
+)}

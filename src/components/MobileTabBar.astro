@@ -1,0 +1,32 @@
+---
+// Bottom tab bar for phones: the four main destinations within thumb reach. Hidden from md up,
+// where the header navigation is visible.
+import { getCollection } from 'astro:content';
+const path = Astro.url.pathname;
+const apps = await getCollection('apps');
+const appSlugs = new Set(apps.map((a) => `/${a.id}/`));
+const TABS = [
+  { href: '/', label: 'Home', match: (p: string) => p === '/', icon: 'M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5' },
+  { href: '/apps/', label: 'Apps', match: (p: string) => p.startsWith('/apps/') || appSlugs.has(p), icon: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z' },
+  { href: '/categories/', label: 'Categories', match: (p: string) => p.startsWith('/categories/'), icon: 'M4 6h16M4 12h16M4 18h10' },
+  { href: '/guides/', label: 'Guides', match: (p: string) => p.startsWith('/guides/') || p.startsWith('/blog/'), icon: 'M5 4h10l4 4v12H5zM15 4v4h4M8 12h8M8 16h6' },
+];
+---
+<nav aria-label="Quick navigation" class="fixed inset-x-0 bottom-0 z-30 border-t border-rule bg-white/95 backdrop-blur md:hidden"
+  style="padding-bottom: env(safe-area-inset-bottom)">
+  <ul class="grid grid-cols-4">
+    {TABS.map((t) => {
+      const active = t.match(path);
+      return (
+        <li>
+          <a href={t.href} data-nav="tabbar" aria-current={active ? 'page' : undefined}
+            class:list={['relative flex h-14 flex-col items-center justify-center gap-0.5 text-[0.7rem] font-semibold no-underline transition-colors', active ? 'text-emerald-700' : 'text-ink-3 hover:text-cream']}>
+            {active && <span class="tab-active-dot absolute top-0 h-[3px] w-8 rounded-b-full bg-emerald-700" aria-hidden="true"></span>}
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width={active ? 2.2 : 1.8} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={t.icon} /></svg>
+            {t.label}
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+</nav>

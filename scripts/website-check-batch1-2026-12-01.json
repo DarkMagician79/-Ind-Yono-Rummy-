@@ -1,0 +1,695 @@
+{
+ "checked": "2026-12-01",
+ "results": {
+  "yono-777": {
+   "status": 200,
+   "finalHost": "yono777main.com",
+   "hosting": "Cloudflare",
+   "company": [
+    "Yono Tech Co.Ltd. Inc."
+   ],
+   "launchClaim": "stant Withdrawal 1 Crore + Trusted User Launched in 2017, Yono777 is the first online gaming app to be introduced from the Yono Tech Co.Ltd. Inc. In just a short span of time, Yono",
+   "userClaim": "Cash up to ₹100,000 Yono777 4.9 Rating 25M+ Downloads Available on Withdraw winnings directly to your Bank Transfer UPI Transfer Truly Best India Game Platform World Class Securit",
+   "certClaims": [
+    "Zero Fraud",
+    "100% safe",
+    "100% Secure",
+    "ISO Certified"
+   ],
+   "telegram": false,
+   "whatsapp": false,
+   "emails": [],
+   "helpDomains": [
+    "supportyonocenter.com"
+   ],
+   "externalHosts": [
+    "googletagmanager.com",
+    "yono777-tg.com",
+    "uono777-wa.com",
+    "facebook.com",
+    "instagram.com",
+    "youtube.com",
+    "supportyonocenter.com"
+   ],
+   "hasTerms": true,
+   "hasPrivacy": true,
+   "otherBrands": [
+    "Yono Games",
+    "Cash Rummy",
+    "Rummy Ludo"
+   ],
+   "words": 1293
+  },
+  "yono-slots": {
+   "status": 200,
+   "finalHost": "yonoslots.com",
+   "hosting": "Cloudflare",
+   "company": [
+    "Yono Tech Private Limited"
+   ],
+   "launchClaim": null,
+   "userClaim": null,
+   "certClaims": [
+    "RNG Certified"
+   ],
+   "telegram": false,
+   "whatsapp": false,
+   "emails": [],
+   "helpDomains": [],
+   "externalHosts": [
+    "fonts.googleapis.com",
+    "fonts.gstatic.com",
+    "d1klkzonq0wlhb.cloudfront.net"
+   ],
+   "hasTerms": true,
+   "hasPrivacy": true,
+   "otherBrands": [
+    "Yono 777",
+    "567 Slots",
+    "IND Slots"
+   ],
+   "words": 1093
+  },
+  "yono-vip": {
+   "status": 200,
+   "finalHost": "yonovip.com",
+   "hosting": "Amazon CloudFront",
+   "company": [
+    "Yono Tech Co.Ltd. Inc."
+   ],
+   "launchClaim": "stant Withdrawal 1 Crore + Trusted User Launched in 2017, YonoVIP is the first online gaming app to be introduced from the Yono Tech Co.Ltd. Inc. In just a short span of time, Yono",
+   "userClaim": "Cash up to ₹100,000 YonoVIP 4.9 Rating 25M+ Downloads Available on --> --> --> --> Withdraw winnings directly to your Bank Transfer UPI Transfer Truly Best India Game Platform Wor",
+   "certClaims": [
+    "Zero Fraud",
+    "100% safe",
+    "100% Secure",
+    "ISO Certified"
+   ],
+   "telegram": true,
+   "whatsapp": true,
+   "emails": [],
+   "helpDomains": [],
+   "externalHosts": [
+    "telegram.me",
+    "whatsapp.com",
+    "yonovipchat.com"
+   ],
+   "hasTerms": true,
+   "hasPrivacy": true,
+   "otherBrands": [
+    "Yono Games",
+    "Cash Rummy",
+    "Rummy Ludo"
+   ],
+   "words": 2305
+  },
+  "123-rummy": {
+   "status": 200,
+   "finalHost": "123rummy.com",
+   "hosting": "Amazon CloudFront",
+   "company": [
+    "Tech Co.Ltd. Inc."
+   ],
+   "launchClaim": "stant Withdrawal 1 Crore + Trusted User Launched in 2017, 123Rummy is the first online gaming app to be introduced from the 123Rummy Tech Co.Ltd. Inc. In just a short span of time,",
+   "userClaim": "Cash up to ₹100,000 123Rummy 4.9 Rating 25M+ Downloads Available on Withdraw winnings directly to your Bank Transfer UPI Transfer 123Rummy Truly Best India Game Platform 123Rummy W",
+   "certClaims": [
+    "Zero Fraud",
+    "100% safe",
+    "100% Secure",
+    "ISO Certified"
+   ],
+   "telegram": true,
+   "whatsapp": true,
+   "emails": [],
+   "helpDomains": [
+    "123rummyhelp.com"
+   ],
+   "externalHosts": [
+    "t.me",
+    "whatsapp.com",
+    "123rummyhelp.com"
+   ],
+   "hasTerms": true,
+   "hasPrivacy": true,
+   "otherBrands": [
+    "Cash Rummy",
+    "Rummy Ludo",
+    "Gamezy"
+   ],
+   "words": 2302
+  },
+  "abc-rummy": {
+   "status": 200,
+   "finalHost": "abcrummy.com",
+   "hosting": "Amazon CloudFront",
+   "company": [
+    "Yono Tech Co.Ltd. Inc."
+   ],
+   "launchClaim": "stant Withdrawal 1 Crore + Trusted User Launched in 2017, ABC Rummy is the first online gaming app to be introduced from the Yono Tech Co.Ltd. Inc. In just a short span of time, AB",
+   "userClaim": "ash up to ₹100,000 ABC Rummy 4.9 Rating 25M+ Downloads Available on Withdraw winnings directly to your Bank Transfer UPI Transfer Truly Best India Game Platform World Class Securit",
+   "certClaims": [
+    "Zero Fraud",
+    "100% safe",
+    "100% Secure",
+    "ISO Certified"
+   ],
+   "telegram": true,
+   "whatsapp": true,
+   "emails": [],
+   "helpDomains": [],
+   "externalHosts": [
+    "youtube.com",
+    "web.facebook.com",
+    "whatsapp.com",
+    "t.me",
+    "instagram.com",
+    "abcrummy.chat"
+   ],
+   "hasTerms": true,
+   "hasPrivacy": true,
+   "otherBrands": [
+    "Yono Games",
+    "Cash Rummy",
+    "Rummy Ludo",
+    "Gamezy"
+   ],
+   "words": 2326
+  },
+  "cash-rummy": {
+   "status": 200,
+   "finalHost": "cashrummy.com",
+   "hosting": "Amazon CloudFront",
+   "company": [
+    "Cash Rummy Tech Co.Ltd. Inc."
+   ],
+   "launchClaim": "stant Withdrawal 1 Crore + Trusted User Launched in 2017, Cash Rummy is the first online gaming app to be introduced from the Cash Rummy Tech Co.Ltd. Inc. In just a short span of t",
+   "userClaim": "sh up to ₹100,000 Cash Rummy 4.9 Rating 25M+ Downloads Available on Withdraw winnings directly to your Bank Transfer UPI Transfer Cash Rummy Truly Best India Game Platform Cash Rum",
+   "certClaims": [
+    "Zero Fraud",
+    "100% safe",
+    "100% Secure",
+    "ISO Certified"
+   ],
+   "telegram": true,
+   "whatsapp": true,
+   "emails": [],
+   "helpDomains": [],
+   "externalHosts": [
+    "cashrummy.nl",
+    "t.me",
+    "whatsapp.com",
+    "tiktok.com",
+    "instagram.com",
+    "facebook.com",
+    "youtube.com"
+   ],
+   "hasTerms": true,
+   "hasPrivacy": true,
+   "otherBrands": [
+    "Rummy Ludo",
+    "Gamezy"
+   ],
+   "words": 2340
+  },
+  "game-rummy": {
+   "status": 200,
+   "finalHost": "gamerummy.fun",
+   "hosting": "Amazon CloudFront",
+   "company": [
+    "Yono Tech Co.Ltd. Inc."
+   ],
+   "launchClaim": "stant Withdrawal 1 Crore + Trusted User Launched in 2017, Game Rummy is the first online gaming app to be introduced from the Yono Tech Co.Ltd. Inc. In just a short span of time, G",
+   "userClaim": "sh up to ₹100,000 Game Rummy 4.9 Rating 25M+ Downloads Available on Withdraw winnings directly to your Bank Transfer UPI Transfer Truly Best India Game Platform World Class Securit",
+   "certClaims": [
+    "Zero Fraud",
+    "100% safe",
+    "100% Secure",
+    "ISO Certified"
+   ],
+   "telegram": true,
+   "whatsapp": false,
+   "emails": [],
+   "helpDomains": [],
+   "externalHosts": [
+    "t.me",
+    "gamerummy.chat",
+    "gamerummy.one"
+   ],
+   "hasTerms": true,
+   "hasPrivacy": true,
+   "otherBrands": [
+    "Yono Games",
+    "Cash Rummy",
+    "Rummy Ludo",
+    "Gamezy"
+   ],
+   "words": 2326
+  },
+  "gogo-rummy": {
+   "status": 200,
+   "finalHost": "gogorummy.com",
+   "hosting": "Amazon CloudFront",
+   "company": [
+    "Yono Tech Co.Ltd. Inc."
+   ],
+   "launchClaim": "stant Withdrawal 1 Crore + Trusted User Launched in 2017, Gogorummy is the first online gaming app to be introduced from the Yono Tech Co.Ltd. Inc. In just a short span of time, Go",
+   "userClaim": "ash up to ₹100,000 Gogorummy 4.9 Rating 25M+ Downloads Available on --> --> --> --> Withdraw winnings directly to your Bank Transfer UPI Transfer Truly Best India Game Platform Wor",
+   "certClaims": [
+    "Zero Fraud",
+    "100% safe",
+    "100% Secure",
+    "ISO Certified"
+   ],
+   "telegram": true,
+   "whatsapp": true,
+   "emails": [],
+   "helpDomains": [
+    "gogorummyhelp.com"
+   ],
+   "externalHosts": [
+    "youtube.com",
+    "facebook.com",
+    "instagram.com",
+    "telegram.me",
+    "whatsapp.com",
+    "gogorummyhelp.com"
+   ],
+   "hasTerms": true,
+   "hasPrivacy": true,
+   "otherBrands": [
+    "Yono Games",
+    "Cash Rummy",
+    "Rummy Ludo",
+    "Gamezy"
+   ],
+   "words": 2301
+  },
+  "hindi-777": {
+   "status": 200,
+   "finalHost": "hindi777.com",
+   "hosting": "Amazon CloudFront",
+   "company": [],
+   "launchClaim": null,
+   "userClaim": null,
+   "certClaims": [],
+   "telegram": false,
+   "whatsapp": false,
+   "emails": [],
+   "helpDomains": [],
+   "externalHosts": [],
+   "hasTerms": false,
+   "hasPrivacy": false,
+   "otherBrands": [],
+   "words": 62
+  },
+  "ind-rummy": {
+   "status": 200,
+   "finalHost": "indrummy.com",
+   "hosting": "Amazon CloudFront",
+   "company": [
+    "Yono Tech Co.Ltd. Inc."
+   ],
+   "launchClaim": "stant Withdrawal 1 Crore + Trusted User Launched in 2017, IND Rummy is the first online gaming app to be introduced from the Yono Tech Co.Ltd. Inc. In just a short span of time, IN",
+   "userClaim": "ash up to ₹100,000 IND Rummy 4.9 Rating 25M+ Downloads Available on Withdraw winnings directly to your Bank Transfer UPI Transfer Truly Best India Game Platform World Class Securit",
+   "certClaims": [
+    "Zero Fraud",
+    "100% safe",
+    "100% Secure",
+    "ISO Certified"
+   ],
+   "telegram": true,
+   "whatsapp": true,
+   "emails": [],
+   "helpDomains": [],
+   "externalHosts": [
+    "whatsapp.com",
+    "telegram.me",
+    "youtube.com",
+    "facebook.com",
+    "indrummy.online"
+   ],
+   "hasTerms": true,
+   "hasPrivacy": true,
+   "otherBrands": [
+    "Yono Games",
+    "Cash Rummy",
+    "Rummy Ludo",
+    "Gamezy"
+   ],
+   "words": 2326
+  },
+  "ind-slots": {
+   "status": 200,
+   "finalHost": "indslotsapp.com",
+   "hosting": "Amazon CloudFront",
+   "company": [
+    "Yono Tech Co.Ltd. Inc."
+   ],
+   "launchClaim": "stant Withdrawal 1 Crore + Trusted User Launched in 2017, INDSLOTS is the first online gaming app to be introduced from the Yono Tech Co.Ltd. Inc. In just a short span of time, IND",
+   "userClaim": "Cash up to ₹100,000 INDSLOTS 4.9 Rating 25M+ Downloads Available on --> --> --> --> Withdraw winnings directly to your Bank Transfer UPI Transfer Truly Best India Game Platform Wor",
+   "certClaims": [
+    "Zero Fraud",
+    "100% safe",
+    "100% Secure",
+    "ISO Certified"
+   ],
+   "telegram": true,
+   "whatsapp": true,
+   "emails": [],
+   "helpDomains": [
+    "indslotshelp.com"
+   ],
+   "externalHosts": [
+    "indslots.com",
+    "youtube.com",
+    "facebook.com",
+    "instagram.com",
+    "telegram.me",
+    "indslotswhatsapp.com",
+    "indslotshelp.com"
+   ],
+   "hasTerms": true,
+   "hasPrivacy": true,
+   "otherBrands": [
+    "Yono Games",
+    "Cash Rummy",
+    "Rummy Ludo",
+    "Gamezy"
+   ],
+   "words": 2290
+  },
+  "inr-rummy": {
+   "status": 200,
+   "finalHost": "inrrummy.com",
+   "hosting": "Amazon CloudFront",
+   "company": [
+    "INR Rummy Tech Co.Ltd. Inc."
+   ],
+   "launchClaim": "stant Withdrawal 1 Crore + Trusted User Launched in 2017, INR Rummy is the first online gaming app to be introduced from the INR Rummy Tech Co.Ltd. Inc. In just a short span of tim",
+   "userClaim": "ash up to ₹100,000 INR Rummy 4.9 Rating 25M+ Downloads Available on Withdraw winnings directly to your Bank Transfer UPI Transfer Truly Best India Game Platform World Class Securit",
+   "certClaims": [
+    "Zero Fraud",
+    "100% safe",
+    "100% Secure",
+    "ISO Certified"
+   ],
+   "telegram": true,
+   "whatsapp": true,
+   "emails": [],
+   "helpDomains": [
+    "inrrummyhelp.com"
+   ],
+   "externalHosts": [
+    "youtube.com",
+    "whatsapp.com",
+    "t.me",
+    "facebook.com",
+    "instagram.com",
+    "x.com",
+    "inrrummyhelp.com"
+   ],
+   "hasTerms": true,
+   "hasPrivacy": true,
+   "otherBrands": [
+    "Cash Rummy",
+    "Rummy Ludo",
+    "Gamezy"
+   ],
+   "words": 2327
+  },
+  "jaiho-rummy": {
+   "status": 200,
+   "finalHost": "jaihorummy.com",
+   "hosting": "Amazon CloudFront",
+   "company": [
+    "Yono Tech Co.Ltd. Inc."
+   ],
+   "launchClaim": "stant Withdrawal 1 Crore + Trusted User Launched in 2017, Jaiho Rummy is the first online gaming app to be introduced from the Yono Tech Co.Ltd. Inc. In just a short span of time,",
+   "userClaim": "h up to ₹100,000 Jaiho Rummy 4.9 Rating 25M+ Downloads Available on Withdraw winnings directly to your Bank Transfer UPI Transfer Truly Best India Game Platform World Class Securit",
+   "certClaims": [
+    "Zero Fraud",
+    "100% safe",
+    "100% Secure",
+    "ISO Certified"
+   ],
+   "telegram": true,
+   "whatsapp": false,
+   "emails": [],
+   "helpDomains": [],
+   "externalHosts": [
+    "facebook.com",
+    "telegram.me",
+    "zscr22.top",
+    "youtube.com",
+    "rushgala.chat"
+   ],
+   "hasTerms": true,
+   "hasPrivacy": true,
+   "otherBrands": [
+    "Yono Games",
+    "Cash Rummy",
+    "Rush Gala",
+    "Rummy Ludo",
+    "Gamezy"
+   ],
+   "words": 2326
+  },
+  "jaiho-slots": {
+   "status": 200,
+   "finalHost": "jaihoslots.game",
+   "hosting": "Cloudflare",
+   "company": [],
+   "launchClaim": null,
+   "userClaim": null,
+   "certClaims": [
+    "RNG Certified"
+   ],
+   "telegram": true,
+   "whatsapp": false,
+   "emails": [],
+   "helpDomains": [
+    "jaihosupport.com"
+   ],
+   "externalHosts": [
+    "jaihoslots.club",
+    "t.me",
+    "instagram.com",
+    "facebook.com",
+    "youtube.com",
+    "jaihosupport.com"
+   ],
+   "hasTerms": true,
+   "hasPrivacy": true,
+   "otherBrands": [],
+   "words": 1288
+  },
+  "jeet-spin": {
+   "status": 200,
+   "finalHost": "jeetspin.com",
+   "hosting": "Cloudflare",
+   "company": [],
+   "launchClaim": null,
+   "userClaim": null,
+   "certClaims": [
+    "100% Safe"
+   ],
+   "telegram": false,
+   "whatsapp": false,
+   "emails": [],
+   "helpDomains": [
+    "supportjeetspin.com"
+   ],
+   "externalHosts": [
+    "fonts.googleapis.com",
+    "fonts.gstatic.com",
+    "d13hcaanhiy3gm.cloudfront.net",
+    "jeetspinchannel.com",
+    "supportjeetspin.com"
+   ],
+   "hasTerms": false,
+   "hasPrivacy": false,
+   "otherBrands": [
+    "Cash Rummy"
+   ],
+   "words": 3041
+  },
+  "joy-rummy": {
+   "status": 200,
+   "finalHost": "joyrummy.com",
+   "hosting": "Amazon CloudFront",
+   "company": [
+    "JoyRummy Tech Co.Ltd. Inc."
+   ],
+   "launchClaim": "stant Withdrawal 1 Crore + Trusted User Launched in 2017, JoyRummy is the first online gaming app to be introduced from the JoyRummy Tech Co.Ltd. Inc. In just a short span of time,",
+   "userClaim": "Cash up to ₹100,000 JoyRummy 4.9 Rating 25M+ Downloads Available on Withdraw winnings directly to your Bank Transfer UPI Transfer JoyRummy Truly Best India Game Platform JoyRummy W",
+   "certClaims": [
+    "Zero Fraud",
+    "100% safe",
+    "100% Secure",
+    "ISO Certified"
+   ],
+   "telegram": true,
+   "whatsapp": false,
+   "emails": [],
+   "helpDomains": [],
+   "externalHosts": [
+    "joyrummy.chat",
+    "telegram.me",
+    "joyrummyvip.com",
+    "youtube.com",
+    "facebook.com"
+   ],
+   "hasTerms": true,
+   "hasPrivacy": true,
+   "otherBrands": [
+    "Yono Games",
+    "Cash Rummy",
+    "Rummy Ludo",
+    "Gamezy"
+   ],
+   "words": 2296
+  },
+  "love-rummy": {
+   "status": 200,
+   "finalHost": "loverummy.com",
+   "hosting": "Amazon CloudFront",
+   "company": [
+    "Yono Tech Co.Ltd. Inc."
+   ],
+   "launchClaim": "stant Withdrawal 1 Crore + Trusted User Launched in 2017, Love Rummy is the first online gaming app to be introduced from the Yono Tech Co.Ltd. Inc. In just a short span of time, L",
+   "userClaim": "sh up to ₹100,000 Love Rummy 4.9 Rating 25M+ Downloads Available on Withdraw winnings directly to your Bank Transfer UPI Transfer Truly Best India Game Platform World Class Securit",
+   "certClaims": [
+    "Zero Fraud",
+    "100% safe",
+    "100% Secure",
+    "ISO Certified"
+   ],
+   "telegram": true,
+   "whatsapp": true,
+   "emails": [],
+   "helpDomains": [],
+   "externalHosts": [
+    "loverummy.chat",
+    "telegram.me",
+    "whatsapp.com",
+    "youtube.com",
+    "facebook.com",
+    "x.com"
+   ],
+   "hasTerms": true,
+   "hasPrivacy": true,
+   "otherBrands": [
+    "Yono Games",
+    "Cash Rummy",
+    "Rummy Ludo",
+    "Gamezy"
+   ],
+   "words": 2326
+  },
+  "max-rummy": {
+   "status": 200,
+   "finalHost": "maxrummy.com",
+   "hosting": "Amazon CloudFront",
+   "company": [
+    "Maxrummy Tech Co.Ltd. Inc."
+   ],
+   "launchClaim": "stant Withdrawal 1 Crore + Trusted User Launched in 2017, Maxrummy is the first online gaming app to be introduced from the Maxrummy Tech Co.Ltd. Inc. In just a short span of time,",
+   "userClaim": "Cash up to ₹100,000 Maxrummy 4.9 Rating 25M+ Downloads Available on Withdraw winnings directly to your Bank Transfer UPI Transfer Truly Best India Game Platform World Class Securit",
+   "certClaims": [
+    "Zero Fraud",
+    "100% safe",
+    "100% Secure",
+    "ISO Certified"
+   ],
+   "telegram": true,
+   "whatsapp": true,
+   "emails": [],
+   "helpDomains": [],
+   "externalHosts": [
+    "tiktok.com",
+    "t.me",
+    "web.facebook.com",
+    "instagram.com",
+    "whatsapp.com",
+    "maxrummy.us"
+   ],
+   "hasTerms": true,
+   "hasPrivacy": true,
+   "otherBrands": [
+    "Cash Rummy",
+    "Rummy Ludo",
+    "Gamezy"
+   ],
+   "words": 2295
+  },
+  "money-rummy": {
+   "status": 200,
+   "finalHost": "moneyrummy.com",
+   "hosting": "Amazon CloudFront",
+   "company": [
+    "Money Rummy Tech Co.Ltd. Inc."
+   ],
+   "launchClaim": "stant Withdrawal 1 Crore + Trusted User Launched in 2017, Money Rummy is the first online gaming app to be introduced from the Money Rummy Tech Co.Ltd. Inc. In just a short span of",
+   "userClaim": "h up to ₹100,000 Money Rummy 4.9 Rating 25M+ Downloads Available on Withdraw winnings directly to your Bank Transfer UPI Transfer Truly Best India Game Platform World Class Securit",
+   "certClaims": [
+    "Zero Fraud",
+    "100% safe",
+    "100% Secure",
+    "ISO Certified"
+   ],
+   "telegram": true,
+   "whatsapp": true,
+   "emails": [],
+   "helpDomains": [
+    "moneyrummyhelp.com"
+   ],
+   "externalHosts": [
+    "whatsapp.com",
+    "t.me",
+    "moneyrummyhelp.com"
+   ],
+   "hasTerms": true,
+   "hasPrivacy": true,
+   "otherBrands": [
+    "Cash Rummy",
+    "Rummy Ludo",
+    "Gamezy"
+   ],
+   "words": 2327
+  },
+  "ok-rummy": {
+   "status": 200,
+   "finalHost": "okrummy.com",
+   "hosting": "Amazon CloudFront",
+   "company": [
+    "Tech Co.Ltd. Inc."
+   ],
+   "launchClaim": "stant Withdrawal 1 Crore + Trusted User Launched in 2017, OKRummy is the first online gaming app to be introduced from the Tech Co.Ltd. Inc. In just a short span of time, OKRummy h",
+   "userClaim": "Cash up to ₹100,000 OKRummy 4.9 Rating 25M+ Downloads Available on Withdraw winnings directly to your Bank Transfer UPI Transfer Truly Best India Game Platform World Class Securit",
+   "certClaims": [
+    "Zero Fraud",
+    "100% safe",
+    "100% Secure",
+    "ISO Certified"
+   ],
+   "telegram": true,
+   "whatsapp": true,
+   "emails": [],
+   "helpDomains": [],
+   "externalHosts": [
+    "t.me",
+    "whatsapp.com",
+    "facebook.com",
+    "okrummylivechat.com"
+   ],
+   "hasTerms": true,
+   "hasPrivacy": true,
+   "otherBrands": [
+    "Cash Rummy",
+    "Rummy Ludo",
+    "Gamezy"
+   ],
+   "words": 2293
+  }
+ }
+}

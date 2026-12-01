@@ -1,0 +1,1092 @@
+{
+ "checked": "2026-12-01",
+ "results": [
+  {
+   "listName": "101Z",
+   "appId": "101z",
+   "domain": "101z.com",
+   "status": 200,
+   "finalUrl": "https://www.101z.com/",
+   "finalHost": "101z.com",
+   "title": "101 Z | Trusted Online Gaming site | Discover Exciting Slots, Rummy, Teenpatti, Aviator &amp; Claim Daily Mystery Bonuses!",
+   "rdap": {
+    "ok": true,
+    "registered": "2000-07-03",
+    "expires": "2027-07-03",
+    "registrar": "NameSilo, LLC"
+   }
+  },
+  {
+   "listName": "123 Rummy",
+   "appId": "123-rummy",
+   "domain": "123rummy.com",
+   "status": 200,
+   "finalUrl": "https://123rummy.com/",
+   "finalHost": "123rummy.com",
+   "title": "123Rummy | Trusted Online Gaming site | Discover Exciting Slots, Rummy, Teenpatti, Aviator &amp; Claim Daily Mystery Bonuses!",
+   "rdap": {
+    "ok": true,
+    "registered": "2023-08-30",
+    "expires": "2030-08-30",
+    "registrar": "Gname.com Pte. Ltd."
+   }
+  },
+  {
+   "listName": "567 Slots",
+   "appId": "567-slots",
+   "domain": "567slots.com",
+   "status": 200,
+   "finalUrl": "https://567slots.com/",
+   "finalHost": "567slots.com",
+   "title": "567Slots | 567 Slots | 567 Slot | 567Slot | Rummy TeenPatti | Play Best Slot Games in India &amp; Win Real Cash",
+   "rdap": {
+    "ok": true,
+    "registered": "2023-07-12",
+    "expires": "2027-07-12",
+    "registrar": "Dynadot Inc"
+   }
+  },
+  {
+   "listName": "789 Jackpot",
+   "appId": "789-jackpots",
+   "domain": "789jackpot.com",
+   "status": 200,
+   "finalUrl": "http://789jackpot.com/",
+   "finalHost": "789jackpot.com",
+   "title": "",
+   "rdap": {
+    "ok": true,
+    "registered": "2025-07-20",
+    "expires": "2027-07-20",
+    "registrar": "Dynadot Inc"
+   }
+  },
+  {
+   "listName": "ABC Rummy",
+   "appId": "abc-rummy",
+   "domain": "abcrummy.com",
+   "status": 200,
+   "finalUrl": "https://abcrummy.com/",
+   "finalHost": "abcrummy.com",
+   "title": "ABC Rummy | Trusted Online Gaming site | Discover Exciting Slots, Rummy, Teenpatti, Aviator &amp; Claim Daily Mystery Bonuses!",
+   "rdap": {
+    "ok": true,
+    "registered": "2024-12-22",
+    "expires": "2029-12-22",
+    "registrar": "Gname.com Pte. Ltd."
+   }
+  },
+  {
+   "listName": "Bingo 101",
+   "appId": "bingo-101",
+   "domain": "bingo101.com",
+   "status": 200,
+   "finalUrl": "https://www.bingo101.com/",
+   "finalHost": "bingo101.com",
+   "title": "Bingo 101 - Download App and Get up to &#8377;100 Welcome Bonus",
+   "rdap": {
+    "ok": true,
+    "registered": "2021-08-29",
+    "expires": "2029-08-29",
+    "registrar": "GoDaddy.com, LLC"
+   }
+  },
+  {
+   "listName": "Boss Rummy",
+   "appId": "boss-rummy",
+   "domain": "bossrummy.com",
+   "status": 200,
+   "finalUrl": "https://www.bossrummy.com/",
+   "finalHost": "bossrummy.com",
+   "title": "BossRummy | Trusted Online Gaming site | Discover Exciting Slots, Rummy, Teenpatti, Aviator &amp; Claim Daily Mystery Bonuses!",
+   "rdap": {
+    "ok": true,
+    "registered": "2023-08-30",
+    "expires": "2028-08-30",
+    "registrar": "Gname.com Pte. Ltd."
+   }
+  },
+  {
+   "listName": "Cash Rummy",
+   "appId": "cash-rummy",
+   "domain": "cashrummy.com",
+   "status": 200,
+   "finalUrl": "https://www.cashrummy.com/",
+   "finalHost": "cashrummy.com",
+   "title": "Cash Rummy| Trusted Online Gaming site | Discover Exciting Slots, Rummy, Teenpatti, Aviator &amp; Claim Daily Mystery Bonuses!",
+   "rdap": {
+    "ok": true,
+    "registered": "2011-04-08",
+    "expires": "2032-04-08",
+    "registrar": "eNom, LLC"
+   }
+  },
+  {
+   "listName": "Club INR",
+   "appId": "club-inr",
+   "domain": "clubinr.com",
+   "status": 200,
+   "finalUrl": "https://clubinr1.com/",
+   "finalHost": "clubinr1.com",
+   "title": "Club INR | Trusted Online Gaming site | Discover Exciting Slots, Rummy, Teenpatti, Aviator &amp; Claim Daily Mystery Bonuses!",
+   "rdap": {
+    "ok": true,
+    "registered": "2025-07-28",
+    "expires": "2027-07-28",
+    "registrar": "Gname.com Pte. Ltd."
+   },
+   "rdapFinal": {
+    "ok": true,
+    "registered": "2025-08-31",
+    "expires": "2027-08-31",
+    "registrar": "Gname.com Pte. Ltd."
+   }
+  },
+  {
+   "listName": "Game Rummy",
+   "appId": "game-rummy",
+   "domain": "gamerummy.com",
+   "status": 200,
+   "finalUrl": "https://gamerummy.fun/",
+   "finalHost": "gamerummy.fun",
+   "title": "Game Rummy | Trusted Online Gaming site | Discover Exciting Slots, Rummy, Teenpatti, Aviator &amp; Claim Daily Mystery Bonuses!",
+   "rdap": {
+    "ok": true,
+    "registered": "2022-07-21",
+    "expires": "2027-07-21",
+    "registrar": "Gname.com Pte. Ltd."
+   },
+   "rdapFinal": {
+    "ok": true,
+    "registered": "2026-05-26",
+    "expires": "2027-05-26",
+    "registrar": "Gname.com Pte. Ltd."
+   }
+  },
+  {
+   "listName": "Gogo Rummy",
+   "appId": "gogo-rummy",
+   "domain": "gogorummy.com",
+   "status": 200,
+   "finalUrl": "https://gogorummy.com/",
+   "finalHost": "gogorummy.com",
+   "title": "Gogorummy | Gogo Rummy | Where Every Spin is a Win! Join Now &amp; Claim Your Free Registration Bonus!",
+   "rdap": {
+    "ok": true,
+    "registered": "2024-03-05",
+    "expires": "2029-03-05",
+    "registrar": "Gname.com Pte. Ltd."
+   }
+  },
+  {
+   "listName": "Hi Rummy",
+   "appId": "hi-rummy",
+   "domain": "hirummy.com",
+   "status": 200,
+   "finalUrl": "https://www.hirummy.com/",
+   "finalHost": "hirummy.com",
+   "title": "HiRummy Slots - Welcome Bonus up to ₹50,000 + 100 Free Spins",
+   "apk": {
+    "host": "d29gdfbvy4xwd1.cloudfront.net",
+    "file": "hirummy.apk",
+    "status": 200,
+    "bytes": 31596033,
+    "lastModified": "Mon, 02 Nov 2026 09:25:01 GMT",
+    "type": "application/vnd.android.package-archive",
+    "finalHost": "d29gdfbvy4xwd1.cloudfront.net"
+   },
+   "rdap": {
+    "ok": true,
+    "registered": "2023-03-03",
+    "expires": "2027-03-03",
+    "registrar": "NameSilo, LLC"
+   }
+  },
+  {
+   "listName": "Hindi777",
+   "appId": "hindi-777",
+   "domain": "hindi777.com",
+   "status": 200,
+   "finalUrl": "https://www.hindi777.com/",
+   "finalHost": "hindi777.com",
+   "title": "Hindi777 - India Trusted Gaming Platform",
+   "rdap": {
+    "ok": true,
+    "registered": "2025-08-05",
+    "expires": "2027-08-05",
+    "registrar": "NameSilo, LLC"
+   }
+  },
+  {
+   "listName": "IND Bingo",
+   "appId": "ind-bingo",
+   "domain": "indbingo.com",
+   "status": 200,
+   "finalUrl": "https://www.indbingo.com/",
+   "finalHost": "indbingo.com",
+   "title": "Ind Bingo | Trusted Online Gaming site | Discover Exciting Slots, Rummy, Teenpatti, Aviator &amp; Claim Daily Mystery Bonuses!",
+   "rdap": {
+    "ok": true,
+    "registered": "2024-05-12",
+    "expires": "2030-05-12",
+    "registrar": "Gname.com Pte. Ltd."
+   }
+  },
+  {
+   "listName": "IND Club",
+   "appId": "ind-club",
+   "domain": "indclub.com",
+   "status": 200,
+   "finalUrl": "https://www.indclub.com/",
+   "finalHost": "indclub.com",
+   "title": "IND Club | Trusted Online Gaming site | Discover Exciting Slots, Rummy, Teenpatti, Aviator &amp; Claim Daily Mystery Bonuses!",
+   "rdap": {
+    "ok": true,
+    "registered": "2012-07-28",
+    "expires": "2035-07-28",
+    "registrar": "NameSilo, LLC"
+   }
+  },
+  {
+   "listName": "IND Rummy",
+   "appId": "ind-rummy",
+   "domain": "indrummy.com",
+   "status": 200,
+   "finalUrl": "https://indrummy.com/",
+   "finalHost": "indrummy.com",
+   "title": "Enter my referral code &amp; get 100 coins instantly! Let&rsquo;s play slots &amp; win jackpots together on IND Rummy.",
+   "rdap": {
+    "ok": true,
+    "registered": "2024-05-12",
+    "expires": "2027-05-12",
+    "registrar": "Gname.com Pte. Ltd."
+   }
+  },
+  {
+   "listName": "IND Slots",
+   "appId": "ind-slots",
+   "domain": "indslots.com",
+   "status": 200,
+   "finalUrl": "https://indslotsapp.com/",
+   "finalHost": "indslotsapp.com",
+   "title": "Indslots | The Best Slots Machine In India",
+   "rdap": {
+    "ok": true,
+    "registered": "2024-02-08",
+    "expires": "2028-02-08",
+    "registrar": "GoDaddy.com, LLC"
+   },
+   "rdapFinal": {
+    "ok": true,
+    "registered": "2024-04-13",
+    "expires": "2027-04-13",
+    "registrar": "Gname.com Pte. Ltd."
+   }
+  },
+  {
+   "listName": "INR Rummy",
+   "appId": "inr-rummy",
+   "domain": "inrrummy.com",
+   "status": 200,
+   "finalUrl": "https://www.inrrummy.com/",
+   "finalHost": "inrrummy.com",
+   "title": "INR Rummy | Trusted Online Gaming site | Discover Exciting Slots, Rummy, Teenpatti, Aviator &amp; Claim Daily Mystery Bonuses!",
+   "rdap": {
+    "ok": true,
+    "registered": "2025-06-12",
+    "expires": "2027-06-12",
+    "registrar": "Gname.com Pte. Ltd."
+   }
+  },
+  {
+   "listName": "Jaiho 777",
+   "appId": "jaiho-777",
+   "domain": "jaiho777.com",
+   "status": 200,
+   "finalUrl": "https://jaiho777.com/",
+   "finalHost": "jaiho777.com",
+   "title": "Jaiho 777 | Trusted Online Gaming site | Discover Exciting Slots, Rummy, Teenpatti, Aviator &amp; Claim Daily Mystery Bonuses!",
+   "rdap": {
+    "ok": true,
+    "registered": "2024-06-09",
+    "expires": "2027-06-09",
+    "registrar": "NameSilo, LLC"
+   }
+  },
+  {
+   "listName": "Jaiho 91",
+   "appId": "jaiho-91",
+   "domain": "jaiho91.com",
+   "status": 200,
+   "finalUrl": "https://www.jaiho91.com/",
+   "finalHost": "jaiho91.com",
+   "title": "Jaiho91 | 91jaiho | Trusted Online Gaming site | Discover Exciting Slots, Rummy, Teenpatti, Aviator &amp; Claim Daily Mystery Bonuses!",
+   "apk": {
+    "host": "d1qqphfd8m4kq0.cloudfront.net",
+    "file": "bdrummy_TM7886Y3JUL.apk"
+   },
+   "rdap": {
+    "ok": true,
+    "registered": "2025-02-12",
+    "expires": "2027-02-12",
+    "registrar": "GoDaddy.com, LLC"
+   }
+  },
+  {
+   "listName": "Jaiho Arcade",
+   "appId": "jaiho-arcade",
+   "domain": "jaihoarcade.com",
+   "status": 200,
+   "finalUrl": "https://www.jaihoarcade.com/",
+   "finalHost": "jaihoarcade.com",
+   "title": "Jaiho Arcade | Trusted Online Gaming site | Discover Exciting Slots, Rummy, Teenpatti, Aviator &amp; Claim Daily Mystery Bonuses!",
+   "rdap": {
+    "ok": true,
+    "registered": "2024-03-18",
+    "expires": "2034-03-18",
+    "registrar": "NameSilo, LLC"
+   }
+  },
+  {
+   "listName": "Jaiho Rummy",
+   "appId": "jaiho-rummy",
+   "domain": "jaihorummy.com",
+   "status": 200,
+   "finalUrl": "https://www.jaihorummy.com/",
+   "finalHost": "jaihorummy.com",
+   "title": "Rush Gala | Trusted Online Gaming site | Discover Exciting Slots, Rummy, Teenpatti, Aviator &amp; Claim Daily Mystery Bonuses!",
+   "rdap": {
+    "ok": true,
+    "registered": "2024-03-18",
+    "expires": "2027-03-18",
+    "registrar": "NameSilo, LLC"
+   }
+  },
+  {
+   "listName": "Jaiho Slot",
+   "appId": "jaiho-slots",
+   "domain": "jaihoslot.com",
+   "status": 200,
+   "finalUrl": "https://jaihoslots.game/",
+   "finalHost": "jaihoslots.game",
+   "title": "JAIHO SLOTS (jaihoslots) | Official APK, Login &amp; Bonus Hub",
+   "downloadPage": "https://jaihoslots.game/download/",
+   "apk": {
+    "host": "dr4xbbzzccn7s.cloudfront.net",
+    "file": "jaihoslots_6G1H8T48U60.apk",
+    "status": 200,
+    "bytes": 31569419,
+    "lastModified": "Thu, 26 Nov 2026 04:45:40 GMT",
+    "type": "application/vnd.android.package-archive",
+    "finalHost": "dr4xbbzzccn7s.cloudfront.net"
+   },
+   "rdap": {
+    "ok": true,
+    "registered": "2024-03-11",
+    "expires": "2028-03-11",
+    "registrar": "NameSilo, LLC"
+   },
+   "rdapFinal": {
+    "ok": true,
+    "registered": "2025-10-12",
+    "expires": "2027-10-12",
+    "registrar": "Gname.com Pte. Ltd."
+   }
+  },
+  {
+   "listName": "Jaiho Spin",
+   "appId": "jaiho-spin",
+   "domain": "jaihospin.com",
+   "status": 200,
+   "finalUrl": "https://www.jaihospin.com/",
+   "finalHost": "jaihospin.com",
+   "title": "Rummy Zip | Trusted Online Gaming site | Exciting Slots",
+   "rdap": {
+    "ok": true,
+    "registered": "2024-03-18",
+    "expires": "2030-03-18",
+    "registrar": "NameSilo, LLC"
+   }
+  },
+  {
+   "listName": "Jaiho Win",
+   "appId": "jaiho-win",
+   "domain": "jaihowin.com",
+   "status": 200,
+   "finalUrl": "https://www.jaihowin.cc/",
+   "finalHost": "jaihowin.cc",
+   "title": "Jaiho Win | Trusted Online Gaming site | Discover Exciting Slots, Rummy, Teenpatti, Aviator &amp; Claim Daily Mystery Bonuses!",
+   "rdap": {
+    "ok": true,
+    "registered": "2025-01-14",
+    "expires": "2028-01-14",
+    "registrar": "Dynadot Inc"
+   },
+   "rdapFinal": {
+    "ok": true,
+    "registered": "2025-06-01",
+    "expires": "2028-06-01",
+    "registrar": "Dynadot Inc"
+   }
+  },
+  {
+   "listName": "Jeet Spin",
+   "appId": "jeet-spin",
+   "domain": "jeetspin.com",
+   "status": 200,
+   "finalUrl": "http://jeetspin.com/",
+   "finalHost": "jeetspin.com",
+   "title": "Jeet Spin",
+   "apk": {
+    "host": "d13hcaanhiy3gm.cloudfront.net",
+    "file": "jeetspin_F7R8URVD5A5.apk",
+    "status": 200,
+    "bytes": 31564255,
+    "lastModified": "Fri, 27 Nov 2026 10:22:15 GMT",
+    "type": "application/vnd.android.package-archive",
+    "finalHost": "d13hcaanhiy3gm.cloudfront.net"
+   },
+   "rdap": {
+    "ok": true,
+    "registered": "2026-07-29",
+    "expires": "2027-07-29",
+    "registrar": "NameSilo, LLC"
+   }
+  },
+  {
+   "listName": "Joy Rummy",
+   "appId": "joy-rummy",
+   "domain": "joyrummy.com",
+   "status": 200,
+   "finalUrl": "https://www.joyrummy.com/",
+   "finalHost": "joyrummy.com",
+   "title": "JoyRummy App - Play Slots, Rummy, Teen Patti &amp; Aviator Games Online",
+   "rdap": {
+    "ok": true,
+    "registered": "2018-05-30",
+    "expires": "2030-05-30",
+    "registrar": "Gname.com Pte. Ltd."
+   }
+  },
+  {
+   "listName": "Love Rummy",
+   "appId": "love-rummy",
+   "domain": "loverummy.com",
+   "status": 200,
+   "finalUrl": "https://www.loverummy.com/",
+   "finalHost": "loverummy.com",
+   "title": "Love Rummy | Trusted Online Gaming site | Discover Exciting Slots, Rummy, Teenpatti, Aviator &amp; Claim Daily Mystery Bonuses!",
+   "rdap": {
+    "ok": true,
+    "registered": "2022-02-20",
+    "expires": "2031-02-20",
+    "registrar": "GoDaddy.com, LLC"
+   }
+  },
+  {
+   "listName": "Maha Games",
+   "appId": "maha-games",
+   "domain": "mahagames.com",
+   "status": 200,
+   "finalUrl": "https://mahagames.com/",
+   "finalHost": "mahagames.com",
+   "title": "Enter my referral code and get 100 coins!",
+   "rdap": {
+    "ok": true,
+    "registered": "2025-04-27",
+    "expires": "2027-04-27",
+    "registrar": "Gname.com Pte. Ltd."
+   }
+  },
+  {
+   "listName": "Max Rummy",
+   "appId": "max-rummy",
+   "domain": "maxrummy.com",
+   "status": 200,
+   "finalUrl": "https://maxrummy.com/",
+   "finalHost": "maxrummy.com",
+   "title": "Maxrummy| Trusted Online Gaming site | Discover Exciting Slots, Rummy, Teenpatti, Aviator &amp; Claim Daily Mystery Bonuses!",
+   "rdap": {
+    "ok": true,
+    "registered": "2010-08-01",
+    "expires": "2033-08-01",
+    "registrar": "GoDaddy.com, LLC"
+   }
+  },
+  {
+   "listName": "MBM Bet",
+   "appId": "mbm-bet",
+   "domain": "mbmbet.com",
+   "status": 200,
+   "finalUrl": "https://mbmbet.com/",
+   "finalHost": "mbmbet.com",
+   "title": "MBM BET | MBMbet | MBMbet APP | Rummy slots TeenPatti | Play India&acirc;&#128;&#153;s best slot games and win real money",
+   "rdap": {
+    "ok": true,
+    "registered": "2023-10-01",
+    "expires": "2027-10-01",
+    "registrar": "GoDaddy.com, LLC"
+   }
+  },
+  {
+   "listName": "Money Rummy",
+   "appId": "money-rummy",
+   "domain": "moneyrummy.com",
+   "status": 200,
+   "finalUrl": "https://www.moneyrummy.com/",
+   "finalHost": "moneyrummy.com",
+   "title": "Money Rummy | Trusted Online Gaming site | Discover Exciting Slots, Rummy, Teenpatti, Aviator &amp; Claim Daily Mystery Bonuses!",
+   "rdap": {
+    "ok": true,
+    "registered": "2025-07-17",
+    "expires": "2028-07-17",
+    "registrar": "Gname.com Pte. Ltd."
+   }
+  },
+  {
+   "listName": "Neta VIP",
+   "appId": "neta-vip",
+   "domain": "netavip.com",
+   "status": 200,
+   "finalUrl": "http://netavip.com/",
+   "finalHost": "netavip.com",
+   "title": "",
+   "rdap": {
+    "ok": true,
+    "registered": "2024-12-20",
+    "expires": "2026-12-20",
+    "registrar": "GoDaddy.com, LLC"
+   }
+  },
+  {
+   "listName": "OK Rummy",
+   "appId": "ok-rummy",
+   "domain": "okrummy.com",
+   "status": 200,
+   "finalUrl": "https://www.okrummy.com/",
+   "finalHost": "okrummy.com",
+   "title": "OKRummy | Trusted Online Gaming site | Discover Exciting Slots, Rummy, Teenpatti, Aviator &amp; Claim Daily Mystery Bonuses!",
+   "rdap": {
+    "ok": true,
+    "registered": "2020-03-04",
+    "expires": "2030-03-04",
+    "registrar": "Gname.com Pte. Ltd."
+   }
+  },
+  {
+   "listName": "Rumble Rummy",
+   "appId": "rumble-rummy",
+   "domain": "rumblerummy.com",
+   "status": 200,
+   "finalUrl": "https://www.rumblerummyx.com/",
+   "finalHost": "rumblerummyx.com",
+   "title": "Rumble Rummy App - Play Rummy, Poker, Slots & Games",
+   "rdap": {
+    "ok": true,
+    "registered": "2025-03-16",
+    "expires": "2027-03-16",
+    "registrar": "NameSilo, LLC"
+   },
+   "rdapFinal": {
+    "ok": true,
+    "registered": "2026-06-12",
+    "expires": "2027-06-12",
+    "registrar": "NameSilo, LLC"
+   }
+  },
+  {
+   "listName": "Rummy 888",
+   "appId": "rummy-888",
+   "domain": "rummy888.com",
+   "status": 200,
+   "finalUrl": "https://www.rummy888.com/",
+   "finalHost": "rummy888.com",
+   "title": "Rummy888 | Trusted Online Gaming site | Discover Exciting Slots, Rummy, Teenpatti, Aviator &amp; Claim Daily Mystery Bonuses!",
+   "rdap": {
+    "ok": true,
+    "registered": "2023-06-21",
+    "expires": "2029-06-21",
+    "registrar": "NameCheap, Inc."
+   }
+  },
+  {
+   "listName": "Rummy 91",
+   "appId": "rummy-91",
+   "domain": "rummy91.com",
+   "status": 0,
+   "error": "TypeError",
+   "rdap": {
+    "ok": true,
+    "registered": "2022-04-20",
+    "expires": "2027-04-20",
+    "registrar": "Name.com, Inc."
+   }
+  },
+  {
+   "listName": "Rummy Ludo",
+   "appId": "rummy-ludo",
+   "domain": "rummyludo.com",
+   "status": 200,
+   "finalUrl": "https://www.rummyludo.com/",
+   "finalHost": "rummyludo.com",
+   "title": "RummyLudo Official - Real Cash Slots, Rummy &amp; Ludo App",
+   "rdap": {
+    "ok": true,
+    "registered": "2025-06-22",
+    "expires": "2031-06-22",
+    "registrar": "Gname.com Pte. Ltd."
+   }
+  },
+  {
+   "listName": "Rummy Zip",
+   "appId": "rummy-zip",
+   "domain": "rummyzip.com",
+   "status": 200,
+   "finalUrl": "https://rummyzip.com/",
+   "finalHost": "rummyzip.com",
+   "title": "RummyZip (Rummy Zip) | Slots &amp; Android APK Download",
+   "apk": {
+    "host": "rummyzip.com",
+    "file": "1790171675958-82cea72c-c729-46cd-8571-31ba008280ac.apk",
+    "status": 200,
+    "bytes": 35686571,
+    "lastModified": "Wed, 23 Sep 2026 13:54:36 GMT",
+    "type": "application/vnd.android.package-archive",
+    "finalHost": "rummyzip.com"
+   },
+   "rdap": {
+    "ok": true,
+    "registered": "2026-08-06",
+    "expires": "2032-08-06",
+    "registrar": "Gname.com Pte. Ltd."
+   }
+  },
+  {
+   "listName": "Rummy77",
+   "appId": "rummy77",
+   "domain": "rummy77.com",
+   "status": 200,
+   "finalUrl": "https://www.rummy77.win/",
+   "finalHost": "rummy77.win",
+   "title": "Rummy77 | Trusted Online Gaming site | Discover Exciting Slots, Rummy, Teenpatti, Aviator &amp; Claim Daily Mystery Bonuses!",
+   "rdap": {
+    "ok": true,
+    "registered": "2021-05-11",
+    "expires": "2028-05-11",
+    "registrar": "GoDaddy.com, LLC"
+   },
+   "rdapFinal": {
+    "ok": true,
+    "registered": "2025-11-21",
+    "expires": "2027-11-21",
+    "registrar": "NameSilo, LLC"
+   }
+  },
+  {
+   "listName": "Rush Gala",
+   "appId": "rush-gala",
+   "domain": "rushgala.com",
+   "status": 200,
+   "finalUrl": "https://rushgala.com/",
+   "finalHost": "rushgala.com",
+   "title": "Rush Gala| Trusted Online Gaming site | Discover Exciting Slots, Rummy, Teenpatti, Aviator & Claim Daily Mystery Bonuses!",
+   "rdap": {
+    "ok": true,
+    "registered": "2026-10-28",
+    "expires": "2027-10-28",
+    "registrar": "CV. Rumahweb Indonesia"
+   }
+  },
+  {
+   "listName": "Saga Slots",
+   "appId": "saga-slots",
+   "domain": "sagaslots.com",
+   "status": 200,
+   "finalUrl": "https://www.sagaslots.com/",
+   "finalHost": "sagaslots.com",
+   "title": "Saga Slots | Trusted Online Gaming site | Discover Exciting Slots, Rummy, Teenpatti, Aviator &amp; Claim Daily Mystery Bonuses!",
+   "rdap": {
+    "ok": true,
+    "registered": "2025-03-11",
+    "expires": "2032-03-11",
+    "registrar": "eNom, LLC"
+   }
+  },
+  {
+   "listName": "Share Slots",
+   "appId": "share-slots",
+   "domain": "shareslots.com",
+   "status": 403,
+   "finalUrl": "https://www.atom.com/name/ShareSlots",
+   "finalHost": "atom.com",
+   "title": "Just a moment...",
+   "rdap": {
+    "ok": true,
+    "registered": "2023-01-02",
+    "expires": "2027-01-02",
+    "registrar": "Unstoppable Domains Inc."
+   },
+   "rdapFinal": {
+    "ok": true,
+    "registered": "1995-06-22",
+    "expires": "2027-06-21",
+    "registrar": "Cloudflare, Inc."
+   }
+  },
+  {
+   "listName": "Slot Spin",
+   "appId": "slot-spin",
+   "domain": "slotspin.com",
+   "status": 0,
+   "error": "TypeError",
+   "rdap": {
+    "ok": true,
+    "registered": "2013-09-19",
+    "expires": "2028-09-19",
+    "registrar": "NameCheap, Inc."
+   }
+  },
+  {
+   "listName": "Slots Winner",
+   "appId": "slots-winner",
+   "domain": "slotswinner.com",
+   "status": 200,
+   "finalUrl": "https://www.slotswinner.com/",
+   "finalHost": "slotswinner.com",
+   "title": "Slotswinner — Play 300+ Free Arcade &amp; Slot Games | Android APK",
+   "rdap": {
+    "ok": true,
+    "registered": "2002-12-24",
+    "expires": "2027-12-24",
+    "registrar": "NameSilo, LLC"
+   }
+  },
+  {
+   "listName": "Spin 101",
+   "appId": "spin-101",
+   "domain": "spin101.com",
+   "status": 200,
+   "finalUrl": "https://www.spin101.com/",
+   "finalHost": "spin101.com",
+   "title": "Spin 101| Spin101, TeenPatti and Game Guide",
+   "rdap": {
+    "ok": true,
+    "registered": "2003-11-02",
+    "expires": "2027-11-02",
+    "registrar": "NameSilo, LLC"
+   }
+  },
+  {
+   "listName": "Spin 777",
+   "appId": "spin-777",
+   "domain": "spin777.com",
+   "status": 0,
+   "error": "TypeError",
+   "rdap": {
+    "ok": true,
+    "registered": "2004-02-18",
+    "expires": "2027-02-18",
+    "registrar": "CSC Corporate Domains, Inc."
+   }
+  },
+  {
+   "listName": "Spin Crush",
+   "appId": "spin-crush",
+   "domain": "spincrush.com",
+   "status": 200,
+   "finalUrl": "https://spincrush.com/",
+   "finalHost": "spincrush.com",
+   "title": "Spin Crush - Real Money Online Gaming Platform in India",
+   "downloadPage": "https://spincrush.com/download/",
+   "apk": {
+    "host": "d29gdfbvy4xwd1.cloudfront.net",
+    "file": "spincrush.apk",
+    "status": 200,
+    "bytes": 31588357,
+    "lastModified": "Mon, 02 Nov 2026 09:30:31 GMT",
+    "type": "application/vnd.android.package-archive",
+    "finalHost": "d29gdfbvy4xwd1.cloudfront.net"
+   },
+   "rdap": {
+    "ok": true,
+    "registered": "2014-09-05",
+    "expires": "2035-09-05",
+    "registrar": "GoDaddy.com, LLC"
+   }
+  },
+  {
+   "listName": "Spin Gold",
+   "appId": "spin-gold",
+   "domain": "spingold.com",
+   "status": 200,
+   "finalUrl": "https://www.spingold.com/",
+   "finalHost": "spingold.com",
+   "title": "Spin Gold | Trusted Online Gaming site | Discover Exciting Slots, Rummy, Teenpatti, Aviator &amp; Claim Daily Mystery Bonuses!",
+   "rdap": {
+    "ok": true,
+    "registered": "2003-05-23",
+    "expires": "2027-05-23",
+    "registrar": "Gname.com Pte. Ltd."
+   }
+  },
+  {
+   "listName": "Spin Lucky",
+   "appId": "spin-lucky",
+   "domain": "spinlucky.com",
+   "status": 200,
+   "finalUrl": "https://www.spinlucky.com/",
+   "finalHost": "spinlucky.com",
+   "title": "Spin Lucky-Spin now and be the lucky player",
+   "rdap": {
+    "ok": true,
+    "registered": "2017-05-07",
+    "expires": "2029-05-07",
+    "registrar": "NameSilo, LLC"
+   }
+  },
+  {
+   "listName": "Spin Rummy",
+   "appId": "spin-rummy",
+   "domain": "spinrummy.com",
+   "status": 200,
+   "finalUrl": "https://spinrummy.com/",
+   "finalHost": "spinrummy.com",
+   "title": "Spin Rummy — Your world of games",
+   "rdap": {
+    "ok": true,
+    "registered": "2024-05-04",
+    "expires": "2027-05-04",
+    "registrar": "Gname.com Pte. Ltd."
+   }
+  },
+  {
+   "listName": "Spin Winner",
+   "appId": "spin-winner",
+   "domain": "spinwinner.com",
+   "status": 200,
+   "finalUrl": "https://spinwinner.com/",
+   "finalHost": "spinwinner.com",
+   "title": "Spin Winner | Play&amp;Win Real Cash | Download Spin Winner Now",
+   "apk": {
+    "host": "spinwinner.com",
+    "file": "spinwinner_1FWSK4JYYUR.apk",
+    "status": 200,
+    "bytes": null,
+    "lastModified": null,
+    "type": "application/vnd.android.package-archive",
+    "finalHost": "spinwinner.com"
+   },
+   "rdap": {
+    "ok": true,
+    "registered": "2005-02-06",
+    "expires": "2030-02-06",
+    "registrar": "NameSilo, LLC"
+   }
+  },
+  {
+   "listName": "Spindost",
+   "appId": "spindost",
+   "domain": "spindost.com",
+   "status": 200,
+   "finalUrl": "https://www.spindost.com/",
+   "finalHost": "spindost.com",
+   "title": "SPIN DOST| Trusted Online Gaming site | Discover Exciting Slots, Rummy, Teenpatti, Aviator &amp; Claim Daily Mystery Bonuses!",
+   "rdap": {
+    "ok": true,
+    "registered": "2026-11-03",
+    "expires": "2027-11-03",
+    "registrar": "CV. Rumahweb Indonesia"
+   }
+  },
+  {
+   "listName": "Top Rummy",
+   "appId": "top-rummy",
+   "domain": "toprummy.com",
+   "status": 200,
+   "finalUrl": "https://www.toprummy.com/",
+   "finalHost": "toprummy.com",
+   "title": "Spin Rummmy | Trusted Online Gaming site | Discover Exciting Slots, Rummy, Teenpatti, Aviator &amp; Claim Daily Mystery Bonuses!",
+   "rdap": {
+    "ok": true,
+    "registered": "2006-11-03",
+    "expires": "2028-11-03",
+    "registrar": "NameCheap, Inc."
+   }
+  },
+  {
+   "listName": "VIP Rummy",
+   "appId": "vip-rummy",
+   "domain": "viprummy.com",
+   "status": 200,
+   "finalUrl": "https://www.viprummy.com/",
+   "finalHost": "viprummy.com",
+   "title": "VIP Rummy| Trusted Online Gaming site | Discover Exciting Slots, Rummy, Teenpatti, Aviator &amp; Claim Daily Mystery Bonuses!",
+   "rdap": {
+    "ok": true,
+    "registered": "2006-10-18",
+    "expires": "2028-10-18",
+    "registrar": "GoDaddy.com, LLC"
+   }
+  },
+  {
+   "listName": "WINRUMMY",
+   "appId": "winrummy",
+   "domain": "winrummy.com",
+   "status": 200,
+   "finalUrl": "https://www.winrummy.com/",
+   "finalHost": "winrummy.com",
+   "title": "WINRummy | Trusted Online Gaming site | Discover Exciting Slots, Rummy, Teenpatti, Aviator &amp; Claim Daily Mystery Bonuses!",
+   "rdap": {
+    "ok": true,
+    "registered": "2013-08-13",
+    "expires": "2030-08-13",
+    "registrar": "Gname.com Pte. Ltd."
+   }
+  },
+  {
+   "listName": "Yes Spin",
+   "appId": "yes-spin",
+   "domain": "yesspin.com",
+   "status": 200,
+   "finalUrl": "https://www.yesspin.com/",
+   "finalHost": "yesspin.com",
+   "title": "YES SPIN - Rs 500 New User Bonus, Win Real Cash Daily",
+   "rdap": {
+    "ok": true,
+    "registered": "2024-03-15",
+    "expires": "2027-03-15",
+    "registrar": "Gname.com Pte. Ltd."
+   }
+  },
+  {
+   "listName": "Yn 777",
+   "appId": "yn-777",
+   "domain": "yn777.com",
+   "status": 200,
+   "finalUrl": "https://www.yn777.com/",
+   "finalHost": "yn777.com",
+   "title": "YN777 | Trusted Online Gaming site | Discover Exciting Slots, Rummy, Teenpatti, Aviator &amp; Claim Daily Mystery Bonuses!",
+   "rdap": {
+    "ok": true,
+    "registered": "2005-05-19",
+    "expires": "2027-05-19",
+    "registrar": "GoDaddy.com, LLC"
+   }
+  },
+  {
+   "listName": "Yono 777",
+   "appId": "yono-777",
+   "domain": "yono777.com",
+   "status": 200,
+   "finalUrl": "https://yono777main.com/",
+   "finalHost": "yono777main.com",
+   "title": "YONO 777 | YONO777 | Official YONO Platform | 200%cashback | Slots, Aviator & Rummy",
+   "rdap": {
+    "ok": true,
+    "registered": "2023-04-10",
+    "expires": "2028-04-10",
+    "registrar": "NameSilo, LLC"
+   },
+   "rdapFinal": {
+    "ok": true,
+    "registered": "2026-05-17",
+    "expires": "2027-05-17",
+    "registrar": "Gname.com Pte. Ltd."
+   }
+  },
+  {
+   "listName": "Yono Arcade",
+   "appId": "yono-arcade",
+   "domain": "yonoarcade.com",
+   "status": 200,
+   "finalUrl": "https://www.yonoarcade.com/",
+   "finalHost": "yonoarcade.com",
+   "title": "Yonoarcade | Yono Arcade | Cumulative registered users 50 million | Slots, Rummy, Aviator,Teenpatti, Cash Games",
+   "rdap": {
+    "ok": true,
+    "registered": "2021-11-25",
+    "expires": "2028-11-25",
+    "registrar": "GoDaddy.com, LLC"
+   }
+  },
+  {
+   "listName": "Yono Games",
+   "appId": "yono-games",
+   "domain": "yonogames.com",
+   "status": 200,
+   "finalUrl": "https://yonogames.com/",
+   "finalHost": "yonogames.com",
+   "title": "Yono Games - Online Ludo, Rummy, Poker &amp; Best India App",
+   "rdap": {
+    "ok": true,
+    "registered": "2021-07-23",
+    "expires": "2032-07-23",
+    "registrar": "Name.com, Inc."
+   }
+  },
+  {
+   "listName": "Yono Rummy",
+   "appId": "yono-rummy",
+   "domain": "yonorummy.com",
+   "status": 200,
+   "finalUrl": "http://yonorummy.com/",
+   "finalHost": "yonorummy.com",
+   "title": "Yono Rummy | YonoRummy, Teen Patti and Game Guides",
+   "downloadPage": "http://yonorummy.com/yono-rummy-apk-download.html",
+   "apk": {
+    "host": "d35xoc2ezi3ki5.cloudfront.net",
+    "file": "yonorummy1.apk",
+    "status": 200,
+    "bytes": 31661356,
+    "lastModified": "Thu, 26 Nov 2026 13:01:55 GMT",
+    "type": "application/vnd.android.package-archive",
+    "finalHost": "d35xoc2ezi3ki5.cloudfront.net"
+   },
+   "rdap": {
+    "ok": true,
+    "registered": "2022-01-17",
+    "expires": "2032-01-17",
+    "registrar": "NameSilo, LLC"
+   }
+  },
+  {
+   "listName": "Yono Slots",
+   "appId": "yono-slots",
+   "domain": "yonoslots.com",
+   "status": 200,
+   "finalUrl": "https://yonoslots.com/",
+   "finalHost": "yonoslots.com",
+   "title": "Yono Slots – Official Online Slots App | ₹50 Free Bonus, APK Download 2026",
+   "apk": {
+    "host": "d1klkzonq0wlhb.cloudfront.net",
+    "file": "yonoslots_KU8VAMQ2NBU.apk",
+    "status": 200,
+    "bytes": 31593029,
+    "lastModified": "Fri, 20 Nov 2026 14:46:57 GMT",
+    "type": "application/vnd.android.package-archive",
+    "finalHost": "d1klkzonq0wlhb.cloudfront.net"
+   },
+   "rdap": {
+    "ok": true,
+    "registered": "2023-09-25",
+    "expires": "2029-09-25",
+    "registrar": "Gname.com Pte. Ltd."
+   }
+  },
+  {
+   "listName": "Yono VIP",
+   "appId": "yono-vip",
+   "domain": "yonovip.com",
+   "status": 200,
+   "finalUrl": "https://www.yonovip.com/",
+   "finalHost": "yonovip.com",
+   "title": "YONOVIP | YONO VIP | UONOVIP | UONO VIP | Trusted Online Gaming site | Discover Exciting Slots, Rummy, Teenpatti, Aviator &amp; Claim Daily Mystery Bonuses!",
+   "rdap": {
+    "ok": true,
+    "registered": "2024-02-16",
+    "expires": "2027-02-16",
+    "registrar": "GoDaddy.com, LLC"
+   }
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+---
+import { NAV } from '@/lib/site';
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path === href || (href !== '/' && path.startsWith(href));
+---
+<header class="border-b border-forest-950 bg-forest-900 text-cream">
+  <div class="border-b border-forest-800 bg-forest-950/60">
+    <p class="wrap py-1.5 text-[0.78rem] text-ink-2">
+      Independent directory. Not affiliated with SBI, YONO by SBI or any app developer. <a href="/disclaimer/" class="text-amber-100 decoration-amber-100/40" data-nav="topbar">Disclaimer</a>
+    </p>
+  </div>
+  <div class="wrap flex items-center justify-between gap-3 py-3">
+    <a href="/" class="flex items-center gap-2 text-cream no-underline" aria-label="IndYonoRummy home" data-nav="logo">
+      <img src="/logo.png" alt="" width="38" height="38" class="shrink-0" />
+      <span class="font-display text-[1.28rem] leading-none tracking-tight">IndYono<span class="text-amber-500">Rummy</span></span>
+    </a>
+
+    <nav aria-label="Primary" class="hidden md:block">
+      <ul class="flex items-center gap-1 text-[0.94rem]">
+        {NAV.map((n) => (
+          <li><a href={n.href} data-nav="header" aria-current={isCurrent(n.href) ? 'page' : undefined}
+            class="rounded px-3 py-2 text-cream/90 no-underline hover:bg-forest-800 hover:text-cream aria-[current=page]:bg-forest-800 aria-[current=page]:text-amber-100">{n.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <details class="group relative md:hidden">
+      <summary class="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-md border border-forest-700 px-3 text-sm font-semibold [&::-webkit-details-marker]:hidden">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        Menu
+      </summary>
+      <nav aria-label="Mobile" class="menu-panel absolute right-0 z-30 mt-2 w-60 rounded-md border border-rule bg-white p-1.5 text-ink shadow-lg">
+        <ul>
+          {NAV.map((n) => (
+            <li><a href={n.href} data-nav="mobile-menu" aria-current={isCurrent(n.href) ? 'page' : undefined}
+              class="block rounded px-3 py-2.5 text-ink no-underline hover:bg-paper-2 aria-[current=page]:font-semibold aria-[current=page]:text-emerald-700">{n.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </details>
+  </div>
+  <form action="/apps/" method="get" role="search" class="wrap pb-3">
+    <label for="site-q" class="sr-only">Search the app directory</label>
+    <div class="flex overflow-hidden rounded-md border border-forest-700 bg-forest-950/40 focus-within:border-amber-500">
+      <input id="site-q" name="q" type="search" autocomplete="off" placeholder="Search apps, e.g. Yono Rummy, Teen Patti…"
+        class="min-h-11 w-full bg-transparent px-3 text-[0.95rem] text-cream placeholder:text-cream/55" />
+      <button class="shrink-0 bg-amber-500 px-4 text-sm font-semibold text-forest-950 hover:bg-amber-100" type="submit">Search</button>
+    </div>
+  </form>
+</header>

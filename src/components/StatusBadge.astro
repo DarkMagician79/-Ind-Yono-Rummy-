@@ -1,0 +1,15 @@
+---
+import { STATUS_LABEL } from '@/lib/text';
+interface Props { status: keyof typeof STATUS_LABEL }
+const { status } = Astro.props;
+const cls = {
+  unverified: 'border-amber-600/40 bg-amber-50 text-amber-700',
+  'site-confirmed': 'border-emerald-700/40 bg-emerald-50 text-emerald-700',
+  'partially-verified': 'border-emerald-700/30 bg-emerald-50 text-emerald-700',
+  verified: 'border-emerald-700 bg-emerald-700 text-white',
+}[status];
+---
+<span class={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[0.72rem] font-semibold ${cls}`}>
+  <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="currentColor" opacity={status === 'unverified' ? 0.35 : 1} /></svg>
+  {STATUS_LABEL[status]}
+</span>

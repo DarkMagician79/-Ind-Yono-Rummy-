@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import { breadcrumbLd } from '@/lib/schema';
+import { formatDate } from '@/lib/site';
+const items = (await getCollection('blog', (e) => !e.data.draft)).sort((a, b) => b.data.published.localeCompare(a.data.published));
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Updates', href: '/blog/' }];
+---
+<Base title="Updates: Online Gaming Law and Yono App News" description="Dated updates on Indian online gaming law, government blocking orders and changes to the Yono apps we track. Every update cites its sources." jsonLd={[breadcrumbLd(crumbs)]}>
+  <div class="wrap pt-6">
+    <Breadcrumbs crumbs={crumbs} />
+    <h1 class="mt-3 text-[1.8rem] sm:text-[2.2rem]">Updates</h1>
+    <ul class="mt-6 max-w-3xl divide-y divide-rule border-y border-rule">
+      {items.map((g) => (
+        <li class="py-4">
+          <h2 class="text-xl"><a href={`/blog/${g.id}/`} class="text-cream no-underline hover:text-emerald-700" data-nav="blog-index">{g.data.title}</a></h2>
+          <p class="mt-1 text-ink-2">{g.data.description}</p>
+          <p class="mt-1 text-xs text-ink-3">Updated <time datetime={g.data.updated}>{formatDate(g.data.updated)}</time></p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>

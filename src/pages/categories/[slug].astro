@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import CategoryIcon from '@/components/CategoryIcon.astro';
+import AppCard from '@/components/AppCard.astro';
+import LegalNotice from '@/components/LegalNotice.astro';
+import { breadcrumbLd } from '@/lib/schema';
+
+export async function getStaticPaths() {
+  const cats = await getCollection('categories');
+  return cats.map((c) => ({ params: { slug: c.id }, props: { cat: c, all: cats } }));
+}
+const { cat, all } = Astro.props;
+const apps = (await getCollection('apps', (a) => a.data.category.id === cat.id))
+  .sort((a, b) => Number(b.data.indexable) - Number(a.data.indexable) || a.data.name.localeCompare(b.data.name));
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Categories', href: '/categories/' }, { name: cat.data.short, href: `/categories/${cat.id}/` }];
+const reviewed = apps.filter((a) => a.data.indexable);
+// A category is indexed only when it lists at least one reviewed profile; otherwise it is a thin list of noindex pages.
+const indexable = reviewed.length > 0;
+const itemList = reviewed.length ? { '@type': 'ItemList', name: cat.data.name, numberOfItems: reviewed.length,
+  itemListElement: reviewed.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: a.data.name, url: `https://indyonorummy.com/${a.id}/` })) } : null;
+---
+<Base title={`${cat.data.short} Yono Apps: ${apps.length} Listed & Sourced`} index={indexable} description={`${cat.data.description.slice(0, 110)} ${apps.length} apps listed with sources.`.slice(0, 160)}
+  jsonLd={[breadcrumbLd(crumbs), itemList]}>
+  <div class="wrap pt-6">
+    <Breadcrumbs crumbs={crumbs} />
+    <div class="mt-3 flex items-center gap-3">
+      <span class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">
+        <CategoryIcon id={cat.id} size={30} />
+      </span>
+      <h1 class="text-[1.8rem] sm:text-[2.2rem]">{cat.data.name}</h1>
+    </div>
+    <p class="mt-2 max-w-2xl text-ink-2">{cat.data.description}</p>
+    <nav aria-label="Other categories" class="-mx-1 mt-5 flex gap-1.5 overflow-x-auto px-1 pb-1">
+      {all.map((c) => <a href={`/categories/${c.id}/`} class="chip shrink-0" aria-current={c.id === cat.id ? 'page' : undefined} data-nav="category-chips" data-cat-select={c.id}>{c.data.short}</a>)}
+    </nav>
+    <div class="mt-6 grid gap-8 lg:grid-cols-[1fr_300px]">
+      <ul class="grid min-w-0 content-start gap-2 sm:grid-cols-2">
+        {apps.map((a) => <AppCard app={a} categoryName={cat.data.short} vt />)}
+      </ul>
+      <aside><LegalNotice compact /></aside>
+    </div>
+  </div>
+</Base>

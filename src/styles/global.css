@@ -1,0 +1,258 @@
+@import 'tailwindcss';
+
+/* Dark "game portal" theme (2026-12-01). Token names are kept so components switch over automatically:
+   paper = page background, white = raised surface, ink = body text, cream = headings/emphasis on dark. */
+@theme {
+  --color-forest-950: #040906;
+  --color-forest-900: #0a1610;
+  --color-forest-800: #10231a;
+  --color-forest-700: #1c3a2b;
+  --color-emerald-700: #3ddc97;
+  --color-emerald-600: #2cc283;
+  --color-emerald-100: #1a4231;
+  --color-emerald-50: #0f2a1f;
+  --color-amber-700: #f4b740;
+  --color-amber-600: #e5a42c;
+  --color-amber-500: #f6c04d;
+  --color-amber-100: #f8e3b5;
+  --color-amber-50: #2a210e;
+  --color-paper: #07100c;
+  --color-paper-2: #0c1813;
+  --color-white: #11201a;
+  --color-cream: #f5efe0;
+  --color-gold: #f6c04d;
+  --color-ink: #e6eee9;
+  --color-ink-2: #b7c9be;
+  --color-ink-3: #8ca596;
+  --color-rule: #213628;
+  --color-alert-700: #ff8a7a;
+  --color-alert-50: #2b1210;
+
+  /* No web fonts: zero font requests, no layout shift. Serif display gives the editorial voice. */
+  --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, 'Noto Serif', serif;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    color-scheme: dark;
+    background: var(--color-paper);
+  }
+  body {
+    @apply text-ink font-sans antialiased;
+    font-size: 1rem;
+    line-height: 1.6;
+    /* Card-table backdrop: soft emerald and gold light pools on near-black felt. */
+    background:
+      radial-gradient(60rem 40rem at 85% -10%, rgb(61 220 151 / 0.10), transparent 60%),
+      radial-gradient(50rem 35rem at -10% 20%, rgb(246 192 77 / 0.06), transparent 60%),
+      var(--color-paper);
+    background-attachment: fixed;
+  }
+  h1, h2, h3 {
+    @apply font-display text-cream;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  a {
+    @apply text-emerald-700 underline decoration-emerald-700/30 underline-offset-[3px];
+  }
+  a:hover { @apply decoration-emerald-700; }
+  :focus-visible {
+    outline: 3px solid var(--color-emerald-700);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  header :focus-visible, footer :focus-visible { outline-color: var(--color-amber-500); }
+  input, select, textarea { border-color: var(--color-ink-3) !important; }
+  header input { border-color: transparent !important; }
+  ::selection { background: var(--color-amber-600); color: var(--color-forest-950); }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+  .eyebrow {
+    @apply font-sans text-[0.72rem] font-semibold tracking-[0.14em] uppercase text-amber-700;
+  }
+  .rule-top { border-top: 1px solid var(--color-rule); }
+  .card { @apply rounded-xl border border-rule bg-white/80; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.03); }
+  .btn {
+    @apply inline-flex min-h-11 items-center gap-2 rounded-lg px-4 text-sm font-semibold no-underline transition-colors;
+  }
+  /* Gold "chip" button with a soft glow. */
+  .btn-primary {
+    @apply text-forest-950;
+    background: linear-gradient(180deg, #ffd56b, #f0aa2a);
+    box-shadow: 0 8px 22px -10px rgb(246 192 77 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.45);
+  }
+  .btn-primary:hover { background: linear-gradient(180deg, #ffe08a, #f5b63c); }
+  .btn-quiet { @apply border border-rule bg-white text-cream hover:border-emerald-600/70; }
+  .chip {
+    @apply inline-flex min-h-9 items-center rounded-full border border-rule bg-white px-3 text-sm text-ink-2 no-underline hover:border-emerald-600/70 hover:text-cream;
+  }
+  .btn-get-app {
+    background: linear-gradient(180deg, #22c776, #1a9e5e);
+    color: #fff;
+    box-shadow: 0 4px 12px -4px rgb(34 199 118 / 0.6);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-get-app:hover { transform: scale(1.1); box-shadow: 0 6px 18px -4px rgb(34 199 118 / 0.8); }
+  .btn-get-app:active { transform: scale(0.95); }
+  .chip[aria-pressed='true'], .chip[aria-current='page'] {
+    @apply border-amber-500 text-forest-950;
+    background: linear-gradient(180deg, #ffd56b, #f0aa2a);
+    box-shadow: 0 0 18px -6px rgb(246 192 77 / 0.8);
+  }
+  /* Gold gradient text for display headlines. */
+  .text-gold {
+    background: linear-gradient(180deg, #ffe39a 0%, #f6c04d 55%, #d9962a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* Subtle card-suit pattern for hero panels (decorative). */
+  .suit-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%233ddc97' fill-opacity='0.05'%3E%3Cpath d='M20 10c-5 5-9 8-9 12 0 3 2 5 5 5 2 0 3-1 4-2l-2 6h4l-2-6c1 1 2 2 4 2 3 0 5-2 5-5 0-4-4-7-9-12z'/%3E%3Cpath d='M80 70s-9-5-9-11c0-3 2-5 5-5 2 0 3 1 4 2 1-1 2-2 4-2 3 0 5 2 5 5 0 6-9 11-9 11z'/%3E%3Cpath d='M80 10l7 8-7 8-7-8z'/%3E%3Ccircle cx='17' cy='76' r='4'/%3E%3Ccircle cx='25' cy='76' r='4'/%3E%3Ccircle cx='21' cy='69' r='4'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* Long-form editorial content */
+  .prose-iyr { @apply max-w-[68ch] text-[1.0625rem] text-ink; }
+  .prose-iyr > * + * { margin-top: 1.05em; }
+  .prose-iyr h2 { @apply mt-10 text-2xl; }
+  .prose-iyr h3 { @apply mt-7 text-xl; }
+  .prose-iyr ul { @apply list-disc pl-6; }
+  .prose-iyr ol { @apply list-decimal pl-6; }
+  .prose-iyr li + li { margin-top: 0.35em; }
+  .prose-iyr blockquote { @apply border-l-4 border-amber-500 bg-amber-50 px-4 py-3 text-ink-2; }
+  .prose-iyr table { @apply w-full border-collapse text-sm; }
+  .prose-iyr th, .prose-iyr td { @apply border border-rule px-3 py-2 text-left align-top; }
+  .prose-iyr th { @apply bg-paper-2 font-semibold; }
+  .prose-iyr strong { @apply text-cream; }
+}
+
+/* ---------- Layout helpers ---------- */
+@layer components {
+  /* Horizontal swipe rail (mobile-first). Edge-to-edge on phones, faded edges hint that it scrolls. */
+  .rail {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1rem;
+    scrollbar-width: none;
+    padding: 2.75rem 1.25rem 2.5rem;
+    margin-block: -2.4rem -2.2rem;
+    scroll-padding-inline: 1.25rem;
+    margin-inline: -1rem;
+    mask-image: linear-gradient(to right, transparent 0, #000 0.75rem, #000 calc(100% - 2rem), transparent 100%);
+  }
+  .rail::-webkit-scrollbar { display: none; }
+  .rail > * { flex: 0 0 auto; scroll-snap-align: start; }
+  .rail { position: relative; z-index: 1; }
+  @media (min-width: 640px) {
+    .rail { padding-inline: 1.25rem; margin-inline: -1.25rem; scroll-padding-inline: 1.25rem; }
+  }
+}
+
+/* ---------- Motion ----------
+   Transform/opacity only (no layout shift). Everything below is skipped when the visitor prefers reduced motion. */
+@keyframes iyr-fade-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes iyr-pop { from { opacity: 0; transform: translateY(10px) scale(0.88); } to { opacity: 1; transform: none; } }
+@keyframes iyr-menu { from { opacity: 0; transform: translateY(-6px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes iyr-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes iyr-shimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
+@keyframes iyr-scale-in { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: none; } }
+@keyframes iyr-slide-up { from { opacity: 0; transform: translateY(100%); } to { opacity: 1; transform: none; } }
+@keyframes iyr-pulse-soft { 0%, 100% { box-shadow: 0 0 0 0 rgb(61 220 151 / 0.4); } 50% { box-shadow: 0 0 20px 4px rgb(61 220 151 / 0.15); } }
+@keyframes iyr-bounce-in { 0% { opacity: 0; transform: translateY(8px) scale(0.95); } 60% { transform: translateY(-2px) scale(1.01); } 100% { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Cross-document page transitions (progressive: browsers without support just navigate). */
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.22s; }
+  ::view-transition-group(*) { animation-duration: 0.32s; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+  /* Staggered entrance: set --i on each item. */
+  .anim-pop { animation: iyr-pop 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 45ms); }
+  .anim-fade { animation: iyr-fade-up 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 70ms); }
+  .anim-float { animation: iyr-float 5s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -0.6s); }
+  .anim-scale-in { animation: iyr-scale-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: 0.15s; }
+  .anim-bounce { animation: iyr-bounce-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 60ms); }
+  .anim-slide-up { animation: iyr-slide-up 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .js .stagger > *:not(.anim-bounce) { opacity: 0; }
+
+  /* Gold shimmer sweep on primary CTA buttons. */
+  .btn-primary { position: relative; overflow: hidden; }
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 20%, rgb(255 255 255 / 0.35) 40%, rgb(255 255 255 / 0.55) 50%, rgb(255 255 255 / 0.35) 60%, transparent 80%);
+    background-size: 200% 100%;
+    animation: iyr-shimmer 3.5s ease-in-out 1.2s infinite;
+    pointer-events: none;
+  }
+
+  /* Download CTA card soft pulse. */
+  .dl-cta { animation: iyr-pulse-soft 3s ease-in-out 0.8s infinite; }
+
+  /* Sticky download bar entrance. */
+  .sticky-dl { animation: iyr-slide-up 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+  /* Scroll-revealed sections (scroll-driven; no JavaScript). Unsupported browsers show content immediately. */
+  @supports (animation-timeline: view()) {
+    .reveal { animation: iyr-fade-up linear both; animation-timeline: view(); animation-range: entry 0% entry 28%; }
+  }
+
+  /* Micro-interactions */
+  .lift { transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease; }
+  .lift:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -16px rgb(61 220 151 / 0.45), 0 0 0 1px rgb(61 220 151 / 0.18); }
+  .group:hover .grow-logo-glow { box-shadow: 0 0 22px -4px rgb(246 192 77 / 0.6); }
+  .lift:active { transform: translateY(0) scale(0.98); transition-duration: 0.08s; }
+  .nudge { transition: transform 0.18s ease; }
+  .group:hover .nudge, .group:focus-visible .nudge { transform: translateX(3px); }
+  .grow-logo { transition: transform 0.2s ease; }
+  .group:hover .grow-logo { transform: scale(1.06); }
+
+  /* Green download button pulse on hover. */
+  .btn-get-app { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+
+  details[open] > .menu-panel { animation: iyr-menu 0.18s ease-out; }
+  .tab-active-dot { animation: iyr-pop 0.3s ease-out both; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  .stagger > * { opacity: 1; }
+}
+
+/* ---------- Gold logo glow (stronger, always on) ---------- */
+@layer components {
+  .logo-glow {
+    box-shadow: 0 0 0 2px rgb(255 210 100 / 0.9), 0 0 14px 3px rgb(246 192 77 / 0.75), 0 0 26px 6px rgb(246 192 77 / 0.35);
+    transition: box-shadow 0.22s ease, transform 0.22s ease;
+  }
+  .group:hover .logo-glow, .logo-glow:hover {
+    box-shadow: 0 0 0 2.5px rgb(255 224 140 / 1), 0 0 18px 5px rgb(246 192 77 / 0.95), 0 0 30px 8px rgb(246 192 77 / 0.5);
+  }
+  /* Fold-out panel (details/summary) used to keep pages short. */
+  .panel { @apply rounded-xl border border-rule bg-white/80; }
+  .panel > summary { @apply flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 font-semibold text-cream; }
+  .panel > summary::-webkit-details-marker { display: none; }
+  .panel > summary .chev { transition: transform 0.2s ease; }
+  .panel[open] > summary .chev { transform: rotate(180deg); }
+  .panel > .panel-body { @apply border-t border-rule px-4 pb-4 pt-3; }
+}
+@keyframes iyr-glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 2px rgb(255 210 100 / 0.9), 0 0 14px 3px rgb(246 192 77 / 0.75), 0 0 26px 6px rgb(246 192 77 / 0.35); }
+  50% { box-shadow: 0 0 0 2.5px rgb(255 224 140 / 1), 0 0 18px 5px rgb(246 192 77 / 0.95), 0 0 30px 8px rgb(246 192 77 / 0.5); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .glow-pulse { animation: iyr-glow-pulse 3.2s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -0.4s); }
+  .panel[open] > .panel-body { animation: iyr-fade-up 0.25s ease-out; }
+}

@@ -1,0 +1,33 @@
+---
+import Page from '@/layouts/Page.astro';
+---
+<Page title="Application Verification Policy" description="How IndYonoRummy verifies developer names, package names, versions and store listings for Yono apps, and what Verified, Partly verified and Unverified mean." updated="2026-12-01">
+  <h2>Status labels</h2>
+  <table>
+    <thead><tr><th>Label</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Verified</strong></td><td>Developer, package name and distribution channel confirmed from an official store listing or directly from a developer whose identity we confirmed.</td></tr>
+      <tr><td><strong>Partly verified</strong></td><td>At least one fact confirmed from an official source. Every fact we could not confirm is individually marked "Not verified".</td></tr>
+      <tr><td><strong>Website confirmed</strong></td><td>A live website under the app's name was found on the date shown. Details such as the operator are recorded <em>as stated on that website</em> and are not independently confirmed. The site is not linked.</td></tr>
+      <tr><td><strong>Unverified</strong></td><td>No developer, package or official channel has been confirmed for the app the name refers to. We publish only that the name appears on cited sources, plus any dated observations of our own (for example, same-named store listings), clearly labelled.</td></tr>
+    </tbody>
+  </table>
+  <h2>What counts as an official source</h2>
+  <ul>
+    <li>Google Play or Apple App Store listing pages, read directly, with the access date recorded.</li>
+    <li>A developer's own domain, where its ownership links to a store listing.</li>
+    <li>Government gazettes, MeitY, PIB and India Code, for legal facts.</li>
+  </ul>
+  <p>APK mirror sites, "Yono" list sites, social media posts and video descriptions are <strong>not</strong> official sources. We may cite them to show where a name or claim appears, but never as confirmation.</p>
+  <h2>What we check for each fact</h2>
+  <ul>
+    <li><strong>Developer:</strong> the name shown on the store listing.</li>
+    <li><strong>Package name:</strong> the <code>id=</code> value in the official store URL.</li>
+    <li><strong>Version and Android requirement:</strong> as shown on the store listing. If the store shows "Varies with device" or nothing, we record it as not verified.</li>
+    <li><strong>Real money:</strong> the listing's own description. Third-party descriptions are labelled as such.</li>
+  </ul>
+  <h2>Store links</h2>
+  <p>We link to an official store page only when the listing describes a game with no real-money stakes. The link is a citation, not a recommendation. We never link to APK files.</p>
+  <h2>Developers</h2>
+  <p>Developers can request a correction through our <a href="/contact/">contact page</a>. Verification is free and cannot be bought.</p>
+</Page>

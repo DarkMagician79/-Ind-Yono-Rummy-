@@ -1,0 +1,702 @@
+{
+  "_note": "Revision 2 (2026-12-01): 73 apps. Keyword-first, click-oriented, no legal wording, no offers or download promises. Titles render WITHOUT the site suffix. 'needs' = on-page content required before the metadata is truthful. Pending owner approval.",
+  "yono-rummy": {
+    "group": "A",
+    "primary": "yono rummy",
+    "hook": "3 versions compared",
+    "title": "Yono Rummy App & Game: 3 Versions Compared (2026)",
+    "description": "\"Yono Rummy\" is used by one APK and two separate Google Play games. Compare their developers, game rules, real-money status and user complaints in one place.",
+    "needs": []
+  },
+  "yono-games": {
+    "group": "A",
+    "primary": "yono games",
+    "hook": "which country",
+    "title": "Yono Games APK: Who Runs It & Which Country? (2026)",
+    "description": "Who is behind Yono Games, and which country is it from? What we could and couldn't trace about the operator, the APK, Google Play results and user complaints.",
+    "needs": []
+  },
+  "yono-777": {
+    "group": "A",
+    "primary": "yono 777",
+    "hook": "old version / Indian APK",
+    "title": "Yono 777 APK: Old Version, Indian APK & Who Publishes It",
+    "description": "Searching for the Yono 777 APK, an old version or the \"Indian APK\"? See what is known about who publishes Yono 777 and why old APK files carry extra risk.",
+    "needs": [
+      "Section: old APK versions and their risks"
+    ]
+  },
+  "yono-vip": {
+    "group": "A",
+    "primary": "yono vip app",
+    "hook": "old vs latest version",
+    "title": "Yono VIP App APK: Old vs Latest Version, Facts Checked",
+    "description": "Yono VIP is searched as an APK in old and latest versions. Check what is known about the Yono VIP app, who runs it, and what to verify before installing it.",
+    "needs": [
+      "Section: old vs latest versions"
+    ]
+  },
+  "yono-slots": {
+    "group": "A",
+    "primary": "yono slots",
+    "hook": "SBI YONO confusion",
+    "title": "Yono Slots Game APK vs SBI YONO: What It Really Is",
+    "description": "Yono Slots is a slot game APK with no known link to SBI's YONO banking app. See what is known about Yono Slots, its publisher and where the APK comes from.",
+    "needs": [
+      "Link to the Yono vs SBI YONO guide"
+    ]
+  },
+  "yono-arcade": {
+    "group": "A",
+    "primary": "yono arcade apk",
+    "hook": "Plus / old versions / updates",
+    "title": "Yono Arcade APK: Plus, Old Versions, Updates & Login",
+    "description": "Yono Arcade is searched as a Plus APK, in old versions, as updates and for login. Learn what is verified about Yono Arcade and how to judge any APK update file.",
+    "needs": [
+      "Section: unofficial updates, Plus editions and old versions"
+    ]
+  },
+  "yono-all-games": {
+    "group": "A",
+    "primary": "yono all games apk",
+    "hook": "one app or a bundle",
+    "title": "Yono All Games APK: One App or a Bundle of Many?",
+    "description": "Is \"Yono All Games\" one APK or a list of many apps? See which titles the name usually refers to, and browse every Yono app in our A–Z directory.",
+    "needs": [
+      "Section: what the name covers, linking to /apps/"
+    ]
+  },
+  "rummy-91": {
+    "group": "B",
+    "primary": "rummy 91",
+    "hook": "4 apps share the name",
+    "title": "Rummy 91 App Login: 4 Play Store Apps Share This Name",
+    "description": "Four Google Play apps by four different developers are titled Rummy 91. Find out which one you have, who publishes it, and what to check before you log in.",
+    "needs": []
+  },
+  "rummy-365": {
+    "group": "B",
+    "primary": "rummy 365",
+    "hook": "Android vs iOS",
+    "title": "Rummy 365 Download for Android & iOS: Which App Is It?",
+    "description": "Rummy 365 is searched for Android and iOS downloads, including old versions. Check which Rummy 365 is meant, who publishes it, and what to verify first.",
+    "needs": [
+      "Note on Android/iOS store availability (to be checked)"
+    ]
+  },
+  "boss-rummy": {
+    "group": "B",
+    "primary": "boss rummy",
+    "hook": "Play Store namesake",
+    "title": "Boss Rummy App: Google Play Namesake vs Yono Listing",
+    "description": "A Google Play app titled Boss Rummy is published by DAYALA TECH ENTERPRISES. See how it compares with the Boss Rummy on Yono app lists and what is unconfirmed.",
+    "needs": []
+  },
+  "jaiho-rummy": {
+    "group": "B",
+    "primary": "jaiho rummy",
+    "hook": "Jaiho app family",
+    "title": "Jaiho Rummy APK: Part of the Jaiho App Family Explained",
+    "description": "Jaiho Rummy sits alongside Jaiho 777, Jaiho Spin and other Jaiho titles. See what is known about the Jaiho Rummy APK and what we could trace about the name.",
+    "needs": [
+      "Section: the Jaiho family, cross-linking the Jaiho profiles"
+    ]
+  },
+  "spin-rummy": {
+    "group": "B",
+    "primary": "spin rummy",
+    "hook": "the 'new Yono game'",
+    "title": "Spin Rummy APK: The 'New Yono Game' People Search For",
+    "description": "Spin Rummy is searched as a new Yono game, both as an APK and online. See what is verified about Spin Rummy, its publisher and the latest-version APK claims.",
+    "needs": []
+  },
+  "game-rummy": {
+    "group": "B",
+    "primary": "game rummy",
+    "hook": "free / old version",
+    "title": "Game Rummy APK: Free Download Claims & Old Versions",
+    "description": "Game Rummy is searched for free and old-version APKs. Learn what is verified about the Game Rummy app on Yono lists and how it differs from classic rummy games.",
+    "needs": [
+      "Section: old APK versions",
+      "Link to the rummy rules guide"
+    ]
+  },
+  "max-rummy": {
+    "group": "B",
+    "primary": "max rummy",
+    "hook": "new game",
+    "title": "Max Rummy Game: What's Known About the New Yono App",
+    "description": "Max Rummy is searched as a new rummy game on Yono app lists. See what is verified about Max Rummy, who publishes it, and what to check before installing.",
+    "needs": []
+  },
+  "top-rummy": {
+    "group": "B",
+    "primary": "top rummy apk",
+    "hook": "gift codes / monthly treasure",
+    "title": "Top Rummy APK: Gift Codes & Monthly Treasure Explained",
+    "description": "Top Rummy is searched for gift codes and \"monthly treasure\" rewards. What these reward schemes usually involve, and what we could verify about Top Rummy.",
+    "needs": [
+      "Section: reward and gift-code schemes (no codes published)"
+    ]
+  },
+  "joy-rummy": {
+    "group": "B",
+    "primary": "joy rummy",
+    "hook": "app vs website",
+    "title": "Joy Rummy App & Website: Who Runs Joy Rummy?",
+    "description": "Joy Rummy is searched by app name and by website address. See what we could verify about who runs Joy Rummy, where the app comes from and how to check it.",
+    "needs": [
+      "Research the website seen in searches"
+    ]
+  },
+  "123-rummy": {
+    "group": "B",
+    "primary": "123 rummy",
+    "hook": "Yono game, APK versions",
+    "title": "123 Rummy Yono Game: APK Versions & Who Publishes It",
+    "description": "123 Rummy is searched as a Yono game in new and old APK versions. Check what is verified about the 123 Rummy app, its publisher and its download sources.",
+    "needs": []
+  },
+  "vip-rummy": {
+    "group": "B",
+    "primary": "vip rummy",
+    "hook": "vs Yono VIP",
+    "title": "VIP Rummy APK: New Yono Game on Android & iOS",
+    "description": "VIP Rummy is searched as a new Yono game for Android and iOS. See what is known about the VIP Rummy app, its publisher, and how it differs from Yono VIP.",
+    "needs": [
+      "Cross-link to Yono VIP"
+    ]
+  },
+  "cash-rummy": {
+    "group": "B",
+    "primary": "cash rummy",
+    "hook": "versions & 666 variant",
+    "title": "Cash Rummy Yono Game APK: Versions & 666 Variant",
+    "description": "Cash Rummy is searched as a new Yono game, an APK and a \"666\" variant. See what is verified about Cash Rummy, who publishes it, and which version is which.",
+    "needs": [
+      "Section: the 666 variant and other versions"
+    ]
+  },
+  "abc-rummy": {
+    "group": "B",
+    "primary": "abc rummy",
+    "hook": "the 'original' game",
+    "title": "ABC Rummy App: Is It the Original Game? 2026 Check",
+    "description": "ABC Rummy is searched as an app and as the \"original\" game, with 2026 APK versions. See what is verified about ABC Rummy and how to tell its versions apart.",
+    "needs": [
+      "Section: original vs lookalike versions"
+    ]
+  },
+  "gogo-rummy": {
+    "group": "B",
+    "primary": "gogo rummy",
+    "hook": "games login",
+    "title": "Gogo Rummy Games Login: What's Known About Gogo Rummy",
+    "description": "Gogo Rummy is mainly searched for its games login. See what is known about the Gogo Rummy app, who runs it, and what to check before entering login details.",
+    "needs": [
+      "Section: login safety"
+    ]
+  },
+  "hi-rummy": {
+    "group": "B",
+    "primary": "hi rummy apk",
+    "hook": "on Google Play or not",
+    "title": "Hi Rummy APK: Is It on Google Play? Latest Version Facts",
+    "description": "Hi Rummy is searched on Google and on APK sites. Find out whether Hi Rummy has an official store listing, who publishes it, and how to spot a genuine version.",
+    "needs": [
+      "Google Play check for Hi Rummy"
+    ]
+  },
+  "ind-rummy": {
+    "group": "B",
+    "primary": "ind rummy app",
+    "hook": "not the Indian Rummy card game",
+    "title": "IND Rummy App: Not the Same as the Indian Rummy Game",
+    "description": "IND Rummy is an app name on Yono lists, easily confused with the classic Indian Rummy card game. See what is known about the IND Rummy app and its publisher.",
+    "needs": [
+      "Disambiguation line; link to the rummy rules guide"
+    ]
+  },
+  "inr-rummy": {
+    "group": "B",
+    "primary": "inr rummy",
+    "hook": "'INR Rummy game 777'",
+    "title": "INR Rummy Game 777: What the App Is & Who Runs It",
+    "description": "INR Rummy is searched as \"INR Rummy game 777\" and is easily confused with rupee rummy games. See what is known about the INR Rummy app and its publisher.",
+    "needs": []
+  },
+  "love-rummy": {
+    "group": "B",
+    "primary": "love rummy game",
+    "hook": "'Maharashtra gov' searches",
+    "title": "Love Rummy Game: 'Maharashtra gov' Searches & App Facts",
+    "description": "Love Rummy is searched with \"maharashtra gov in\", login and withdrawals. What we found about that link, who runs Love Rummy, and how to check a real website.",
+    "needs": [
+      "Note: no government connection found (checked 1 Dec 2026)"
+    ]
+  },
+  "ok-rummy": {
+    "group": "B",
+    "primary": "ok rummy",
+    "hook": "rules vs app",
+    "title": "OK Rummy Rules or OK Rummy App: Which Are You After?",
+    "description": "\"OK Rummy\" searches mix game rules with an APK and app login. See how the OK Rummy app on Yono lists differs from rummy rules guides, and what is verified.",
+    "needs": [
+      "Disambiguation section; link to the rummy rules guide"
+    ]
+  },
+  "rumble-rummy": {
+    "group": "B",
+    "primary": "rumble rummy",
+    "hook": "online game & login",
+    "title": "Rumble Rummy Game Online: Login & App Facts",
+    "description": "Rumble Rummy is searched as an online game, with login and download queries. See what is verified about Rumble Rummy, who runs it, and what to check first.",
+    "needs": [
+      "Section: login safety"
+    ]
+  },
+  "rummy-zip": {
+    "group": "B",
+    "primary": "rummy zip",
+    "hook": "lookalike names",
+    "title": "Rummy Zip App: Top Rummy, VIP Rummy & Lookalike Names",
+    "description": "Searches for Rummy Zip lead to Rummy Top and Rummy VIP too. See what is known about the Rummy Zip app and how to tell it apart from similar rummy app names.",
+    "needs": [
+      "Cross-links to Top Rummy and VIP Rummy"
+    ]
+  },
+  "rummy77": {
+    "group": "B",
+    "primary": "rummy77",
+    "hook": "publisher check",
+    "title": "Rummy77 App: Who Runs It? Publisher & Source Check",
+    "description": "Rummy77 is a rummy app name on Yono-style lists. See what is known about who publishes Rummy77, where it is distributed, and which details remain unconfirmed.",
+    "needs": []
+  },
+  "rummy-888": {
+    "group": "B",
+    "primary": "rummy 888",
+    "hook": "Play Store or APK",
+    "title": "Rummy 888 Download for Android: Play Store or APK?",
+    "description": "Rummy 888 is searched as a Play Store download for Android and as an APK. Find out where Rummy 888 is actually distributed and who publishes it.",
+    "needs": [
+      "Google Play check for Rummy 888"
+    ]
+  },
+  "winrummy": {
+    "group": "B",
+    "primary": "winrummy",
+    "hook": "Win Rummy vs Yono Rummy",
+    "title": "WINRUMMY App: Is It Win Rummy, Yono Rummy or Neither?",
+    "description": "WINRUMMY searches often turn into \"win rummy\" and \"Yono Rummy\". See what is known about the WINRUMMY app and how it differs from similarly named rummy apps.",
+    "needs": [
+      "Cross-link to Yono Rummy"
+    ]
+  },
+  "money-rummy": {
+    "group": "B",
+    "primary": "money rummy",
+    "hook": "'all' version & withdrawals",
+    "title": "Money Rummy Game: 'All' Version & Withdrawal Searches",
+    "description": "Money Rummy is searched for its \"all\" version and for withdrawals. See what is verified about Money Rummy, who runs it, and where to get help with withdrawals.",
+    "needs": [
+      "Link to the fraud-reporting guide"
+    ]
+  },
+  "jaiho-spin": {
+    "group": "C",
+    "primary": "jaiho spin",
+    "hook": "latest version & iOS",
+    "title": "Jaiho Spin APK Game: Latest Version & iOS Questions",
+    "description": "Jaiho Spin is searched as an APK game, a latest version and on iOS. See what is known about the Jaiho Spin app, its publisher and its place in the Jaiho family.",
+    "needs": [
+      "Note on iOS availability (to be checked)"
+    ]
+  },
+  "567-slots": {
+    "group": "C",
+    "primary": "567 slots",
+    "hook": "old versions & iOS",
+    "title": "567 Slots APK: Old Versions, iOS & Who Is Behind It",
+    "description": "567 Slots is searched for Yono APK downloads, old versions and iOS. See what is verified about the 567 Slots app, its publisher and where its files come from.",
+    "needs": [
+      "Section: old APK versions"
+    ]
+  },
+  "super-slots": {
+    "group": "C",
+    "primary": "super slots app",
+    "hook": "vs the casino brand",
+    "title": "Super Slots App on Yono Lists vs Super Slots Casino",
+    "description": "Searches for Super Slots also return a casino brand. See which Super Slots appears on Indian Yono app lists, what is verified, and how to tell the two apart.",
+    "needs": [
+      "Section: name disambiguation"
+    ]
+  },
+  "jaiho-slots": {
+    "group": "C",
+    "primary": "jaiho slots",
+    "hook": "Jaiho family",
+    "title": "Jaiho Slots APK: Android Version & the Jaiho App Family",
+    "description": "Jaiho Slots is searched as an APK and an Android game. See what is known about the Jaiho Slots app, its publisher and how it relates to the other Jaiho titles.",
+    "needs": [
+      "Section: the Jaiho family"
+    ]
+  },
+  "good-slots": {
+    "group": "C",
+    "primary": "good slots apk",
+    "hook": "old version & similar games",
+    "title": "Good Slots APK: Old Version, App Lists & Similar Games",
+    "description": "Good Slots is searched as an APK, an old version and alongside similar games. See what is verified about Good Slots and why old APK versions need extra caution.",
+    "needs": [
+      "Section: old APK versions"
+    ]
+  },
+  "spin-winner": {
+    "group": "C",
+    "primary": "spin winner",
+    "hook": "real cash / giveaway searches",
+    "title": "Spin Winner: Real Cash, Giveaway & Promo Code Searches",
+    "description": "Spin Winner is searched with real cash, giveaways and promo codes. See what is verified about the app and its website, and the warning signs of fake giveaways.",
+    "needs": [
+      "Section: fake giveaway warning signs (no codes published)"
+    ]
+  },
+  "spin-gold": {
+    "group": "C",
+    "primary": "spin gold apk",
+    "hook": "Spin Gold 101",
+    "title": "Spin Gold APK & 'Spin Gold 101': What Each Name Means",
+    "description": "Spin Gold is searched as an app, a Yono APK and \"Spin Gold 101\". See what is verified about Spin Gold, its publisher and how its different versions relate.",
+    "needs": [
+      "Section: Spin Gold vs Spin Gold 101"
+    ]
+  },
+  "svip-777": {
+    "group": "C",
+    "primary": "svip 777",
+    "hook": "what's unconfirmed",
+    "title": "SVIP 777 App: Publisher, Source & What's Unconfirmed",
+    "description": "SVIP 777 is a 777-style app name on Yono spin lists. See what we could find about the SVIP 777 app and its publisher, and which details are still unconfirmed.",
+    "needs": []
+  },
+  "jaiho-777": {
+    "group": "C",
+    "primary": "jaiho 777 apk",
+    "hook": "2022 version & iOS",
+    "title": "Jaiho 777 APK: 2022 Version, iOS & Latest Releases",
+    "description": "Jaiho 777 is searched mostly as a 2022 APK, for iOS and in latest versions. See what is verified about the Jaiho 777 app and why old APK files need extra care.",
+    "needs": [
+      "Section: old APK versions"
+    ]
+  },
+  "777-game": {
+    "group": "C",
+    "primary": "777 game app",
+    "hook": "which 777 game",
+    "title": "777 Game App: Which '777 Game' Is on Yono Lists?",
+    "description": "\"777 Game\" is a generic name shared by many slot apps. See which 777 Game appears on Yono app lists, what is verified, and how to avoid lookalike APK files.",
+    "needs": [
+      "Section: name disambiguation"
+    ]
+  },
+  "hindi-777": {
+    "group": "C",
+    "primary": "hindi 777",
+    "hook": "not the film 777 Charlie",
+    "title": "Hindi 777 Game App (Not 777 Charlie): Facts Checked",
+    "description": "Looking for the Hindi 777 game app rather than the film 777 Charlie? See what we could verify about the app on Yono lists, its publisher and its APK versions.",
+    "needs": [
+      "One-line disambiguation from the film"
+    ]
+  },
+  "saga-slots": {
+    "group": "C",
+    "primary": "saga slots",
+    "hook": "open questions",
+    "title": "Saga Slots App: Publisher, Distribution & Open Questions",
+    "description": "Saga Slots is a slot app name on Yono-style lists. See what we could find about its publisher and distribution, and which key details remain unconfirmed.",
+    "needs": []
+  },
+  "slots-winner": {
+    "group": "C",
+    "primary": "slots winner apk",
+    "hook": "vs Spin Winner",
+    "title": "Slots Winner APK: Yono Games Listing vs Spin Winner",
+    "description": "Slots Winner is searched as a Yono games APK and is often mixed up with Spin Winner. See what is verified about Slots Winner and how to tell the two apart.",
+    "needs": [
+      "Cross-link to Spin Winner"
+    ]
+  },
+  "yn-777": {
+    "group": "C",
+    "primary": "yn 777",
+    "hook": "same as Yono 777?",
+    "title": "Yn 777 vs Yono 777: Same App or a Lookalike?",
+    "description": "Is Yn 777 the same as Yono 777? See what we could and couldn't confirm about this 777-style app, its publisher and how it relates to similar app names.",
+    "needs": [
+      "Cross-link to Yono 777; state that the relationship is not established"
+    ]
+  },
+  "ind-slots": {
+    "group": "C",
+    "primary": "ind slots apk",
+    "hook": "versions & web address",
+    "title": "IND Slots APK: Versions, Website & Who Runs It",
+    "description": "IND Slots is searched by APK version numbers and an \"app.in\" web address. See what is known about the IND Slots app, its publisher and how it is distributed.",
+    "needs": [
+      "Research the web address seen in searches"
+    ]
+  },
+  "share-slots": {
+    "group": "C",
+    "primary": "share slots",
+    "hook": "'real rewards' claims",
+    "title": "Share Slots: 'Real Rewards' Claims & App Facts",
+    "description": "Share Slots is searched for \"real rewards\" downloads. See what is verified about the Share Slots app, who runs it, and how to judge reward claims in slot apps.",
+    "needs": [
+      "Section: judging reward claims"
+    ]
+  },
+  "slot-spin": {
+    "group": "C",
+    "primary": "slot spin apk",
+    "hook": "'all' version & old releases",
+    "title": "Slot Spin APK: All-Games Version & Old Releases",
+    "description": "Slot Spin is searched as an APK, an \"all\" version and in old releases. See what is known about the Slot Spin app, its publisher and how to judge its APK files.",
+    "needs": [
+      "Section: old APK versions"
+    ]
+  },
+  "spin-101": {
+    "group": "C",
+    "primary": "spin 101 apk",
+    "hook": "Spin 101 Z & the '101' names",
+    "title": "Spin 101 APK: Spin 101 Z, Game Versions & Publisher",
+    "description": "Spin 101 is searched as an APK, as \"Spin 101 Z\" and as a game in many versions. See what is verified about Spin 101 and how it relates to other \"101\" app names.",
+    "needs": [
+      "Section: the '101' family, cross-linking 101Z and Bingo 101"
+    ]
+  },
+  "spin-777": {
+    "group": "C",
+    "primary": "spin 777 apk",
+    "hook": "jackpot version",
+    "title": "Spin 777 APK: Jackpot Version & Latest Release Facts",
+    "description": "Spin 777 is searched as a jackpot APK and in 2022 and latest versions. See what is known about the Spin 777 app and how it differs from other 777 app names.",
+    "needs": [
+      "Cross-links to the other 777 profiles"
+    ]
+  },
+  "spin-crush": {
+    "group": "C",
+    "primary": "spin crush apk",
+    "hook": "all version & promo searches",
+    "title": "Spin Crush APK: All Version, Promo Code & App Facts",
+    "description": "Spin Crush is searched as an all-games APK, a \"101\" version and with promo codes. See what is verified about Spin Crush, its publisher and its APK sources.",
+    "needs": [
+      "Section: why promo-code sites are a red flag (no codes published)"
+    ]
+  },
+  "jeet-spin": {
+    "group": "C",
+    "primary": "jeet spin apk",
+    "hook": "old & latest versions",
+    "title": "Jeet Spin App APK: Old & Latest Version Facts",
+    "description": "Jeet Spin is searched as an app APK in old and latest versions on APK sites. See what is known about the Jeet Spin app, its publisher and its download sources.",
+    "needs": []
+  },
+  "spin-lucky": {
+    "group": "C",
+    "primary": "spin lucky apk",
+    "hook": "lucky wheel lookalikes",
+    "title": "Spin Lucky APK: Lucky Wheel, All Games & Versions",
+    "description": "Spin Lucky is searched as an APK, an \"all games\" app and a lucky wheel. See which Spin Lucky is on Yono lists, what is verified and how to avoid lookalikes.",
+    "needs": [
+      "Section: name disambiguation"
+    ]
+  },
+  "yes-spin": {
+    "group": "C",
+    "primary": "yes spin apk",
+    "hook": "'real' version",
+    "title": "Yes Spin APK: 'Real' Version, Old APK & App Facts",
+    "description": "Yes Spin is searched as a \"real\" APK, in old versions and as a spin-the-wheel app. See what is known about the Yes Spin app on Yono lists and its publisher.",
+    "needs": [
+      "Section: genuine vs copy APKs"
+    ]
+  },
+  "jaiho-win": {
+    "group": "D",
+    "primary": "jaiho win apk",
+    "hook": "login, all version, mods",
+    "title": "Jaiho Win APK: Login, 'All' Version & Mod Searches",
+    "description": "Jaiho Win is searched for APK login, an \"all\" version and mods. See what is known about the Jaiho Win app, and why modded APK files carry extra risk.",
+    "needs": [
+      "Section: modded APK risks"
+    ]
+  },
+  "101z": {
+    "group": "D",
+    "primary": "101z apk",
+    "hook": "789 version & Spinfest",
+    "title": "101Z APK: 789 Version, Spinfest & All-Games App",
+    "description": "101Z is searched as an all-games APK, a \"789\" version and \"Spinfest\". See what is verified about the 101Z app and how it links to other 101 and 789 app names.",
+    "needs": [
+      "Section: the 101/789 naming overlap"
+    ]
+  },
+  "club-inr": {
+    "group": "D",
+    "primary": "club inr app",
+    "hook": "vs IND Club / INR Club",
+    "title": "Club INR App APK: Old & Latest Versions Explained",
+    "description": "Club INR is searched as an APK in old and latest versions, and as \"INR Club\". See what is known about Club INR, who runs it, and how it differs from IND Club.",
+    "needs": [
+      "Cross-link to IND Club"
+    ]
+  },
+  "ind-club": {
+    "group": "D",
+    "primary": "ind club apk",
+    "hook": "Telegram channels",
+    "title": "IND Club Games APK: Telegram Channels & Login Facts",
+    "description": "IND Club is searched for Telegram channels, games login and APK links. See what is verified about IND Club and why app links shared on Telegram need care.",
+    "needs": [
+      "Section: Telegram-shared APK links"
+    ]
+  },
+  "jaiho-91": {
+    "group": "D",
+    "primary": "jaiho 91",
+    "hook": "Play Store claims",
+    "title": "Jaiho 91 App: Play Store Claims & Login Questions",
+    "description": "Jaiho 91 is searched as a free Play Store download and for login passwords. Find out whether Jaiho 91 has an official store listing, and who publishes it.",
+    "needs": [
+      "Google Play check for Jaiho 91"
+    ]
+  },
+  "maha-games": {
+    "group": "D",
+    "primary": "maha games",
+    "hook": "where it is listed",
+    "title": "Maha Games: Where It Appears on Yono Game Lists",
+    "description": "Maha Games is searched as part of Yono game lists. See what is known about the Maha Games app, its publisher and the other Yono titles it is listed alongside.",
+    "needs": []
+  },
+  "mbm-bet": {
+    "group": "D",
+    "primary": "mbm bet",
+    "hook": "APK, iOS & login",
+    "title": "MBM Bet App: APK, iOS & Login Searches Explained",
+    "description": "MBM Bet is searched as an APK, an iOS app and for login. See what is verified about MBM Bet, who operates it, and what to check before sharing login details.",
+    "needs": [
+      "Section: login safety"
+    ]
+  },
+  "neta-vip": {
+    "group": "D",
+    "primary": "neta vip app",
+    "hook": "reviews / vs Yono VIP",
+    "title": "Neta VIP App for Android: APK & Review Facts",
+    "description": "Neta VIP is searched as an Android APK and for reviews. See what we could verify about the Neta VIP app and its publisher, and how it differs from Yono VIP.",
+    "needs": [
+      "Cross-link to Yono VIP"
+    ]
+  },
+  "rush-gala": {
+    "group": "D",
+    "primary": "rush gala",
+    "hook": "rummy, gems, vs Rush Gold",
+    "title": "Rush Gala Yono Game: Rummy, Gems & APK Facts",
+    "description": "Rush Gala is searched as a new Yono game, a rummy app and for gems. See what is verified about Rush Gala, its publisher and how it differs from Rush Gold.",
+    "needs": []
+  },
+  "spindost": {
+    "group": "D",
+    "primary": "spindost",
+    "hook": "Spin Dost & bonus-code sites",
+    "title": "Spindost (Spin Dost) App: Bonus-Code Sites Explained",
+    "description": "Spindost, also searched as Spin Dost, is linked to bonus-code websites. See what we could verify about the Spindost app and why code sites deserve caution.",
+    "needs": [
+      "Section: third-party bonus-code sites (no codes published)"
+    ]
+  },
+  "rummy-ludo": {
+    "group": "D",
+    "primary": "rummy ludo",
+    "hook": "'30 games' bundle",
+    "title": "Rummy Ludo: The '30 Games' App on Yono Lists",
+    "description": "Rummy Ludo is searched as a \"poker and 30 games\" app on Yono game lists. See what is verified about Rummy Ludo, its publisher and the games it bundles.",
+    "needs": []
+  },
+  "jaiho-arcade": {
+    "group": "D",
+    "primary": "jaiho arcade apk",
+    "hook": "all games, old versions, iOS",
+    "title": "Jaiho Arcade APK: All Games, Old Versions & iOS",
+    "description": "Jaiho Arcade is searched as an all-games APK, in old and new versions and for iOS. See what is known about Jaiho Arcade and how to judge shared APK links.",
+    "needs": [
+      "Section: old APK versions"
+    ]
+  },
+  "teen-patti-master": {
+    "group": "E",
+    "primary": "teen patti master apk",
+    "hook": "Play Store vs Yono version",
+    "title": "Teen Patti Master APK: Play Store vs Yono Version",
+    "description": "Teen Patti Master on Google Play is published by Indra Studio and says it uses no real money. Compare it with the Teen Patti Master APK named on Yono lists.",
+    "needs": []
+  },
+  "teen-patti-gold": {
+    "group": "E",
+    "primary": "teen patti gold",
+    "hook": "original vs copycats",
+    "title": "Teen Patti Gold: Original Moonfrog App vs Copycat APKs",
+    "description": "Teen Patti Gold is Moonfrog's Google Play game, played with virtual chips. Learn how to spot the original listing and why same-named APK files may differ.",
+    "needs": [
+      "Section: how to identify the original listing"
+    ]
+  },
+  "teen-patti-guru": {
+    "group": "E",
+    "primary": "teen patti guru",
+    "hook": "vs known Teen Patti games",
+    "title": "Teen Patti Guru APK: How It Compares to Known Games",
+    "description": "Teen Patti Guru is named on Yono app lists. See what is verified about the Teen Patti Guru APK and how it compares with established Teen Patti games on Play.",
+    "needs": [
+      "Links to the Teen Patti Gold and Teen Patti Master profiles"
+    ]
+  },
+  "bingo-101": {
+    "group": "E",
+    "primary": "bingo 101 apk",
+    "hook": "new version & login",
+    "title": "Bingo 101 APK & Game: New Version, Login & All Apps",
+    "description": "Bingo 101 is searched as a new APK, as a game and for login passwords. See what we could verify about Bingo 101, its publisher and the risks of shared logins.",
+    "needs": [
+      "Section: login safety"
+    ]
+  },
+  "ind-bingo": {
+    "group": "E",
+    "primary": "ind bingo",
+    "hook": "365 & 789 versions",
+    "title": "IND Bingo APK: Login, 365 & 789 Versions Explained",
+    "description": "IND Bingo is searched with logins, promo codes and 365 or 789 variants. Find what we could verify about IND Bingo and how its versions relate to similar names.",
+    "needs": [
+      "Section: variants; why promo codes are a red flag (no codes published)"
+    ]
+  },
+  "789-jackpots": {
+    "group": "E",
+    "primary": "789 jackpots",
+    "hook": "the '789' name overlap",
+    "title": "789 Jackpots App: Publisher & Links to Other 789 Apps",
+    "description": "789 Jackpots is a jackpot app name on Yono lists, and \"789\" also appears in 101Z and IND Bingo searches. See what is known about 789 Jackpots and its publisher.",
+    "needs": [
+      "Cross-links to 101Z and IND Bingo"
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+---
+import { SITE, formatDate } from '@/lib/site';
+// compact = one short line (used in sidebars); full = the complete notice (disclaimer page).
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+---
+{compact ? (
+  <aside class="rounded-xl border border-emerald-700/30 bg-emerald-50 px-4 py-3 text-sm text-ink-2" aria-label="Downloads">
+    <span class="flex items-center gap-2">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-emerald-700" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <span><strong class="text-emerald-700">Downloads available.</strong> Get the app directly from each profile page. <a href="/guides/yono-apk-safety-checklist/">APK safety tips</a></span>
+    </span>
+  </aside>
+) : (
+  <aside class="rounded-xl border border-emerald-700/30 bg-emerald-50 px-5 py-4" aria-label="Downloads and legal">
+    <p class="flex items-center gap-2 font-semibold text-emerald-700">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Downloads available
+    </p>
+    <p class="mt-1 text-ink-2">
+      Use the "Get the App" button on each app's page to download directly.
+      Sideloaded APKs carry malware risk — check our <a href="/guides/yono-apk-safety-checklist/">APK safety checklist</a> before installing.
+    </p>
+    <p class="mt-2 text-xs text-ink-3">
+      The {SITE.legal.actName} and the {SITE.legal.rulesName} have been in force since {formatDate(SITE.legal.rulesInForce)}.
+      <a href="/guides/is-yono-rummy-legal-in-india/">Read our legal explainer</a>.
+    </p>
+  </aside>
+)}

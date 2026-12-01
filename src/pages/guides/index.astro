@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import { breadcrumbLd } from '@/lib/schema';
+import { formatDate } from '@/lib/site';
+const items = (await getCollection('guides', (e) => !e.data.draft)).sort((a, b) => a.data.order - b.data.order);
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Guides', href: '/guides/' }];
+---
+<Base title="Guides: Yono Rummy, Legality, APK Safety and Fraud" description="Plain-language guides on Yono Rummy and Yono apps in India: what they are, whether they are legal, how to judge an APK, and how to report fraud." jsonLd={[breadcrumbLd(crumbs)]}>
+  <div class="wrap pt-6">
+    <Breadcrumbs crumbs={crumbs} />
+    <h1 class="mt-3 text-[1.8rem] sm:text-[2.2rem]">Guides</h1>
+    <ul class="mt-6 max-w-3xl divide-y divide-rule border-y border-rule">
+      {items.map((g) => (
+        <li class="py-4">
+          <h2 class="text-xl"><a href={`/guides/${g.id}/`} class="text-cream no-underline hover:text-emerald-700" data-nav="guides-index">{g.data.title}</a></h2>
+          <p class="mt-1 text-ink-2">{g.data.description}</p>
+          <p class="mt-1 text-xs text-ink-3">Updated <time datetime={g.data.updated}>{formatDate(g.data.updated)}</time></p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>

@@ -1,0 +1,36 @@
+---
+import AppTile from './AppTile.astro';
+import StatusBadge from './StatusBadge.astro';
+interface Props {
+  app: { id: string; data: { name: string; category: { id: string }; verificationStatus: 'unverified' | 'site-confirmed' | 'partially-verified' | 'verified'; addedOn: string; icon?: { src: string }; downloadUrl?: string; storeListings?: { noRealMoney: boolean }[] } };
+  categoryName: string;
+  /** Enable the logo view transition (only on pages that list each app once). */
+  vt?: boolean;
+}
+const { app, categoryName, vt = false } = Astro.props;
+const d = app.data;
+---
+<li class="app-item" data-id={app.id} data-name={d.name.toLowerCase()} data-cat={d.category.id} data-added={d.addedOn}>
+  <div class="lift group flex min-h-[72px] items-center gap-2 rounded-lg border border-rule bg-white px-3 py-2.5 hover:border-emerald-600/70">
+    <a href={`/${app.id}/`} class="flex min-w-0 flex-1 items-center gap-3 text-ink no-underline">
+      <AppTile id={app.id} name={d.name} size={46} icon={d.icon?.src} vt={vt} class="grow-logo logo-glow" />
+      <span class="min-w-0 flex-1">
+        <span class="block truncate font-semibold text-cream group-hover:text-emerald-700">{d.name}</span>
+        <span class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-3">
+          <span>{categoryName}</span>
+          <StatusBadge status={d.verificationStatus} />
+        </span>
+      </span>
+    </a>
+    {d.downloadUrl ? (
+      <a href={d.downloadUrl} target="_blank" rel="noopener noreferrer" class="btn-get-app shrink-0 grid h-9 w-9 place-items-center rounded-lg no-underline" title={`Download ${d.name}`} data-nav="get-app" onclick="event.stopPropagation()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span class="sr-only">Download {d.name}</span>
+      </a>
+    ) : (
+      <a href={`/${app.id}/`} class="shrink-0 text-ink-3 no-underline group-hover:text-emerald-700">
+        <svg class="nudge" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </a>
+    )}
+  </div>
+</li>

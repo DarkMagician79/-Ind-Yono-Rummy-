@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { readFileSync, readdirSync } from 'node:fs';
 
 // Profiles that are not editorially reviewed are noindex and must stay out of the sitemap.
-/** @type {{ id: string; indexable: boolean; category: string; lastChecked: string }[]} */
+/** @type {{ id: string; indexable: boolean; category: string; lastChecked: string; addedOn: string }[]} */
 const apps = JSON.parse(readFileSync(new URL('./src/data/apps.json', import.meta.url), 'utf8'));
 const noindexPaths = new Set(
   apps.filter((a) => !a.indexable).map((a) => `/${a.id}/`)
@@ -36,6 +36,7 @@ lastmod.set('/categories/', lastmod.get('/apps/') ?? '');
 for (const c of reviewedCats) {
   lastmod.set(`/categories/${c}/`, newest(reviewed.filter((a) => a.category === c).map((a) => `/${a.id}/`)) ?? '');
 }
+lastmod.set('/new-yono-games/', reviewed.map((a) => a.addedOn).sort().pop() ?? '');
 lastmod.set('/', [...lastmod.values()].sort().pop() ?? '');
 
 export default defineConfig({

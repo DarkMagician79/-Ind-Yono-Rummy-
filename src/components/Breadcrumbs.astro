@@ -10,7 +10,7 @@ const { crumbs } = Astro.props;
         {i > 0 && <span aria-hidden="true" class="text-rule">/</span>}
         {i === crumbs.length - 1
           ? <span aria-current="page" class="text-ink-2">{c.name}</span>
-          : <a href={c.href} class="text-ink-3 no-underline hover:text-emerald-700 hover:underline">{c.name}</a>}
+          : <a href={c.href} class="-my-2.5 inline-block py-2.5 text-ink-3 no-underline hover:text-emerald-700 hover:underline">{c.name}</a>}
       </li>
     ))}
   </ol>

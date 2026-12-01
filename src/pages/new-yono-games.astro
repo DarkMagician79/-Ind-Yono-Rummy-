@@ -1,0 +1,79 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AppTile from '@/components/AppTile.astro';
+import StatusBadge from '@/components/StatusBadge.astro';
+import LegalNotice from '@/components/LegalNotice.astro';
+import { formatDate } from '@/lib/site';
+import { breadcrumbLd } from '@/lib/schema';
+
+const apps = (await getCollection('apps', (a) => a.data.indexable))
+  .sort((a, b) => b.data.addedOn.localeCompare(a.data.addedOn) || a.data.name.localeCompare(b.data.name));
+const cats = await getCollection('categories');
+const catName = Object.fromEntries(cats.map((c) => [c.id, c.data.short]));
+const monthOf = (iso: string) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-IN', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const months = Map.groupBy(apps, (a) => a.data.addedOn.slice(0, 7));
+const latest = apps[0].data.addedOn;
+const latestMonth = monthOf(latest);
+const firstSentence = (s: string) => s.match(/^.*?[.!?](\s|$)/)?.[0].trim() ?? s;
+
+const href = '/new-yono-games/';
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'All apps', href: '/apps/' }, { name: 'New Yono games', href }];
+const title = `New Yono Games (${latestMonth}): Latest Apps Added`;
+const description = `New Yono games and apps added to our directory, newest first, updated ${formatDate(latest)}. Who publishes each one, what we verified, and the risks.`;
+const itemList = {
+  '@type': 'ItemList',
+  name: `New Yono games, ${latestMonth}`,
+  numberOfItems: apps.length,
+  itemListOrder: 'https://schema.org/ItemListOrderDescending',
+  itemListElement: apps.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(`/${a.id}/`, 'https://indyonorummy.com').toString(), name: a.data.name })),
+};
+---
+<Base title={title} description={description} jsonLd={[breadcrumbLd(crumbs), itemList]}>
+  <div class="wrap pt-6">
+    <Breadcrumbs crumbs={crumbs} />
+    <h1 class="mt-3 text-[1.8rem] leading-tight sm:text-[2.3rem]">New Yono games: {latestMonth}</h1>
+    <p class="mt-3 max-w-3xl text-ink-2">
+      Every "Yono" game and app we have added to the directory, newest first. Each entry links to a profile showing who
+      publishes the app, what we could verify and when we last checked it. A new name is not a new safe option: most of these
+      apps share the same website template and APK files. Last updated <time datetime={latest}>{formatDate(latest)}</time>.
+    </p>
+    <div class="mt-5 max-w-3xl"><LegalNotice compact /></div>
+
+    <div class="mt-6 grid max-w-3xl gap-3 rounded-xl border border-rule bg-white p-4 text-sm text-ink-2">
+      <p class="font-semibold text-cream">Before you install any new Yono app</p>
+      <ul class="list-disc space-y-1 pl-5">
+        <li><a href="/guides/is-yono-rummy-safe/">Is Yono Rummy safe?</a> What we found about who runs these apps.</li>
+        <li><a href="/guides/is-yono-rummy-legal-in-india/">Is it legal?</a> Online money games are prohibited in India under the 2025 Act.</li>
+        <li><a href="/guides/yono-apk-safety-checklist/">APK safety checklist</a> for apps that are not on Google Play.</li>
+        <li><a href="/guides/yono-withdrawal-problems/">Withdrawal not received?</a> What to do and where to report it.</li>
+      </ul>
+    </div>
+
+    {[...months].map(([ym, list]) => (
+      <section class="mt-8" aria-labelledby={`m-${ym}`}>
+        <h2 id={`m-${ym}`} class="text-2xl">Added in {monthOf(ym + '-01')} <span class="font-sans text-base font-normal text-ink-3">({list.length})</span></h2>
+        <ol class="mt-4 grid gap-2 lg:grid-cols-2">
+          {list.map((a) => (
+            <li>
+              <a href={`/${a.id}/`} data-nav="new-games" class="lift group flex min-h-[72px] items-start gap-3 rounded-lg border border-rule bg-white px-3 py-3 text-ink no-underline hover:border-emerald-600/70">
+                <AppTile id={a.id} name={a.data.name} size={46} icon={a.data.icon?.src} />
+                <span class="min-w-0 flex-1">
+                  <span class="flex flex-wrap items-center gap-2">
+                    <span class="font-semibold text-cream group-hover:text-emerald-700">{a.data.name}</span>
+                    <StatusBadge status={a.data.verificationStatus} />
+                  </span>
+                  <span class="mt-1 block text-sm text-ink-2">{firstSentence(a.data.description)}</span>
+                  <span class="mt-1 block text-xs text-ink-3">{catName[a.data.category.id]} · added <time datetime={a.data.addedOn}>{formatDate(a.data.addedOn)}</time></span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+
+    <p class="mt-8 text-sm text-ink-3">Looking for a specific app? See the <a href="/apps/">full A–Z directory</a> or <a href="/categories/">browse by category</a>.</p>
+  </div>
+</Base>

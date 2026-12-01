@@ -92,7 +92,7 @@
   .btn-primary:hover { background: linear-gradient(180deg, #ffe08a, #f5b63c); }
   .btn-quiet { @apply border border-rule bg-white text-cream hover:border-emerald-600/70; }
   .chip {
-    @apply inline-flex min-h-9 items-center rounded-full border border-rule bg-white px-3 text-sm text-ink-2 no-underline hover:border-emerald-600/70 hover:text-cream;
+    @apply inline-flex min-h-11 items-center rounded-full border border-rule bg-white px-3 text-sm text-ink-2 no-underline hover:border-emerald-600/70 hover:text-cream;
   }
   .btn-get-app {
     background: linear-gradient(180deg, #22c776, #1a9e5e);

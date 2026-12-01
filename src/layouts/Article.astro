@@ -42,7 +42,7 @@ const toc = headings.filter((h) => h.depth === 2);
         {toc.length > 2 && (
           <nav aria-label="On this page" class="mt-6 rounded-md border border-rule bg-white p-4 text-sm lg:hidden">
             <p class="font-semibold">On this page</p>
-            <ol class="mt-2 list-decimal space-y-1 pl-5">{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+            <ol class="mt-1 list-decimal pl-5">{toc.map((h) => <li><a class="inline-block py-2.5" href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
           </nav>
         )}
         <div class="prose-iyr mt-6"><slot /></div>

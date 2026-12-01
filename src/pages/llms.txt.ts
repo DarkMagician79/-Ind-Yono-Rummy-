@@ -26,6 +26,7 @@ ${posts.map((p) => `- [${p.data.title}](${u(`/blog/${p.id}/`)}): ${p.data.descri
 ## Directory
 
 - [All apps A-Z](${u('/apps/')}): every app name seen on public "Yono" app lists, with verification status.
+- [New Yono games](${u('/new-yono-games/')}): apps added to the directory, newest first.
 ${cats.map((c) => `- [${c.data.name}](${u(`/categories/${c.id}/`)})`).join('\n')}
 
 ## App profiles

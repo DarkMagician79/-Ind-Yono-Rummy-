@@ -8,9 +8,25 @@ export const orgLd = {
   '@id': `${SITE.url}/#org`,
   name: SITE.name,
   url: `${SITE.url}/`,
-  logo: abs('/logo.png'),
+  logo: { '@type': 'ImageObject', '@id': `${SITE.url}/#logo`, url: abs('/logo.png'), contentUrl: abs('/logo.png'), width: 1254, height: 1254, caption: SITE.name },
+  image: { '@id': `${SITE.url}/#logo` },
   description: SITE.description,
+  email: SITE.contactEmail,
+  contactPoint: { '@type': 'ContactPoint', contactType: 'editorial', email: SITE.contactEmail, url: abs('/contact/'), availableLanguage: ['en'] },
 };
+
+export const webPageLd = (p: { href: string; name: string; description: string; dateModified?: string }) => ({
+  '@type': 'WebPage',
+  '@id': `${abs(p.href)}#page`,
+  url: abs(p.href),
+  name: p.name,
+  description: p.description,
+  inLanguage: SITE.lang,
+  isPartOf: { '@id': `${SITE.url}/#website` },
+  about: { '@id': `${SITE.url}/#org` },
+  primaryImageOfPage: { '@id': `${SITE.url}/#logo` },
+  ...(p.dateModified ? { dateModified: p.dateModified } : {}),
+});
 
 export const websiteLd = {
   '@type': 'WebSite',
@@ -41,6 +57,7 @@ export const faqLd = (faq: { q: string; a: string }[]) =>
 
 export const articleLd = (a: { title: string; description: string; published: string; updated: string; href: string; author: string }) => ({
   '@type': 'Article',
+  '@id': `${abs(a.href)}#article`,
   headline: a.title,
   description: a.description,
   datePublished: a.published,

@@ -6,10 +6,12 @@ import AppLogoTile from '@/components/AppLogoTile.astro';
 import LegalNotice from '@/components/LegalNotice.astro';
 import CategoryIcon from '@/components/CategoryIcon.astro';
 import { formatDate } from '@/lib/site';
+import { webPageLd } from '@/lib/schema';
 
 const apps = await getCollection('apps');
 const cats = await getCollection('categories');
 const guides = (await getCollection('guides', (g) => !g.data.draft)).sort((a, b) => a.data.order - b.data.order);
+const latestPost = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) => b.data.published.localeCompare(a.data.published))[0];
 const catName = Object.fromEntries(cats.map((c) => [c.id, c.data.short]));
 const counts = Object.fromEntries(cats.map((c) => [c.id, apps.filter((a) => a.data.category.id === c.id).length]));
 const byId = Object.fromEntries(apps.map((a) => [a.id, a]));
@@ -24,6 +26,7 @@ const heroApps = HERO.map((id) => byId[id]).filter((a) => a?.data.icon);
 <Base
   title="Yono Rummy & All Yono Apps – Independent Directory"
   description="Independent directory of Yono Rummy, Yono Games and other Yono apps in India: who publishes them, what is verified, the legal position and the risks."
+  jsonLd={[webPageLd({ href: '/', name: 'Yono Rummy & All Yono Apps – Independent Directory', description: 'Independent directory of Yono Rummy, Yono Games and other Yono apps in India: who publishes them, what is verified, the legal position and the risks.', dateModified: lastChecked })]}
 >
   <!-- Hero: text first on phones, logo grid beside it on large screens. -->
   <section class="relative overflow-hidden border-b border-rule bg-gradient-to-b from-forest-800/60 to-paper">
@@ -96,7 +99,7 @@ const heroApps = HERO.map((id) => byId[id]).filter((a) => a?.data.icon);
     <section aria-labelledby="recent-h" class="reveal mt-10">
       <div class="flex items-baseline justify-between gap-4">
         <h2 id="recent-h" class="text-2xl">Recently added</h2>
-        <a href="/apps/recent/" class="text-sm" data-nav="home">See all</a>
+        <a href="/new-yono-games/" class="text-sm" data-nav="home">See all new games</a>
       </div>
       <div class="rail mt-3" role="region" aria-labelledby="recent-h">
         {recent.map((a, i) => <AppLogoTile app={a} i={i} size={60} anim="none" nav="home-recent" />)}
@@ -117,6 +120,9 @@ const heroApps = HERO.map((id) => byId[id]).filter((a) => a?.data.icon);
           </li>
         ))}
       </ul>
+      {latestPost && (
+        <p class="mt-4 text-sm text-ink-2">Latest update: <a href={`/blog/${latestPost.id}/`} data-nav="home-update">{latestPost.data.title}</a> · <a href="/new-yono-games/" data-nav="home-update">New Yono games this month</a></p>
+      )}
     </section>
   </div>
 

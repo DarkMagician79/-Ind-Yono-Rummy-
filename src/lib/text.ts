@@ -1,6 +1,6 @@
 export const STATUS_LABEL = {
   unverified: 'Unverified',
-  'site-confirmed': 'Website confirmed',
+  'site-confirmed': 'Domain checked',
   'partially-verified': 'Partly verified',
   verified: 'Verified',
 } as const;

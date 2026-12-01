@@ -4,7 +4,7 @@ interface Props { status: keyof typeof STATUS_LABEL }
 const { status } = Astro.props;
 const cls = {
   unverified: 'border-amber-600/40 bg-amber-50 text-amber-700',
-  'site-confirmed': 'border-emerald-700/40 bg-emerald-50 text-emerald-700',
+  'site-confirmed': 'border-rule bg-paper-2 text-ink-2',
   'partially-verified': 'border-emerald-700/30 bg-emerald-50 text-emerald-700',
   verified: 'border-emerald-700 bg-emerald-700 text-white',
 }[status];

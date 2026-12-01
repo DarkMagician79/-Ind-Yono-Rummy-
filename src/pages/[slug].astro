@@ -25,11 +25,14 @@ const all = await getCollection('apps');
 const cats = await getCollection('categories');
 const catName = Object.fromEntries(cats.map((c) => [c.id, c.data.short]));
 
-// Related: same category first (reviewed profiles first), then fill from other reviewed profiles.
-const sameCat = all.filter((a) => a.id !== app.id && a.data.category.id === d.category.id)
-  .sort((a, b) => Number(b.data.indexable) - Number(a.data.indexable) || a.data.name.localeCompare(b.data.name));
-const reviewedElsewhere = all.filter((a) => a.id !== app.id && a.data.indexable && a.data.category.id !== d.category.id);
-const related = [...reviewedElsewhere, ...sameCat].slice(0, 6);
+// Related: same category first, then other reviewed profiles. Each list is rotated by this app's position
+// so internal links spread across the directory instead of always pointing at the first names alphabetically.
+const byName = (a: (typeof all)[number], b: (typeof all)[number]) => a.data.name.localeCompare(b.data.name);
+const pos = [...all].sort(byName).findIndex((a) => a.id === app.id);
+const rotate = <T,>(xs: T[]) => (xs.length ? [...xs.slice(pos % xs.length), ...xs.slice(0, pos % xs.length)] : xs);
+const sameCat = rotate(all.filter((a) => a.id !== app.id && a.data.indexable && a.data.category.id === d.category.id).sort(byName));
+const elsewhere = rotate(all.filter((a) => a.id !== app.id && a.data.indexable && a.data.category.id !== d.category.id).sort(byName));
+const related = [...sameCat.slice(0, 4), ...elsewhere].slice(0, 6);
 
 const guides = await getCollection('guides', (g) => !g.data.draft && g.data.relatedApps.some((r) => r.id === app.id));
 const href = `/${app.id}/`;
@@ -165,6 +168,7 @@ const td = 'px-3 py-2.5';
               <li>Under Indian law, apps that take deposits for games of money are prohibited, so deposited money may not be recoverable.</li>
               <li>If money has already left your account, call <strong>1930</strong>.</li>
             </ul>
+            <p class="mt-3 text-sm">Read more: <a href="/guides/is-yono-rummy-safe/" data-nav="profile-guide">Is Yono Rummy safe?</a> · <a href="/guides/is-yono-rummy-legal-in-india/" data-nav="profile-guide">Is it legal in India?</a> · <a href="/guides/yono-withdrawal-problems/" data-nav="profile-guide">Withdrawal not received?</a></p>
           </Panel>
 
           <Panel title="Sources & guides" count={d.sources.length}>
@@ -191,11 +195,11 @@ const td = 'px-3 py-2.5';
   </article>
 
   {d.downloadUrl && (
-    <div class="sticky-dl fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-20 border-t border-emerald-700/30 bg-forest-900/95 px-4 py-2.5 backdrop-blur md:bottom-0 lg:hidden">
+    <div class="sticky-dl fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-20 border-t border-emerald-700/30 bg-forest-900/95 px-4 py-1.5 backdrop-blur md:bottom-0 lg:hidden">
       <div class="flex items-center gap-3">
         <AppTile id={app.id} name={d.name} size={36} icon={d.icon?.src} />
         <span class="min-w-0 flex-1 truncate text-sm font-semibold text-cream">{d.name}</span>
-        <a href={d.downloadUrl} target="_blank" rel="sponsored nofollow noopener noreferrer" class="btn btn-primary shrink-0 !min-h-9 !px-4 !text-sm" data-nav="get-app-sticky">
+        <a href={d.downloadUrl} target="_blank" rel="sponsored nofollow noopener noreferrer" class="btn btn-primary shrink-0 !min-h-11 !px-4 !text-sm" data-nav="get-app-sticky">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           Get App
         </a>

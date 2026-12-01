@@ -82,9 +82,9 @@ const td = 'px-3 py-2.5';
         <div class="flex items-center gap-4">
           <div class="min-w-0 flex-1">
             <p class="text-sm font-semibold text-emerald-700">Download available</p>
-            <p class="mt-0.5 text-xs text-ink-3">Get {d.name} directly — tap the button to start.</p>
+            <p class="mt-0.5 text-xs text-ink-3">Opens the operator's download site. This is a <a href="/disclaimer/" class="text-ink-3">referral link</a>; we may earn if you sign up.</p>
           </div>
-          <a href={d.downloadUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary shrink-0 inline-flex items-center gap-2 !text-base" data-nav="get-app">
+          <a href={d.downloadUrl} target="_blank" rel="sponsored nofollow noopener noreferrer" class="btn btn-primary shrink-0 inline-flex items-center gap-2 !text-base" data-nav="get-app">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             Get the App
           </a>
@@ -195,7 +195,7 @@ const td = 'px-3 py-2.5';
       <div class="flex items-center gap-3">
         <AppTile id={app.id} name={d.name} size={36} icon={d.icon?.src} />
         <span class="min-w-0 flex-1 truncate text-sm font-semibold text-cream">{d.name}</span>
-        <a href={d.downloadUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary shrink-0 !min-h-9 !px-4 !text-sm" data-nav="get-app-sticky">
+        <a href={d.downloadUrl} target="_blank" rel="sponsored nofollow noopener noreferrer" class="btn btn-primary shrink-0 !min-h-9 !px-4 !text-sm" data-nav="get-app-sticky">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           Get App
         </a>

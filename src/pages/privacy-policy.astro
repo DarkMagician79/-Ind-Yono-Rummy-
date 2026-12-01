@@ -2,17 +2,18 @@
 import Page from '@/layouts/Page.astro';
 import { SITE } from '@/lib/site';
 ---
-<Page title="Privacy Policy" description="How IndYonoRummy handles personal data: consent-based Google Analytics only, no advertising cookies, and your rights under India's DPDP Act, 2023." updated="2026-12-01">
+<Page title="Privacy Policy" description="How IndYonoRummy handles personal data: Google Analytics via Google Tag Manager, no advertising cookies, and your rights under India's DPDP Act, 2023." updated="2026-12-01">
   <p>This policy explains what data <strong>indyonorummy.com</strong> collects and why. We have written it with India's Digital Personal Data Protection Act, 2023 in mind.</p>
   <h2>What we collect</h2>
   <ul>
-    <li><strong>Without your consent:</strong> nothing that identifies you. Our host may keep standard server logs (IP address, browser and time) for security and for diagnosing problems.</li>
-    <li><strong>With your consent:</strong> if you choose <em>Accept analytics</em>, we load Google Tag Manager and Google Analytics 4. These record pages viewed, searches made in our directory, categories selected and approximate location. Google sets cookies for this.</li>
+    <li><strong>Server logs:</strong> our host may keep standard server logs (IP address, browser and time) for security and for diagnosing problems.</li>
+    <li><strong>Analytics:</strong> every page loads Google Tag Manager and Google Analytics 4. These record pages viewed, searches made in our directory, categories selected, download-button clicks and approximate location. Google sets cookies for this.</li>
+    <li><strong>Referral links:</strong> when you use a "Get the App" button, the operator's site may record that you arrived through our referral code. That site's own privacy policy applies.</li>
     <li><strong>If you email us:</strong> your address and message, used only to reply.</li>
   </ul>
   <p>We do not use advertising cookies, remarketing or third-party ad networks. We do not sell data.</p>
   <h2>Your choices</h2>
-  <p>You can withdraw consent at any time by clearing this site's data in your browser. The consent banner will then reappear. You may ask us to access, correct or erase personal data we hold about you by writing to <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.</p>
+  <p>You can block analytics cookies in your browser settings or with a content blocker, and clear this site's data at any time. You may ask us to access, correct or erase personal data we hold about you by writing to <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.</p>
   <h2>Retention</h2>
   <p>Analytics data is kept for the minimum retention period set in our Google Analytics configuration (see <code>docs/analytics.md</code> in our records). Emails are deleted once a matter is closed.</p>
   <h2>Children</h2>

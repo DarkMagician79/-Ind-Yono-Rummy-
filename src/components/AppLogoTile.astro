@@ -15,7 +15,7 @@ const { app, i = 0, size = 64, anim = 'pop', nav = 'home-rail' } = Astro.props;
   style={`--i:${i}`}>
   <AppTile id={app.id} name={app.data.name} size={size} icon={app.data.icon?.src} eager={i < 6} class={anim === 'pop' ? 'grow-logo logo-glow glow-pulse' : 'grow-logo logo-glow'} />
   {app.data.downloadUrl && (
-    <span class="absolute right-0.5 top-0.5 grid h-5 w-5 place-items-center rounded-full bg-emerald-700 text-white shadow-sm" aria-label="Download available">
+    <span class="absolute right-0.5 top-0.5 grid h-5 w-5 place-items-center rounded-full bg-emerald-700 text-white shadow-sm" aria-label={`${app.data.name}: download available`}>
       <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
     </span>
   )}

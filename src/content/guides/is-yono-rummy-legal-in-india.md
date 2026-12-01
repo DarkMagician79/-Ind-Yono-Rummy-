@@ -75,4 +75,4 @@ If an operator is acting illegally, a user who deposits money has little practic
 
 ## What this site does and does not do
 
-Because the Act prohibits advertising and facilitation, IndYonoRummy does not link to APK files. We do not publish referral codes, bonus offers or "earning" claims for any app. We describe, verify and cite. See our [editorial policy](/editorial-policy/).
+IndYonoRummy does not host APK files and does not publish bonus offers or "earning" claims. App profiles may carry a "Get the App" button, which is a disclosed referral link to the operator's own download site; we may earn from it, and it is not an endorsement or a statement that an app is legal. This guide carries no download links. See our [editorial policy](/editorial-policy/) and [disclaimer](/disclaimer/).

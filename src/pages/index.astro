@@ -31,10 +31,10 @@ const heroApps = HERO.map((id) => byId[id]).filter((a) => a?.data.icon);
     <div aria-hidden="true" class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-emerald-700/15 blur-3xl"></div>
     <div aria-hidden="true" class="pointer-events-none absolute -left-24 bottom-0 h-64 w-64 rounded-full bg-amber-500/10 blur-3xl"></div>
     <div class="wrap relative grid grid-cols-[minmax(0,1fr)] gap-6 pb-6 pt-7 sm:pt-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-center lg:gap-12 lg:pb-12">
-      <div class=”min-w-0”>
-        <p class=”anim-fade eyebrow” style=”--i:0”>Independent app information · India</p>
-        <h1 class=”anim-fade mt-2 text-[1.95rem] leading-[1.15] sm:text-[2.6rem]” style=”--i:0”><span class=”text-gold”>Yono Rummy</span> and the “Yono” apps, checked and sourced</h1>
-        <p class=”anim-fade mt-3 max-w-xl text-ink-2” style=”--i:1”>
+      <div class="min-w-0">
+        <p class="eyebrow">Independent app information · India</p>
+        <h1 class="mt-2 text-[1.95rem] leading-[1.15] sm:text-[2.6rem]"><span class="text-gold">Yono Rummy</span> and the “Yono” apps, checked and sourced</h1>
+        <p class="mt-3 max-w-xl text-ink-2">
           Who publishes each app, what we could verify, and what we couldn't. Every claim is sourced and dated. Download apps directly from each profile.
         </p>
         <div class="anim-fade mt-5 flex flex-wrap gap-2" style="--i:2">
@@ -45,8 +45,8 @@ const heroApps = HERO.map((id) => byId[id]).filter((a) => a?.data.icon);
           <a href="/guides/is-yono-rummy-legal-in-india/" class="lift btn btn-quiet" data-nav="home-hero">Is it legal?</a>
         </div>
         <dl class="anim-fade mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm" style="--i:3">
-          <div><dt class="sr-only">Apps listed</dt><dd><strong class="count-up font-display text-xl text-cream" data-target={apps.length}>0</strong> <span class="text-ink-3">apps listed</span></dd></div>
-          <div><dt class="sr-only">Categories</dt><dd><strong class="count-up font-display text-xl text-cream" data-target={cats.length}>0</strong> <span class="text-ink-3">categories</span></dd></div>
+          <div><dt class="sr-only">Apps listed</dt><dd><strong class="count-up font-display text-xl text-cream" data-target={apps.length}>{apps.length}</strong> <span class="text-ink-3">apps listed</span></dd></div>
+          <div><dt class="sr-only">Categories</dt><dd><strong class="count-up font-display text-xl text-cream" data-target={cats.length}>{cats.length}</strong> <span class="text-ink-3">categories</span></dd></div>
           <div><dt class="sr-only">Last checked</dt><dd><span class="text-ink-3">Checked</span> <strong class="text-cream">{formatDate(lastChecked)}</strong></dd></div>
         </dl>
       </div>
@@ -133,10 +133,10 @@ const heroApps = HERO.map((id) => byId[id]).filter((a) => a?.data.icon);
   <script>
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Number counter animation
+    // Counters hold the real value in HTML; JS only replays it from 0.
     document.querySelectorAll<HTMLElement>('.count-up').forEach((el) => {
       const target = parseInt(el.dataset.target || '0', 10);
-      if (!target || reduced) { el.textContent = String(target); return; }
+      if (!target || reduced) return;
       const duration = 1200;
       const start = performance.now();
       const step = (now: number) => {
@@ -148,21 +148,29 @@ const heroApps = HERO.map((id) => byId[id]).filter((a) => a?.data.icon);
       requestAnimationFrame(step);
     });
 
-    // Staggered children: animate items when their container scrolls into view
-    if (!reduced) {
+    // Staggered children animate when their container scrolls into view.
+    const reveal = (box: Element) => {
+      const kids = box.children;
+      for (let i = 0; i < kids.length; i++) {
+        const child = kids[i] as HTMLElement;
+        child.style.setProperty('--i', String(i));
+        child.classList.add('anim-bounce');
+      }
+    };
+    const boxes = document.querySelectorAll('.stagger');
+    if (reduced || !('IntersectionObserver' in window)) {
+      boxes.forEach(reveal);
+    } else {
       const io = new IntersectionObserver((entries) => {
         entries.forEach((e) => {
           if (!e.isIntersecting) return;
           io.unobserve(e.target);
-          const kids = e.target.children;
-          for (let i = 0; i < kids.length; i++) {
-            const child = kids[i] as HTMLElement;
-            child.style.setProperty('--i', String(i));
-            child.classList.add('anim-bounce');
-          }
+          reveal(e.target);
         });
       }, { threshold: 0.15 });
-      document.querySelectorAll('.stagger').forEach((el) => io.observe(el));
+      boxes.forEach((el) => io.observe(el));
+      // Never leave content hidden for renderers that don't scroll.
+      setTimeout(() => { io.disconnect(); boxes.forEach(reveal); }, 1500);
     }
   </script>
 </Base>

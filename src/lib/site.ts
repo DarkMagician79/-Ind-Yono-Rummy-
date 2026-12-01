@@ -4,7 +4,7 @@ export const SITE = {
   url: 'https://indyonorummy.com',
   tagline: 'An independent directory of "Yono" apps with facts, sources and risks',
   description:
-    'IndYonoRummy is an independent information directory covering Yono Rummy and the wider family of "Yono" apps in India. We record what is verified, what is not, the legal position and the risks. We provide no downloads and have no affiliations.',
+    'IndYonoRummy is an independent information directory covering Yono Rummy and the wider family of "Yono" apps in India. We record what is verified, what is not, the legal position and the risks. We do not host app files; "Get the App" buttons are disclosed referral links to operators\' download sites.',
   locale: 'en_IN',
   lang: 'en-IN',
   contactEmail: 'editorial@indyonorummy.com',

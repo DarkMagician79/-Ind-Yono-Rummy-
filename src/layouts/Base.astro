@@ -62,29 +62,20 @@ const gscToken = import.meta.env.PUBLIC_GSC_VERIFICATION ?? '';
 
     <script type="application/ld+json" set:html={graph(orgLd, websiteLd, ...jsonLd)} />
 
-    <!-- Consent-gated analytics. GTM is never requested unless a container ID is configured AND the visitor accepts. -->
+    <!-- Google Tag Manager -->
     <script is:inline define:vars={{ gtmId, viewEvent: viewEvent ?? null }}>
       window.dataLayer = window.dataLayer || [];
       window.gtag = function () { window.dataLayer.push(arguments); };
-      window.gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 });
       window.iyr = {
         gtmId: gtmId,
         track: function (event, params) { window.dataLayer.push(Object.assign({ event: event }, params || {})); },
-        loadGTM: function () {
-          if (!gtmId || window.__gtmLoaded) return;
-          window.__gtmLoaded = true;
-          window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
-          var s = document.createElement('script'); s.async = true;
-          s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(gtmId);
-          document.head.appendChild(s);
-        },
       };
-      try {
-        if (localStorage.getItem('iyr-consent') === 'granted') {
-          window.gtag('consent', 'update', { analytics_storage: 'granted' });
-          window.iyr.loadGTM();
-        }
-      } catch (e) {}
+      if (gtmId) {
+        window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+        var s = document.createElement('script'); s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(gtmId);
+        document.head.appendChild(s);
+      }
       if (viewEvent) window.iyr.track(viewEvent.event, viewEvent);
     </script>
   </head>
@@ -97,45 +88,14 @@ const gscToken = import.meta.env.PUBLIC_GSC_VERIFICATION ?? '';
     <Footer />
     <MobileTabBar />
 
-    {gtmId && (
-      <div id="consent" hidden class="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-40 border-t md:bottom-0 border-rule bg-white px-4 py-3 shadow-[0_-4px_16px_rgba(0,0,0,0.06)]" role="region" aria-label="Analytics consent">
-        <div class="wrap flex flex-col gap-3 !px-0 sm:flex-row sm:items-center sm:justify-between">
-          <p class="text-sm text-ink-2">We use Google Analytics, only if you agree, to see which pages help people. We do not use advertising cookies. <a href="/privacy-policy/">Privacy policy</a></p>
-          <div class="flex shrink-0 gap-2">
-            <button type="button" data-consent="denied" class="btn btn-quiet">Decline</button>
-            <button type="button" data-consent="granted" class="btn btn-primary">Accept analytics</button>
-          </div>
-        </div>
-      </div>
-    )}
-
     <script>
-      // Consent banner, navigation tracking and guide engagement. Kept small: no framework.
       const w = window as any;
-      const box = document.getElementById('consent');
-      let choice: string | null = null;
-      try { choice = localStorage.getItem('iyr-consent'); } catch {}
-      if (box && !choice) box.hidden = false;
-      box?.addEventListener('click', (e) => {
-        const v = (e.target as HTMLElement).closest('[data-consent]')?.getAttribute('data-consent');
-        if (!v) return;
-        try { localStorage.setItem('iyr-consent', v); } catch {}
-        if (v === 'granted') { w.gtag?.('consent', 'update', { analytics_storage: 'granted' }); w.iyr.loadGTM(); }
-        box.hidden = true;
-      });
 
       document.addEventListener('click', (e) => {
         const a = (e.target as HTMLElement).closest('a[data-nav]') as HTMLAnchorElement | null;
         if (!a) return;
         w.iyr.track('nav_click', { nav_area: a.dataset.nav, link_text: a.textContent?.trim().slice(0, 80), link_url: a.pathname });
         if (a.dataset.catSelect) w.iyr.track('category_select', { category: a.dataset.catSelect, location: a.dataset.nav });
-      });
-
-      document.addEventListener('click', (e) => {
-        if (!(e.target as HTMLElement).closest('[data-consent-reset]')) return;
-        try { localStorage.removeItem('iyr-consent'); } catch {}
-        w.gtag?.('consent', 'update', { analytics_storage: 'denied' });
-        if (box) { box.hidden = false; (box.querySelector('button') as HTMLButtonElement)?.focus(); }
       });
 
       // Mobile menu: close on Escape or outside click.

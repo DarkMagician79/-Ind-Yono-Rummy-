@@ -1,169 +1,230 @@
-# GEO / AI Search Readiness: indyonorummy.com
+# GEO / AI Search Readiness: indyonorummy.com (re-audit)
 
-Audit date: 2 December 2026 (site launched 1 December 2026)
-Method: live HTTP checks (robots.txt, llms.txt, AI-crawler user-agent fetches) plus passage-level review of the static build in `d:\IndYonorummy\dist` (the live HTML is the same static output). The bundled `render_page.py` runtime was not set up (`/seo setup` not run), so text was pulled from dist HTML with a stdlib parser. The site uses no client-side rendering for its core text, so the result matches what a crawler sees.
+Audit date: 2 December 2026 (second run; the previous run is in `previous-run/findings/geo.md`).
+Method: everything was checked live. That covers robots.txt, llms.txt, response headers, user-agent fetches for 16 crawler and browser strings through Cloudflare, and the sitemap. I downloaded 12 pages: home, about, editorial policy, all 6 guides, the 2026 rules post, and the `/yono-rummy/` and `/boss-rummy/` profiles. I parsed them with a stdlib HTML parser at passage level. The bundled `render_page.py` runtime still is not set up ("Claude SEO runtime is not ready"). The site is static, server-rendered Astro, so the raw HTML is what crawlers see. I checked brand presence with Wikipedia's API and Bing's public SERP. DuckDuckGo returned a bot challenge and Reddit returned 403, so neither of those checks could run.
 
-## GEO Readiness Score: 55 / 100
+## GEO Readiness Score: 65 / 100 (previous: 55, +10)
 
-| Dimension | Weight | Score | Weighted |
+| Dimension | Weight | Previous | Now | Weighted |
+|---|---|---|---|---|
+| Citability | 25% | 60 | 74 | 18.5 |
+| Structural Readability | 20% | 68 | 80 | 16.0 |
+| Multi-Modal Content | 15% | 30 | 33 | 5.0 |
+| Authority & Brand Signals | 20% | 25 | 38 | 7.6 |
+| Technical Accessibility | 20% | 85 | 90 | 18.0 |
+| **Total** | | **55** | | **65** |
+
+The guides are now among the most extractable content in this niche. Every guide has 5-8 question H2s. Each opens with a 26-53 word direct answer and cites primary Indian government or regulator sources. What holds the score down is no longer on-page structure. Three things do:
+1. Entity and authorship are anonymous: an "Editorial Desk" Organization author, with no `sameAs`, no named person and no off-site footprint.
+2. The site sends referral traffic to real-money operators that its own legal guide says are prohibited. Disclosure has fixed the *consistency* problem but not the YMYL *trust* problem.
+3. There is no original visual or video content.
+
+### Platform likelihood (0-100, near-term)
+
+| Platform | Previous | Now | Rationale |
 |---|---|---|---|
-| Citability | 25% | 60 | 15.0 |
-| Structural Readability | 20% | 68 | 13.6 |
-| Multi-Modal Content | 15% | 30 | 4.5 |
-| Authority & Brand Signals | 20% | 25 | 5.0 |
-| Technical Accessibility | 20% | 85 | 17.0 |
-| **Total** | | | **55** |
-
-The site's editorial design scores well, at around 70 or more on its own. One problem caps the score: what the site says about itself contradicts what it does (see C1). Until that is fixed, it limits both trust and citability on every platform.
-
-### Platform likelihood (0-100, near-term, assuming indexing)
-
-| Platform | Score | Rationale |
-|---|---|---|
-| Google AI Overviews | 30 | YMYL gambling/legal topic, a 1-day-old domain with no links, and a referral "Download" link on 74/86 pages. Google is unlikely to ground AIO answers about legality or safety in a site that sends people to the apps it warns about. |
-| ChatGPT Search | 40 | OAI-SearchBot is allowed and pages are SSR. Discovery largely depends on the Bing index, so Bing Webmaster Tools and IndexNow matter. |
-| Perplexity | 50 | Perplexity favours fresh, dated, source-linked pages, and these niche queries have little competition. The guides have strong "Short answer" blocks. This is the most likely first citation source. |
-| Bing Copilot | 35 | Same Bing dependency as ChatGPT, and the same YMYL trust penalty as Google. |
+| Google AI Overviews | 30 | 38 | The guides are now strong AIO passage candidates: question H2s, short answers, and PIB, India Code and RBI sources. Two things still hold it back. The domain is 1 day old with no links. "Get the App" referral buttons to real-money operators (for example `yonorummy065.com/?code=...` on `/yono-rummy/`) sit on 60+ profiles, and that pattern still weighs against YMYL grounding on legality and safety. |
+| ChatGPT Search | 40 | 48 | OAI-SearchBot and ChatGPT-User get 200 and the pages are server-rendered. Bing shows no `site:indyonorummy.com` results yet, and ChatGPT discovery leans on Bing, so this is the gating item. |
+| Perplexity | 50 | 62 | This is the best fit. Perplexity favours fresh, dated pages with answer-first passages and primary sources, and the new "Is Yono Rummy safe?" and "withdrawal" guides map exactly to high-intent prompts. |
+| Bing Copilot | 35 | 42 | Same Bing-index dependency as ChatGPT. IndexNow is not set up (`/indexnow.txt` returns 404, and no key file was found). |
 
 ### Target query outlook
 
-| Query | Best page | Citation likelihood | Notes |
+| Query | Best page | Previous | Now |
 |---|---|---|---|
-| is yono rummy legal | /guides/is-yono-rummy-legal-in-india/ | Medium (Perplexity), Low (AIO) | Excellent 85-word "Short answer", 7 primary/press sources. Undercut by the referral download links on the same page. |
-| is yono rummy safe | /guides/yono-apk-safety-checklist/, /yono-rummy/ | Low-Medium | No page or heading literally answers "Is Yono Rummy safe?". The checklist title is about "Yono Games APK". The answer is spread across sections. |
-| yono rummy vs sbi yono | /guides/yono-rummy-vs-sbi-yono/ | Medium | A clear "No" answer in the first sentence. Only 3 sources, and no direct SBI/PIB primary link (cites cybersecuritynews/IBTimes instead). |
+| is yono rummy safe | /guides/is-yono-rummy-safe/ | Low-Medium (no page answered it) | **Medium-High**. The H1 matches the query exactly, the short answer opens "No. We would not deposit money...", and the page holds original findings (32 of 73 domains share one template, 17 sites repeat identical rating claims, 6 APKs within 0.3 MB). |
+| is yono rummy legal | /guides/is-yono-rummy-legal-in-india/ | Medium / Low (AIO) | **Medium-High**. There are 8 question H2s and 10 dated sources (India Code, PIB, AIR, SCC Online). Referral links were removed from the guides, so the "we do not link downloads" contradiction is gone on this page. |
+| yono rummy vs sbi yono | /guides/yono-rummy-vs-sbi-yono/ | Medium (secondary sources) | **Medium-High**. It now cites sbi.bank.in, PIB Fact Check (via AIR), and the official Play listing. |
+| yono withdrawal problem / not received | /guides/yono-withdrawal-problems/ | (no page) | **Medium-High**. Answer-first steps, and it cites MHA, I4C, RBI and NPCI. This query has very little quality competition. |
 
 ---
 
 ## AI Crawler Access
 
-Live robots.txt (identical to `dist/robots.txt`):
+Live robots.txt (133 bytes; identical for every user agent, so Cloudflare is not injecting a managed robots.txt):
 ```
 User-agent: *
+Content-Signal: search=yes, ai-input=yes
 Allow: /
 Disallow: /404/
 Sitemap: https://indyonorummy.com/sitemap-index.xml
 ```
-Live fetch of `/guides/is-yono-rummy-legal-in-india/` with each crawler user-agent string returned HTTP 200 and the same 36,017 bytes. Cloudflare's bot management and its managed robots.txt are not blocking or rewriting anything.
+`Content-Signal` is Cloudflare's Content Signals Policy line. `search=yes, ai-input=yes` clearly allows search indexing and RAG/grounding use. `ai-train` is not set, which means no stated preference. Crawlers that do not support the line ignore it, so it is harmless.
 
-| Crawler | Governs | robots.txt | Live UA fetch |
+### Live user-agent test through Cloudflare (2 December 2026)
+
+Each UA fetched `/guides/is-yono-rummy-safe/`, `/robots.txt` and `/llms.txt`. **All returned HTTP 200 with byte-identical bodies** (49,487 / 133 / 6,543 bytes), the same as a normal Chrome UA. No challenge page, no 403, and no alternative content.
+
+| Crawler | Governs | robots.txt | Cloudflare UA fetch |
 |---|---|---|---|
-| OAI-SearchBot | ChatGPT Search citations | Allowed (wildcard) | 200 |
+| OAI-SearchBot | ChatGPT Search citations | Allowed | 200 |
 | ChatGPT-User | ChatGPT user-initiated fetches | Allowed | 200 |
-| GPTBot | OpenAI model training only | Allowed | 200 |
+| GPTBot | OpenAI model **training** only (not ChatGPT Search) | Allowed | 200 |
 | Claude-SearchBot | Claude search citations | Allowed | 200 |
-| ClaudeBot | Anthropic model training only | Allowed | 200 |
+| Claude-User | Claude user-initiated fetches | Allowed | 200 |
+| ClaudeBot | Anthropic model **training** only (not Claude search) | Allowed | 200 |
 | PerplexityBot | Perplexity search index | Allowed | 200 |
-| Googlebot | Google Search and AI Overviews | Allowed | 200 |
-| Google-Extended | Gemini/Vertex training and grounding only (not AIO) | Allowed (wildcard) | n/a (token) |
-| Bingbot | Bing, Copilot, and much of ChatGPT discovery | Allowed | 200 |
-| Applebot-Extended | Apple Intelligence training only | Allowed (wildcard) | n/a |
-| CCBot, cohere-ai | Training only | Allowed | CCBot 200 |
+| Perplexity-User | Perplexity user-initiated fetches | Allowed | 200 |
+| Googlebot | Google Search **and AI Overviews** | Allowed | 200 |
+| Google-Extended | Gemini/Vertex training and grounding only; **not** AIO or Search | Allowed (wildcard) | 200 (robots token only; Google does not crawl with this UA) |
+| Bingbot | Bing, Copilot, much of ChatGPT discovery | Allowed | 200 |
+| Applebot | Siri/Spotlight/Safari | Allowed | 200 |
+| Applebot-Extended | Apple Intelligence training only | Allowed (wildcard) | n/a (token) |
+| CCBot, cohere-ai, Bytespider | Training only | Allowed | 200 |
 
-All search crawlers have access. Training crawlers are allowed through the wildcard. That is a business choice, and it may slightly help long-term brand recall for a new entity.
+**Cloudflare verdict:** these UA strings were spoofed from a non-crawler IP. Cloudflare's "Block AI bots" managed rule and AI Crawl Control blocking act on the UA and bot category, and they would have returned 403 or a challenge here. Getting 200 shows those rules are **off**. Bot Fight Mode could in theory still treat traffic from real crawler IPs differently. To confirm, check Security > Events (filter on Verified Bot category "AI Crawler") or the AI Crawl Control dashboard after the first real crawls.
 
 ## llms.txt / RSL
 
-- `/llms.txt`: **missing** (live 404). `/.well-known/llms.txt` also returns 404.
-- RSL 1.0 licensing: none (no `License:` line in robots.txt, no RSL feed).
-- RSS: present (`/rss.xml`). Sitemap: present (82 URLs in `sitemap-0.xml`).
+| Item | Previous | Now |
+|---|---|---|
+| `/llms.txt` | Missing (404) | **Present, well-formed**: 200, `text/plain`, 6.5 KB, 79 links |
+| `/.well-known/llms.txt` | 404 | 404 (fine; root location is the convention) |
+| `/llms-full.txt` | 404 | 404 (optional) |
+| RSL 1.0 | None | None (optional) |
+
+llms.txt quality: **good (8/10)**
+- It follows the spec: H1 name, a `>` summary blockquote, and H2 sections (Guides, Updates, Directory, App profiles, Policies) with `[title](url): description` entries.
+- The identity statement matches the Organization JSON-LD, the footer, About and the editorial policy word for word on referral disclosure. This was the C1 consistency fix, and it is carried through here.
+- It includes the key legal fact (the 2025 Act, prohibition) and the verification vocabulary ("Not verified", check dates).
+- Gaps:
+  - The 61 app profile entries have no descriptions. Add a one-line status to each, for example "real-money APK, operator not identified, Play namesakes are offline games".
+  - There is no "Key facts" block, for example Act No. 32 of 2025, in force 1 May 2026, YONO is SBI's banking app with no known link, 1930 / cybercrime.gov.in.
+  - There is no last-updated date.
+  - `/categories/teen-patti/` is listed but carries `noindex, follow`. Remove it or make it indexable.
+  - The `Content-Type` has no `charset=utf-8`. The file is pure ASCII today, so this is harmless.
 
 ---
 
-## What works
+## Passage-level citability
 
-- **Fully server-rendered.** All guide and profile text, FAQs, tables and sources are in the static HTML. Core content does not depend on JS.
-- **"Short answer" blocks lead every guide.** These are self-contained, extractable answers of 50-90 words placed right under the H1. Examples: "Not as a real-money app. The Promotion and Regulation of Online Gaming Act, 2025 has been in force since 1 May 2026..." and "No. YONO ('You Only Need One') is State Bank of India's banking app...".
-- **Specific facts with source attribution:** Act No. 32 of 2025, S.O. 1994(E), notified 22 April 2026, in force 1 May 2026, penalties (3 years / Rs 1 crore; 2 years / Rs 50 lakh). They are linked to India Code, PIB, SCC Online and AIR News with access dates.
-- **Visible FAQ sections plus FAQPage JSON-LD** on the guides. The questions are real user questions ("Can I be punished for playing Yono Rummy?", "Does SBI run Yono Rummy or Yono Games?").
-- **App profiles contain original, verifiable research:** package names, Play developers, install counts, RDAP registration dates, a shared title template across 32 of 73 domains, and same-day registrations. This is unique data an LLM can only get from this site, which makes it highly citable once trust is established.
-- **Clear verification vocabulary** ("Not verified", "Website confirmed", "Checked 1 December 2026") and dated checks.
-- **Disambiguation content.** "At least three different products use the name 'Yono Rummy'" is exactly the kind of entity-clarifying statement LLMs quote.
-- Article schema with datePublished/dateModified, BreadcrumbList, canonical, `max-snippet:-1`, `max-image-preview:large`, `og:locale en_IN`.
-- An About page, editorial policy, verification policy, a corrections contact (editorial@indyonorummy.com), and an AI-assistance disclosure.
+Paragraph and section statistics for the 6 guides, the rules post and `/yono-rummy/` (235 `<p>` elements in main content):
+
+| Metric | Result |
+|---|---|
+| Guide H2s phrased as questions | 37 of 47 content H2s (legal 8/12, safe 6/11, SBI 6/9, checklist 6/9, withdrawal 6/10, teen patti 5/8). Previously: almost none. |
+| First paragraph under each question H2 | 26-53 words. Every one opens with a direct verdict ("No.", "Not as a real-money app.", "Nobody that can be identified.", "Usually because the operator is choosing not to pay..."). This is the strongest change since the last run. |
+| "Short answer" block under H1 | Present on all 6 guides (46-84 words) |
+| H2 section blocks in the 134-167 word window | 10 sections (e.g. legal "Is Yono Rummy legal in India in 2026?" 174w, safe "Can you withdraw..." 148w, "Is Yono Rummy legal?" 156w, SBI "How is the Yono name overlap exploited?" 144w, withdrawal "What evidence should I keep?" 164w). Most others are 180-350 words; a few are long (withdrawal "How do I report it?" 479w, safe "Who runs Yono Rummy?" 383w). |
+| Single paragraphs of 134-167 words | 0. Only 2 paragraphs are 100+ words, and 91 are 40-99 words. Passages are short and modular. Because each section leads with its answer, the section rather than the paragraph is the extractable unit, which is fine. Google says content need not be chunked for AI, and 134-167 is a third-party heuristic, not a requirement. |
+| FAQ sections + FAQPage JSON-LD | All 6 guides (5-6 Q&As each, 30-73 word answers) |
+| Primary sources | indiacode.nic.in, pib.gov.in / static.pib.gov.in, newsonair.gov.in, cybercrime.gov.in, rbi.org.in, sbi.bank.in, developer.android.com, support.google.com, play.google.com. Each guide lists 6-10 sources with "accessed YYYY-MM-DD" dates. |
+| Definitions | Strong: "online money game" quoted from the Act ("irrespective of whether such game is based on skill, chance or both"); "online social games"; "YONO ('You Only Need One') is State Bank of India's banking app"; Play Protect defined in one sentence. |
+| Original statistics | Strong and unique: 32 of 73 app domains share one title template; 17 sites repeat identical operator, "launched in 2017" and rating claims; 6 APKs within 0.3 MB of about 30.1 MB; yonorummy1.apk 31.7 MB vs mirror 66 MB v2.0.19; registration dates via RDAP. |
+| Sourced statistics | Penalties (3 years / ₹1 crore; 2 years / ₹50 lakh; repeat-offence ranges) in a table tied to section 9 and the PIB release; dates (assent 22 Aug 2025, notified 22 Apr 2026, in force 1 May 2026). The withdrawal guide has **no quantitative stat**, for example I4C/CFCFRMS figures on complaints or amounts saved from a PIB release. Adding one sourced figure would help Perplexity and AIO pick it up. |
+
+### Profile pages (`/yono-rummy/`, `/boss-rummy/`)
+- The structure has improved. "Yono Rummy details", "What we found about Yono Rummy", "Same-name apps on Google Play" and "Is Yono Rummy safe? Tips before you install" are now real `<h2>` elements (previous H2 finding fixed). The content sits inside closed `<details>`, but it is in the HTML, so it can be indexed.
+- **New issue (text-extraction hygiene):**
+  - Count badges are inside the H2, so plain-text extractors read "What we found about Yono Rummy7" and "Same-name apps on Google Play2".
+  - The H1 subtitle `<span>` has no whitespace, so it reads "Yono RummyApp download, legality & risks".
+  - Fix: move the badge outside `<h2>`, or add `aria-hidden` and a leading space. Put a space or `: ` before the H1 subtitle span. This is template-wide (`src/pages/[slug].astro`).
+- "Is Yono Rummy safe? Tips before you install" has no answer sentence. It goes straight to 4 generic tips repeated on every profile. Start it with a profile-specific one-sentence verdict, for example: "We advise against depositing: no operator is identified, and the domain names no company."
+- The first thing under the H1 is "Download available. Opens the operator's download site. This is a referral link..." and a "Get the App" button, which comes *before* the definition paragraph. For extraction and trust, move the "Yono Rummy is a name shared by several unrelated products..." definition above the referral block.
+- `/boss-rummy/` is thin, at 489 main-content words with a 21-word intro.
+
+### Homepage
+- The SSR counter is fixed: crawlers now read "62 apps listed / 5 categories" (previously "0").
+- There is still no definition or answer block, and no `ItemList` JSON-LD. The extractable copy is "Download apps directly from each profile" and "Downloads available. Get the app directly from each profile page.", which presents the site as a download hub for a prohibited category. That is the worst possible first passage for a YMYL engine to quote.
 
 ---
 
-## Findings
+## Authority, entity and brand signals
 
-### Critical
+| Signal | Previous | Now |
+|---|---|---|
+| Self-description vs behaviour (old Critical finding) | Contradictory | **Consistent.** The Org JSON-LD, footer, About ("How we are funded"), editorial policy, llms.txt, legal guide ("What this site does and does not do") and profile CTA note all say the "Get the App" buttons are referral links and that "we may earn". Links carry `rel="sponsored nofollow noopener noreferrer"`. The guides themselves have 0 referral links. |
+| Underlying YMYL trust issue | n/a | **Still open.** `/yono-rummy/` alone has 7 referral links: yonorummy065.com, okrummy39.com, rumblerummy1.vip, spincrush71.com, rummy888vip31.com, spin101-e.net. The profile describes these operators as casino-style real-money apps, and the legal guide says advertising and facilitating them is prohibited. Disclosure makes the site honest but does not make it a source an AI engine wants to ground "is it safe/legal" answers in. This is the largest remaining cap on AIO and Copilot. It is a business decision; flagging for GEO impact only. |
+| Article author | Organization "IndYonoRummy Editorial Desk" | Unchanged. No Person author, no reviewer, no credentials. |
+| Organization JSON-LD | name, logo, description | Added `email` and `contactPoint` (editorial). Still missing: `sameAs` (0 on all pages), `foundingDate`, `publishingPrinciples`, `areaServed`, `knowsAbout`. |
+| Policies | About, editorial, verification | Same, plus a clear AI-assistance disclosure and a 90-day review cycle. Good. |
+| Dates | Guides only | Guides have `datePublished` / `dateModified` and visible "Updated" dates. Profiles now emit `dateModified` (previous L3 partly fixed). |
+| Wikipedia | None | None (Wikipedia API: 0 hits; not appropriate yet) |
+| Reddit | None | None found (Reddit search API returned 403; Bing shows no exact-match mentions) |
+| YouTube | None | None found (YouTube is the strongest correlate of AI citation, at about 0.737) |
+| LinkedIn / X / other profiles | None | None found; nothing to put in `sameAs` |
+| Bing index | Unknown | `site:indyonorummy.com` on Bing returns unrelated results. **Not indexed yet.** |
 
-**C1. The site's stated identity contradicts its behaviour: "no downloads, no affiliations, no referral codes" next to referral download buttons on 74 of 86 pages.**
-Evidence:
-- The Organization JSON-LD on all 86 pages (`src/lib/site.ts:7`) says: "We provide no downloads and have no affiliations."
-- The legal guide body says: "IndYonoRummy does not link to APK files. We do not publish referral codes, bonus offers or 'earning' claims for any app." The same page's "Apps mentioned" block links to `https://yonorummy065.com/?code=DAARJX9WDGJ&t=1795059464` ("Download Yono Rummy").
-- The About page says: "What we never do: Publish referral codes... Accept payment, affiliate commission..." The site footer on every page says: "Independent app directory with direct download links. Browse apps and get them instantly."
-- `/yono-rummy/` places a "Get the App" button (with a `?code=` parameter) above text saying "Website: yonorummy.com (not linked)" and "We do not provide APK files, download links, codes or login access" (`src/components/AppSearchContext.astro:74`).
-- `/boss-rummy/` says "we do not link to these sites" yet links to `bossrummyjj.com/?code=9HFVP1WZAGU`.
-- The legal guide states that *advertising and facilitating* online money games is prohibited. The site then links, with tracking codes, to the domain its own profile describes as a "casino-style app with deposits and withdrawals".
-- `src/content.config.ts:39` says only no-real-money listings may show "Get the App". The data does not follow this: `downloadUrl` is set for real-money APK domains.
-- There are 52 unique `?code=` URLs. Links use `rel="noopener noreferrer"` and lack `sponsored`/`nofollow`.
+**New issue: Cloudflare Email Address Obfuscation hides emails from crawlers.**
+- `/about/` renders "Corrections, developer submissions and press: [email protected]" in the HTML.
+- `/guides/yono-rummy-vs-sbi-yono/` has 3 instances. One is the FAQ answer "SBI asks customers to forward phishing messages to [email protected]", which corrupts a citable fact.
+- The JSON-LD emails are unaffected.
+- Fix: turn off Scrape Shield > Email Address Obfuscation in Cloudflare, or wrap those addresses in `<!--email_off-->...<!--/email_off-->`.
 
-Impact:
-- LLMs and Google's quality systems weigh internal consistency and YMYL trust heavily. A passage saying "we do not link to downloads" that sits next to a download link is not safely quotable.
-- On Google, this pattern (warning content plus affiliate links to the warned-about apps) matches thin-affiliate and scaled-abuse signals in a gambling YMYL niche. It is the biggest single blocker to AIO inclusion.
-- It may also create legal exposure under the Act the site itself explains (a business/legal decision outside GEO scope; flagging only).
+---
 
-Fix (pick one and make every surface match):
-- (a) Recommended for GEO: remove `downloadUrl` from real-money apps, or drop it entirely. Remove the "Get the App" components (`[slug].astro:80-87`, `AppCard.astro:25-26`, `AppLogoTile.astro:17`) and the "Downloads available" banner (`LegalNotice.astro:11-21`). Restore the footer and disclaimer to the "information only" wording.
-- (b) If the links stay: rewrite the Organization description, About, legal guide, AppSearchContext and terms so they truthfully say the site contains referral links. Add `rel="sponsored nofollow"` and a visible affiliate disclosure. Expect much lower AI citation for legal and safety queries.
-- Effort: about 1-2 hours of code and copy. Impact: very high.
+## Technical accessibility
+
+- Fully server-rendered. All guide, FAQ, table and profile text is in the raw HTML, and none of it needs JS. Collapsed `<details>` content is present in the HTML.
+- `robots` meta: `index, follow, max-image-preview:large, max-snippet:-1` on guides.
+- Sitemap: 85 URLs, and all 61 profiles are in it.
+- llms.txt is present, and the Content-Signal line is present.
+- Response headers: CSP is not shown on `/llms.txt`, but `x-frame-options`, `x-content-type-options`, `referrer-policy` and `permissions-policy` are now live. **`strict-transport-security` is sent twice** (origin plus Cloudflare). This is harmless for crawlers; dedupe it at the origin.
+- IndexNow: no key file found. Bing has not indexed the site yet.
+
+---
+
+## Status of previous findings
+
+| ID | Previous finding | Status |
+|---|---|---|
+| C1 | Self-description contradicts referral download links | **Fixed (consistency)**: disclosed everywhere, `rel="sponsored nofollow"`, removed from guides. **Residual:** linking to prohibited real-money operators is still a YMYL trust drag (now N1). |
+| H1 | No page answers "Is Yono Rummy safe?" | **Fixed**: new `/guides/is-yono-rummy-safe/` plus an H2 on profiles. |
+| H2 | Profiles lack H2 structure | **Mostly fixed**: real H2s now. New hygiene issue with badges in headings (N4). |
+| H3 | Weak entity (org author, no sameAs) | **Partly fixed**: email and contactPoint added. Still no sameAs, Person, foundingDate or publishingPrinciples. |
+| H4 | llms.txt missing | **Fixed**: good quality, minor gaps. |
+| M1 | Homepage SSR "0 apps listed" | **Fixed** |
+| M2 | Homepage lacks definition block / ItemList | **Open** |
+| M3 | Guide H2s not questions | **Fixed** (37/47 question H2s with answer-first leads) |
+| M4 | SBI guide lacks primary sources | **Fixed** (sbi.bank.in, PIB/AIR, official Play listing) |
+| M5 | No original images/video, single OG image | **Open** (still `og-default.png` on every page; 0 `<figure>`; images are app icons only; tables added) |
+| L1 | No off-site brand presence | **Open** |
+| L2 | Bing Webmaster / IndexNow | **Open** (not indexed on Bing, no IndexNow key) |
+| L3 | No dateModified on profiles | **Fixed** |
+| L4 | `_headers` not applied live | **Mostly fixed** (security headers live; HSTS duplicated) |
+| L5 | No RSL | Open (optional; Content-Signal now covers intent) |
+
+---
+
+## Current findings
 
 ### High
+**N1. Referral links to real-money operators remain the main AIO/Copilot trust cap.**
+- Evidence: 7 `?code=` links on `/yono-rummy/`, including yonorummy065.com, the domain family the profile calls a "casino-style app with deposits and withdrawals".
+- Homepage copy: "Download apps directly from each profile" and "Downloads available."
+- Fix options:
+  - (a) Keep referral buttons only on apps whose verified status is no-real-money.
+  - (b) At minimum, remove download-hub copy from the homepage and move the definition above the CTA on profiles.
+- Effort: 1-2 h. Impact: very high for Google AIO and Copilot, moderate for Perplexity.
 
-**H1. No page directly answers "Is Yono Rummy safe?"**
-Evidence: The checklist H1 is "Yono Games APK Safety: A Checklist Before You Sideload". The `/yono-rummy/` profile has no "safe" heading. Safety tips are a generic bulleted list repeated on all 62 profiles.
-Fix: Retitle the checklist, or add a section titled "Is Yono Rummy safe?". Open it with a 60-100 word direct answer that names the verified facts: no identified developer, unverified signing certificate, Trustpilot pattern of unpaid withdrawals, prohibited under the 2025 Act, two Play listings that are offline games. Add it to the FAQPage schema. On `/yono-rummy/`, add H2 sections "Is Yono Rummy legal?" and "Is Yono Rummy safe?" with 2-3 sentence answers linking to the guides. Effort: 1 hour.
+**N2. Anonymous authorship and no entity graph.**
+- Fix:
+  - Add a named, accountable editor as a `Person` (with `jobTitle`, a short bio page and `sameAs`) as Article `author`, or as `reviewedBy` on the legal guide.
+  - Add `sameAs`, `foundingDate: 2026-12-01`, `publishingPrinciples: /editorial-policy/` and `areaServed: IN` to the Organization in `src/lib/site.ts`.
+  - Create at least LinkedIn and X/YouTube profiles to reference.
+- Effort: 2 h plus off-site work. Impact: high.
 
-**H2. Profile pages have almost no heading structure: research is not chunked under extractable headings.**
-Evidence: On `/yono-rummy/` and `/boss-rummy/`, the only H2s are "Sources" and "Related apps". "Key facts", "What we found", "Same-name apps on Google Play" and "Safety tips" are not headings. Thin profiles run about 470-510 words, and roughly 40% of that is shared boilerplate (safety tips, verification labels).
-Fix: Make "What we found", "Key facts about X", "Is X legal?", "Is X linked to SBI?" and "Same-name apps on Google Play" real `<h2>` elements in `src/pages/[slug].astro`. Make the per-app fact sentence (for example "32 of 73 app domains share one title template") the first line under its heading. Effort: 1 hour (template-wide).
-
-**H3. Weak entity signals: anonymous organizational author, no `sameAs`, no founding information.**
-Evidence: Article schema author is `{"@type":"Organization","name":"IndYonoRummy Editorial Desk"}`. The Organization node has no `sameAs`, `foundingDate`, `email`, `contactPoint` or `publishingPrinciples`. The About page names no person, location or legal entity. The `sameAs` count on the homepage is 0.
-Fix:
-- Add `publishingPrinciples` (editorial policy URL), `email`, `foundingDate: 2026-12-01` and `areaServed: IN` to the Organization in `src/lib/site.ts`.
-- Create and link at least one consistent profile (LinkedIn page, X/Twitter, GitHub org or Crunchbase) and add it to `sameAs`.
-- If possible, name a responsible editor (Person with `jobTitle` and `sameAs`) as the Article author. For a YMYL legal topic, a named, accountable person materially raises citation trust.
-- Effort: 1-2 hours plus off-site profile creation.
-
-**H4. llms.txt missing.**
-Evidence: `https://indyonorummy.com/llms.txt` and `/.well-known/llms.txt` return 404.
-Fix: Add `public/llms.txt`. Include a one-paragraph identity statement (it must match the corrected C1 position), the four guides with one-line summaries, links to `/apps/`, `/editorial-policy/` and `/verification-policy/`, and a note that facts are dated and sourced. Optionally add `llms-full.txt` with the guide text. Effort: 20 minutes. Impact is modest; few AI engines rely on it today, but it is cheap.
+**N3. Not in the Bing index; no IndexNow.** ChatGPT Search and Copilot depend on it. Verify in Bing Webmaster Tools, submit `sitemap-index.xml`, and add an IndexNow key file with a ping on deploy. Effort: 30 min. Impact: high for ChatGPT and Copilot.
 
 ### Medium
+**N4. Heading text hygiene on profiles.** Count badges sit inside H2s ("...Yono Rummy7"), and the H1 subtitle has no space before it ("Yono RummyApp download"). The safety H2 has no lead answer. The fix is template-wide. Effort: 30 min.
 
-**M1. Homepage server-renders "0 apps listed / 0 categories".**
-Evidence: In `src/pages/index.astro:48-49`, `<strong class="count-up" data-target={apps.length}>0</strong>` animates via JS. Non-JS crawlers and text extractors read "0 apps listed 0 categories". This contradicts "Browse all 62 apps".
-Fix: Render the real number server-side (`{apps.length}`) and animate from it, or keep the number in the HTML and animate visually only. Effort: 10 minutes.
+**N5. Cloudflare email obfuscation shows "[email protected]" to crawlers** on About and the SBI guide, which corrupts the SBI phishing-report fact. Disable it or use `email_off`. Effort: 5 min.
 
-**M2. Homepage has no extractable "what is this site" or "what is Yono Rummy" answer block.**
-Evidence: The H1 "Yono Rummy and the 'Yono' apps, checked and sourced" is followed by one tagline sentence, and the rest is a logo marquee and link lists. There is no ItemList schema for the 62 apps.
-Fix: Add a 60-100 word "What is Yono Rummy?" definition paragraph (the disambiguation fact from the profile works well) and a sentence stating the site's corrected purpose. Add `ItemList` JSON-LD of the in-depth profiles. Effort: 30 minutes.
+**N6. Homepage has no definition block and no ItemList** (carried over from M2). Add a 60-100 word "What is Yono Rummy?" paragraph that uses the "three different products" fact, and `ItemList` JSON-LD of the in-depth profiles. Effort: 30 min.
 
-**M3. H2s in the guides are statements, not questions, and some sections lack a lead answer.**
-Evidence: "What changed, and when", "What is prohibited", "How this applies to 'Yono Rummy'". The content under them is good, but query-matching headings ("Is online rummy for money banned in India?", "Can players be punished?", "Is rummy still a game of skill?") would align better with conversational prompts.
-Fix: Rephrase 2-3 H2s per guide as questions and keep a direct first sentence under each. Effort: 30 minutes.
+**N7. Multi-modal content still minimal** (carried over from M5). Add annotated screenshots with captions and descriptive alt text: the two Play listings with their developer fields, the "Trusted Online Gaming site" template across domains, and a permissions screen. Add per-guide OG images. Make one short YouTube explainer for "Is Yono Rummy safe?"; YouTube is the strongest correlate of AI citation. Effort: 4-8 h.
 
-**M4. The SBI comparison guide leans on secondary sources.**
-Evidence: There are 3 sources (cybersecuritynews.com, IBTimes, Google Play), but no link to SBI's own advisory, the PIB Fact Check post, or the official YONO by SBI Play/App Store listing.
-Fix: Add the official YONO by SBI store listings (developer "State Bank of India") and a PIB Fact Check or SBI official link. Primary-source links are strongly preferred by Perplexity and AIO grounding. Effort: 20 minutes.
-
-**M5. Low multi-modal value.**
-Evidence: Every page uses the same `og-default.png`. There are no original screenshots (for example of the two Play listings, the permission red flags, or the developer field), no diagrams, no video, and only one data table (in the legal guide). Images are app logos only.
-Fix: Add 2-3 annotated screenshots per guide with descriptive alt text and captions (for example "Google Play listing for com.rummy.yono showing developer Manasha Enterprise"). Generate per-page OG images. Consider a short YouTube explainer for "Is Yono Rummy legal?", since YouTube mentions are the strongest correlate of AI citation. Effort: 3-6 hours.
+**N8. Withdrawal guide lacks a sourced quantitative statistic.** Add one PIB or MHA figure on CFCFRMS/1930 outcomes, quoted with its date. Do not invent or round numbers. Effort: 20 min.
 
 ### Low
+**N9. llms.txt polish.** Add descriptions to the profile entries and a "Key facts" block with a last-updated date. Drop the noindexed `/categories/teen-patti/`. Optionally add `llms-full.txt`. Effort: 30 min.
 
-**L1. No brand presence off-site (expected at launch).** There is no Wikipedia entity (not appropriate yet), no Reddit, YouTube or LinkedIn presence, and no backlinks. Fix: After C1 is resolved, answer relevant r/india, r/IndiaInvestments, r/personalfinanceindia and r/AndroidQuestions threads about Yono apps or APK scams with links to the safety and legal guides where they genuinely help. Publish one YouTube explainer. Effort: ongoing.
+**N10. Long sections.** Split "How do I report it?" (479w) and "Who runs Yono Rummy?" (383w) with H3 question subheads so each sub-answer stands alone. Effort: 20 min.
 
-**L2. Bing discovery for ChatGPT and Copilot.** Fix: Verify in Bing Webmaster Tools, submit the sitemap, and add IndexNow (simple key file plus ping on deploy). Effort: 30 minutes.
+**N11. Duplicate HSTS header.** Remove it at the origin (Nginx `seo.conf` or the site conf) or in Cloudflare. Effort: 5 min.
 
-**L3. Article `dateModified` equals `datePublished`, and app profiles have no `dateModified` in JSON-LD** (they have only a visible "Checked" date). Fix: Emit `dateModified` from each profile's last-check date on the WebPage node so freshness-weighted engines (Perplexity) can see re-checks. Effort: 15 minutes.
-
-**L4. `_headers` rules are not applied live** (outside GEO scope; noted for the technical team). Live responses show `strict-transport-security: max-age=31536000` and no CSP or X-Frame-Options, whereas `dist/_headers` sets HSTS to 63072000 plus CSP. The host or proxy is not honouring `_headers`.
-
-**L5. No RSL / content licensing declaration.** This is optional. Add only if the owner wants to signal AI-use licensing terms.
+**N12. Off-site brand seeding** (carried over from L1). Once N1 is settled, answer genuine Reddit threads (r/india, r/IndianGaming, r/personalfinanceindia, r/AndroidQuestions) about Yono apps or withdrawal scams with links to the safety and withdrawal guides. Ongoing effort.
 
 ---
 
@@ -171,11 +232,11 @@ Fix: Add 2-3 annotated screenshots per guide with descriptive alt text and capti
 
 | # | Change | Effort | Impact |
 |---|---|---|---|
-| 1 | Resolve C1: remove the referral download links, or disclose them truthfully with `rel="sponsored nofollow"`, and make every surface (schema, footer, About, guides, disclaimer, terms) say the same thing | 1-2 h | Very high (gates AIO and YMYL trust) |
-| 2 | Add explicit "Is Yono Rummy safe?" and "Is Yono Rummy legal?" answer sections on `/yono-rummy/` and the checklist, with FAQ schema | 1 h | High |
-| 3 | Turn profile sections into real H2s and lead each with its unique fact | 1 h | High (62 pages) |
-| 4 | Strengthen the entity: named editor (Person), Organization `sameAs`/`publishingPrinciples`/`email`, plus 1-2 real off-site profiles | 2 h + off-site | High |
-| 5 | Add llms.txt, fix the "0 apps listed" SSR counter, set up Bing Webmaster and IndexNow | 1 h | Medium |
+| 1 | N1: restrict referral buttons to verified no-real-money apps; remove "download hub" homepage copy; put the definition before the CTA on profiles | 1-2 h | Very high (AIO, Copilot YMYL trust) |
+| 2 | N3: Bing Webmaster Tools, sitemap submission and IndexNow | 30 min | High (ChatGPT Search and Copilot discovery) |
+| 3 | N2: named editor as Person author/reviewer plus Organization `sameAs`/`publishingPrinciples`/`foundingDate`, and create the profiles to link | 2 h + off-site | High |
+| 4 | N4 + N5 + N6: fix heading badges and H1 spacing, disable email obfuscation, add the homepage definition and ItemList | 1 h | Medium-High (62 profiles plus homepage extraction) |
+| 5 | N7: original annotated screenshots, per-guide OG images, one YouTube explainer | 4-8 h | Medium-High (multi-modal score and the strongest brand-mention correlate) |
 
 ---
 
@@ -184,28 +245,30 @@ Fix: Add 2-3 annotated screenshots per guide with descriptive alt text and capti
 ```json
 {
   "category": "AI Search Readiness",
-  "score": 55,
-  "dimensions": {"citability": 60, "structural_readability": 68, "multimodal": 30, "authority_brand": 25, "technical_accessibility": 85},
-  "platform_scores": {"google_aio": 30, "chatgpt": 40, "perplexity": 50, "bing_copilot": 35},
-  "crawler_access": {"OAI-SearchBot": "allowed", "ChatGPT-User": "allowed", "GPTBot": "allowed", "Claude-SearchBot": "allowed", "ClaudeBot": "allowed", "PerplexityBot": "allowed", "Googlebot": "allowed", "Google-Extended": "allowed", "Bingbot": "allowed", "Applebot-Extended": "allowed", "CCBot": "allowed"},
-  "llms_txt": "missing",
-  "rsl": "missing",
+  "score": 65,
+  "previous_score": 55,
+  "dimensions": {"citability": 74, "structural_readability": 80, "multimodal": 33, "authority_brand": 38, "technical_accessibility": 90},
+  "previous_dimensions": {"citability": 60, "structural_readability": 68, "multimodal": 30, "authority_brand": 25, "technical_accessibility": 85},
+  "platform_scores": {"google_aio": 38, "chatgpt": 48, "perplexity": 62, "bing_copilot": 42},
+  "crawler_access": {"OAI-SearchBot": "allowed (200)", "ChatGPT-User": "allowed (200)", "GPTBot": "allowed (200)", "Claude-SearchBot": "allowed (200)", "Claude-User": "allowed (200)", "ClaudeBot": "allowed (200)", "PerplexityBot": "allowed (200)", "Perplexity-User": "allowed (200)", "Googlebot": "allowed (200)", "Google-Extended": "allowed (token)", "Bingbot": "allowed (200)", "Applebot": "allowed (200)", "Applebot-Extended": "allowed (token)", "CCBot": "allowed (200)", "cohere-ai": "allowed (200)", "Bytespider": "allowed (200)"},
+  "cloudflare_ai_block": "not active (spoofed AI UAs receive identical 200 responses)",
+  "content_signal": "search=yes, ai-input=yes",
+  "llms_txt": "present, well-formed (minor gaps)",
+  "rsl": "missing (optional)",
   "findings": [
-    {"id": "GEO-C1", "severity": "Critical", "title": "Self-description ('no downloads, no referral codes') contradicts referral download links on 74/86 pages", "evidence": "Org JSON-LD 'We provide no downloads and have no affiliations' vs ?code= links (52 unique) e.g. yonorummy065.com/?code=DAARJX9WDGJ; footer 'direct download links'", "fix": "Remove downloadUrl links or disclose truthfully with rel=sponsored nofollow; align all copy and schema"},
-    {"id": "GEO-H1", "severity": "High", "title": "No direct 'Is Yono Rummy safe?' answer block", "fix": "Add question H2 plus 60-100 word answer and FAQ schema on /yono-rummy/ and the checklist"},
-    {"id": "GEO-H2", "severity": "High", "title": "Profile pages lack H2 structure; findings not chunked", "fix": "Make Key facts / What we found / Is X legal / Same-name apps real H2s in [slug].astro"},
-    {"id": "GEO-H3", "severity": "High", "title": "Weak entity: org-only author, no sameAs, no named editor", "fix": "Add Person author, sameAs, publishingPrinciples, email, foundingDate"},
-    {"id": "GEO-H4", "severity": "High", "title": "llms.txt missing (404)", "fix": "Add public/llms.txt with identity and guide index"},
-    {"id": "GEO-M1", "severity": "Medium", "title": "Homepage SSR shows '0 apps listed / 0 categories'", "fix": "Render real counts server-side"},
-    {"id": "GEO-M2", "severity": "Medium", "title": "Homepage lacks definition block and ItemList schema"},
-    {"id": "GEO-M3", "severity": "Medium", "title": "Guide H2s not question-form"},
-    {"id": "GEO-M4", "severity": "Medium", "title": "SBI guide lacks primary SBI/PIB sources"},
-    {"id": "GEO-M5", "severity": "Medium", "title": "No original images/video; single OG image site-wide"},
-    {"id": "GEO-L1", "severity": "Low", "title": "No off-site brand presence (expected at launch)"},
-    {"id": "GEO-L2", "severity": "Low", "title": "Bing Webmaster / IndexNow not confirmed"},
-    {"id": "GEO-L3", "severity": "Low", "title": "No dateModified on profile JSON-LD"},
-    {"id": "GEO-L4", "severity": "Low", "title": "_headers security headers not applied live"},
-    {"id": "GEO-L5", "severity": "Low", "title": "No RSL licensing declaration"}
-  ]
+    {"id": "GEO-N1", "severity": "High", "title": "Referral links to real-money operators cap YMYL trust despite disclosure", "evidence": "7 ?code= links on /yono-rummy/ incl. yonorummy065.com; homepage 'Download apps directly from each profile'", "fix": "Limit referral CTAs to verified no-real-money apps; remove download-hub homepage copy; definition before CTA"},
+    {"id": "GEO-N2", "severity": "High", "title": "Anonymous Organization author; no sameAs/foundingDate/publishingPrinciples; no off-site profiles", "fix": "Person author/reviewer, Organization sameAs etc., create LinkedIn/X/YouTube"},
+    {"id": "GEO-N3", "severity": "High", "title": "Not indexed in Bing; no IndexNow", "fix": "Bing Webmaster Tools, sitemap submission, IndexNow key + deploy ping"},
+    {"id": "GEO-N4", "severity": "Medium", "title": "Profile heading text hygiene: count badges inside H2, H1 subtitle concatenation, safety H2 lacks lead answer", "evidence": "'What we found about Yono Rummy7', 'Yono RummyApp download'", "fix": "Move badges out of headings, add spacing, add a one-line verdict"},
+    {"id": "GEO-N5", "severity": "Medium", "title": "Cloudflare email obfuscation shows '[email protected]' to crawlers", "evidence": "/about/ (1), /guides/yono-rummy-vs-sbi-yono/ (3)", "fix": "Disable Email Address Obfuscation or wrap in email_off"},
+    {"id": "GEO-N6", "severity": "Medium", "title": "Homepage lacks definition block and ItemList schema"},
+    {"id": "GEO-N7", "severity": "Medium", "title": "No original images/video; single OG image site-wide"},
+    {"id": "GEO-N8", "severity": "Medium", "title": "Withdrawal guide has no sourced quantitative statistic"},
+    {"id": "GEO-N9", "severity": "Low", "title": "llms.txt polish: profile descriptions, key facts, date; remove noindexed teen-patti category"},
+    {"id": "GEO-N10", "severity": "Low", "title": "Two guide sections exceed 380 words; split with H3 question subheads"},
+    {"id": "GEO-N11", "severity": "Low", "title": "Duplicate strict-transport-security header"},
+    {"id": "GEO-N12", "severity": "Low", "title": "No off-site brand mentions (Wikipedia 0, Reddit/YouTube/LinkedIn none found)"}
+  ],
+  "resolved_since_previous": ["GEO-C1 (consistency)", "GEO-H1", "GEO-H2 (mostly)", "GEO-H4", "GEO-M1", "GEO-M3", "GEO-M4", "GEO-L3", "GEO-L4 (mostly)"]
 }
 ```

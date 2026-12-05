@@ -1,103 +1,109 @@
-# Technical SEO findings: indyonorummy.com (2026-12-02)
+# Technical SEO re-audit: indyonorummy.com (2026-12-02, after fixes)
 
-Method: curl against live site plus a script over all 87 built HTML files in dist/. Python claude-seo runtime unavailable.
+Method: curl against the live site. I fetched all 85 sitemap URLs plus 4 noindex pages, the 404 page, /llms.txt, /rss.xml and the redirect cases. I also crawled every unique internal href (96) and checked each for status. The Python claude-seo runtime was not used.
 
-**Technical score: 72/100**
+**Technical score: 89/100** (previous run: 72)
 
-## What works
-- http to https is a 301 on the apex. Non-slash URLs 301 to the slash version (/apps, /guides, /101z).
-- Old /apps/{slug}/ URLs 301 to /{slug}/ (checked /apps/101z/).
-- Unknown URLs return a real 404 (/nonexistent-xyz/ gives 404).
-- robots.txt is valid and declares the sitemap. Sitemap index and sitemap-0.xml return 200.
-- Sitemap has 82 URLs, all built, none noindexed, and no sitemap URL is missing from dist.
-- The 5 built pages left out of the sitemap are all intentional: 404.html, /apps/recent/, /categories/teen-patti/, /teen-patti-gold/ and /teen-patti-master/. The last four are noindex.
-- All 87 pages have a self-referencing canonical on the https apex with a trailing slash (the 404 page uses /404/, which is harmless).
-- All pages have `<html lang="en-IN">`, a viewport meta and a meta description.
-- Every page carries `index, follow, max-image-preview:large` except the noindex pages.
-- JSON-LD is present on the pages checked (home and a profile page).
-- There are 0 broken internal src/href targets in dist, apart from the redirect problem below.
-- Brotli on HTML, XML and txt. Gzip on CSS, SVG and PNG.
-- Pages are static HTML (Astro), so no JS rendering dependency.
+| Category | Status |
+|---|---|
+| Crawlability | Pass |
+| Indexability | Pass |
+| Security headers | Partial (duplicate HSTS, no CSP, XFO SAMEORIGIN) |
+| URL structure and redirects | Partial (non-slash and /apps/ edge cases) |
+| Mobile | Pass |
+| Core Web Vitals (source) | Pass, with caching gaps |
+| Structured data | Pass (JSON-LD on every page sampled, 85 of 85 plus the 404 page) |
+| JS rendering | Pass (static Astro HTML, no CSR dependency) |
+| IndexNow | Not checked (no key file in scope) |
 
-## Findings
+## Fixed since the previous run (verified live)
+- **www to apex.** `http://www.indyonorummy.com/` goes 301 to `https://indyonorummy.com/` in one hop. `https://www.../apps/` goes 301 to the apex `/apps/`. The www host no longer serves content. Previously it returned 200.
+- **/apps/recent/.** It now returns 200 with `noindex, follow`. The footer link no longer leads to a 301 then 404.
+- **Security headers (partial).** `x-content-type-options: nosniff`, `x-frame-options: SAMEORIGIN`, `referrer-policy: strict-origin-when-cross-origin` and `permissions-policy` are now served. See H1 and M1 for what is left.
+- **/_astro/ cache (partial).** The hashed CSS returns `Cache-Control: public, max-age=31536000, immutable`. See M2.
+- **Sitemap lastmod.** sitemap-index.xml carries `2026-12-02`. sitemap-0.xml has 85 URLs, all with lastmod: 69 on 2026-12-01 and 8 on 2026-12-02. The previous run found no lastmod.
+- **Sitemap content.** Every sitemap URL returns 200, is indexable, and has a self-referencing canonical. No noindex page is in the sitemap. The new count is 85, up from 82, because the new guides were added.
+- **logo-76.webp.** It returns 200 as `image/webp` (3,986 bytes) and is used on the home page with `fetchpriority=high` and explicit dimensions.
+- **GTM.** It is injected by script only (`gtm.js?id=` built in JS). There is no `<script src>` tag in the head and no render-blocking preload.
+- **llms.txt.** It returns 200 as `text/plain`, 6.5 KB.
+- **robots.txt.** It is valid, with `Content-Signal: search=yes, ai-input=yes`, `Allow: /`, `Disallow: /404/` and the sitemap-index declaration. The sitemap URL is reachable. HTTP/1.1 200, `max-age=14400`.
+
+## Verified OK
+- 85 of 85 sitemap URLs return 200. Each has one h1, a viewport meta (`width=device-width, initial-scale=1, viewport-fit=cover`), `lang="en-IN"`, a canonical on the https apex with a trailing slash, and `index, follow, max-image-preview:large, max-snippet:-1`.
+- The four noindex pages (`/apps/recent/`, `/teen-patti-gold/`, `/teen-patti-master/`, `/categories/teen-patti/`) return 200 with `noindex, follow` and are not in the sitemap. The 404 page is also noindex.
+- The 404 page returns a real 404 with an h1 ("We couldn't find that page") and a title.
+- `http://indyonorummy.com/` goes 301 to https in a single hop. `/apps` goes 301 to `/apps/`. `/yono-rummy` goes 301 to `/yono-rummy/`.
+- `/apps/101z/` goes 301 to `/101z/`, which returns 200.
+- Internal link crawl: 96 unique internal hrefs, 0 broken. The only 404 is `/cdn-cgi/l/email-protection` (Cloudflare email obfuscation placeholder, harmless).
+- All images in the home HTML have width and height. The hero logo is eager and high priority.
+- Brotli on HTML and JS.
+
+## Open issues
 
 ### Critical
 None.
 
 ### High
-1. **The site-wide "Recently added" link goes to a 404.**
-   - Footer.astro:21 and index.astro:109 link to `/apps/recent/`. This is a real page, `dist/apps/recent/index.html`.
-   - The Nginx `/apps/{slug}/` to `/{slug}/` rule also catches it:
-     - `curl -sIL https://indyonorummy.com/apps/recent/` returns `301 -> /recent/` and then `404`.
-   - Every page's footer therefore sends users and crawlers into a 301 and then a 404. It also wastes crawl budget.
-   - Fix, either of these:
-     - Add an Nginx exception placed before the regex rule: `location = /apps/recent/ { try_files $uri $uri/index.html =404; }`, or `location ^~ /apps/recent/ { }`.
-     - Restrict the redirect regex to exclude `recent`, for example `^/apps/(?!recent/)([^/]+)/?$`.
-   - Re-test with curl afterwards.
-   - The page is noindex, so consider also dropping the footer link or adding rel="nofollow".
+**H1. HSTS is sent twice on almost every response.**
+- Evidence: `curl -sI https://indyonorummy.com/` shows two identical `strict-transport-security: max-age=31536000` lines. The duplicate also appears on 301s, on /sitemap-index.xml and on www. The 404 response carries only one.
+- Cause: one copy is probably from Cloudflare's HSTS setting and the other from an Nginx `add_header`.
+- Browsers tolerate it, but it is invalid per RFC 6797 section 8.1, which says to ignore all but the first, and it signals a double-configured stack.
+- Fix: remove one source. Keep it in Cloudflare (SSL/TLS, Edge Certificates, HSTS) or in Nginx, not both.
+- While there, raise the value to `max-age=63072000; includeSubDomains; preload`, which matches the intended `_headers` file. Only do this once every subdomain is HTTPS.
 
-2. **Security headers in dist/_headers are not served.**
-   - `_headers` is a Cloudflare Pages/Netlify convention. Nginx on aaPanel ignores it.
-   - Live response headers show only `strict-transport-security: max-age=31536000`, which comes from Cloudflare.
-   - These are absent: CSP, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy, COOP.
-   - The HSTS value is also weaker than the file's 63072000 with preload.
-   - Fix: add the headers to the Nginx server block, or set them in Cloudflare as Transform Rules, "Modify Response Header":
-     ```
-     add_header X-Content-Type-Options nosniff always;
-     add_header X-Frame-Options DENY always;
-     add_header Referrer-Policy strict-origin-when-cross-origin always;
-     add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
-     add_header Content-Security-Policy "<copy from _headers>" always;
-     ```
-   - Check that the CSP allows GTM before enforcing it. Consider starting with Report-Only.
-
-3. **www host is not redirected to the apex.**
-   - `http://www.indyonorummy.com/` returns 301 to `https://www.indyonorummy.com/`, which returns 200.
-   - www serves the full site. Its canonical points to the apex, which limits the damage.
-   - The result is duplicate hosts, and the http-to-https hop on www keeps the www host.
-   - Fix: add a 301 from www to the apex over https, or use a Cloudflare Redirect Rule: `https://www.indyonorummy.com/*` to `https://indyonorummy.com/$1`.
+**H2. Non-slash URLs under /apps/ 404 instead of redirecting.**
+- Evidence:
+  - `https://indyonorummy.com/apps/101z` returns **404**. With the slash it returns 301 to `/101z/`.
+  - `http://indyonorummy.com/apps/101z` goes 301 to https `/apps/101z`, then 404.
+- The `/apps/{slug}/` rule requires the trailing slash, and the slash-adding rule does not run first.
+- Impact: old external links without the slash are lost.
+- Fix: make the regex slash-optional: `rewrite ^/apps/(?!recent/?$)([^/]+)/?$ /$1/ permanent;`.
 
 ### Medium
-4. **Cache headers are short and inconsistent, and `_headers` is ignored.**
-   - Intended policy: `/_astro/*` immutable for 1 year.
-   - Live values:
-     - `_astro` CSS: `max-age=43200` (12 h)
-     - favicon.svg and favicon.ico: 14400 (4 h)
-     - robots.txt: 14400
-     - PNG: 2592000 (30 days)
-     - HTML: no Cache-Control, `cf-cache-status: DYNAMIC`
-   - svg, ico and xml fall outside the Nginx expires list.
-   - Fix:
-     - Hashed `/_astro/` assets: `location /_astro/ { expires 1y; add_header Cache-Control "public, immutable"; }`.
-     - Add webp|svg|ico|woff2|avif to the static-asset expires regex, with 30 days.
-     - Serve HTML with `Cache-Control: public, max-age=0, must-revalidate`.
-     - Optionally add a Cloudflare "Cache Everything" rule for HTML.
+**M1. Security header gaps.**
+- No `Content-Security-Policy` is sent. No `Cross-Origin-Opener-Policy` either.
+- `x-frame-options` is SAMEORIGIN, but the intended policy was DENY. SAMEORIGIN is acceptable.
+- The 404 response is missing `permissions-policy`. Nginx `add_header` in an `error_page` location does not inherit. Add `always` and repeat the headers there.
+- Fix: add CSP in Report-Only first, allowing `googletagmanager.com`. The inline scripts in the head (JSON-LD does not need it, but the `js` class script and GTM loader do) require hashes or `'unsafe-inline'`.
 
-5. **Minor sitemap and redirect hygiene.**
-   - Sitemap entries have no lastmod, which is the Astro sitemap default. Add `lastmod` via the integration's `serialize` option.
-   - The redirect chain for http://www is two hops, and non-slash www URLs may be longer. Resolving finding 3 flattens it.
+**M2. JS and image caching are inconsistent.**
+- `/_astro/Base.CkIabsYX.css`: immutable, 1 year. Good.
+- `/_astro/page.BsuiZEAU.js`: `Cache-Control: max-age=43200` (12 h). This is the same hashed directory, so it should also be immutable. The Nginx rule probably matches on file extension before the `/_astro/` location. Use `location ^~ /_astro/`.
+- `/icons/apps/*.webp`, `/logo-76.webp`, favicons and `apple-touch-icon.png` use `max-age=2592000` (30 days). That is fine. Use `immutable` or versioned names if you want longer.
+- `robots.txt` is `max-age=14400`, which is fine.
+- HTML, llms.txt and rss.xml have no Cache-Control and `cf-cache-status: DYNAMIC`, so Cloudflare never caches the HTML and every request hits the origin.
+- Fix: `Cache-Control: public, max-age=0, must-revalidate` for HTML. Add a Cloudflare Cache Rule (Cache Everything with Edge TTL, for example 1 h) to cut TTFB, particularly for the 140 KB /apps/ page.
 
-6. **Noindex pages are still linked from indexable pages.**
-   - `/teen-patti-gold/`, `/teen-patti-master/`, `/categories/teen-patti/` and `/apps/recent/` are noindex.
-   - They are linked from /apps/ and elsewhere (grep on dist).
-   - This is fine, since they are `noindex, follow`, but confirm it is intentional. These are compliance-driven noindexes, so keep them out of the sitemap, as they are now.
+**M3. Redirect chains of 2 or 3 hops for non-slash URLs.**
+- Evidence:
+  - `https://www.indyonorummy.com/yono-rummy` goes 301 to apex `/yono-rummy`, then 301 to `/yono-rummy/`, then 200.
+  - `http://www.indyonorummy.com/yono-rummy` takes 3 hops: https/apex, then slash, then 200.
+  - Apex with `/apps/101z/` is 1 hop, which is good.
+- Impact: a small crawl-budget cost. The home page is already a single hop.
+- Fix: do the trailing-slash redirect in the same rule as the host redirect.
+
+**M4. `/index.html` returns 200** (a duplicate of `/`). The canonical on it is `/`, so the damage is limited. Better: 301 `/index.html` to `/`.
 
 ### Low
-7. The 404 page's canonical is `/404/`, and robots.txt has `Disallow: /404/`. This is harmless. It could emit no canonical on the 404 page.
-8. /rss.xml is served as `text/xml` with no cache headers. Use `application/rss+xml`.
-9. robots.txt has no AI-crawler policy. This is optional; set one if you want it.
-10. The CSP in `_headers` uses `'unsafe-inline'` for scripts. Consider hashes or nonces once it is enforced.
+- L1. `/rss.xml` is served as `text/xml` and `/sitemap-*.xml` as `text/xml`. Use `application/rss+xml` and `application/xml`.
+- L2. The 404 page emits a canonical `/404/` together with `Disallow: /404/` in robots.txt. It is harmless, but a 404 does not need a canonical.
+- L3. The 4 noindex pages (including `/apps/recent/`, a 124 KB page) are linked from every page in the footer. This is fine with `noindex, follow`, but consider `rel="nofollow"` on the footer link to save crawl budget.
+- L4. 30 app-icon `<img>` tags on the home page use a bare `alt` attribute (equivalent to `alt=""`, valid). That is fine if the icons are decorative next to named links.
+- L5. Content-Signal omits an `ai-train` value. Setting `ai-train=no` or `yes` makes the preference explicit.
+- L6. Hreflang: a single locale (en-IN), so no alternates are needed.
 
-## Core Web Vitals (source inspection)
-- Static HTML with few JS bundles (fuse.js and page.js) and a single CSS file. This is low risk.
-- No HTML caching and the short asset TTLs will hurt repeat visits (finding 4).
-- No field data was checked.
-
-## Hreflang
-- Single locale, en-IN, no hreflang alternates. This is acceptable.
+## Core Web Vitals (source inspection only, no field data)
+- LCP: low risk. The page is static HTML with one CSS file and one JS file (`page.js`). The logo is `fetchpriority=high`, and the app icons are eager with explicit dimensions. HTML sizes are 40-65 KB (140 KB for /apps/ and 124 KB for /apps/recent/), which is large for a listing page.
+- CLS: low risk, since images have width and height.
+- INP: low risk. GTM is deferred and loaded from script.
+- Main gains: M2 (caching) and trimming the /apps/ listing weight.
 
 ## Priority order
-1. Fix the /apps/recent/ redirect exception (High 1).
-2. Enforce the security headers in Nginx or Cloudflare (High 2).
-3. Redirect www to the apex (High 3).
-4. Fix cache TTLs (Medium 4).
+1. H1: remove the duplicate HSTS header.
+2. H2: handle non-slash `/apps/<slug>` and the http-then-404 chain.
+3. M2: `/_astro/` JS immutable, plus HTML Cache-Control and Cloudflare caching.
+4. M1: add CSP (Report-Only first) and put the security headers on the 404 response.
+5. M3 and M4: flatten the redirect chains and redirect `/index.html`.
+
+## Score rationale
+Start at 100, then deduct: duplicate HSTS (-3), non-slash `/apps/` 404 (-3), missing CSP and the 404 headers (-2), incomplete caching (-2), redirect chains and `/index.html` (-1). The result is about 89.

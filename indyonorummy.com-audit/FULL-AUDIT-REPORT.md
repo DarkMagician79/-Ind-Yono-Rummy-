@@ -1,169 +1,266 @@
-# SEO Audit: indyonorummy.com
+# SEO Audit (re-run): indyonorummy.com
 
-**Date:** 2 December 2026
-**Scope:** all 87 built pages (static `dist/`), checked against the live site with curl, Lighthouse 13.6 and Playwright
-**Business type:** independent app directory for India's "Yono" rummy, slots and teen patti apps. This is gambling-adjacent YMYL ("Your Money or Your Life") content that carries referral download links.
+**Date:** 2 December 2026, after Phases 0–3 went live
+**Scope:**
+- all 89 built pages (85 in the sitemap, 4 noindex)
+- checked against the live site with curl, Lighthouse 13.6 (mobile), Playwright, and 11 live searches
 
-## SEO Health Score: 60 / 100
+**Baseline:** the morning run, which scored 60/100. It is saved in [previous-run/](previous-run/FULL-AUDIT-REPORT.md).
 
-| Category | Score | Weight | Weighted |
-|---|---|---|---|
-| Technical SEO | 72 | 22% | 15.8 |
-| Content Quality | 38 | 23% | 8.7 |
-| On-Page SEO | 66 | 20% | 13.2 |
-| Schema / Structured Data | 80 | 10% | 8.0 |
-| Performance (CWV) | 55 | 10% | 5.5 |
-| AI Search Readiness (GEO 55, agent readiness 78) | 62 | 10% | 6.2 |
-| Images | 45 | 5% | 2.3 |
-| **Total** | | | **59.7** |
+**Business type:** an independent directory of India's "Yono" rummy, slots and teen patti apps. The content is gambling-adjacent YMYL, and app pages carry disclosed referral download links.
 
-Search experience (SXO) scored 52/100 and visual/mobile scored 72/100. They are reported below but are not part of the weighted score.
+## SEO Health Score: 76 / 100 (was 60)
 
-The site is built well: static HTML, clean canonicals, a valid sitemap, no broken links, no orphan pages, and every page within 2 clicks of the homepage. Three things pull the score down: the site's text contradicts its own download buttons, a broken hero section, and a 1.36 MB logo.
+| Category | Before | Now | Weight | Weighted |
+|---|---|---|---|---|
+| Technical SEO | 72 | **89** | 22% | 19.6 |
+| Content Quality | 38 | **52** | 23% | 12.0 |
+| On-Page SEO | 66 | **80** | 20% | 16.0 |
+| Schema / Structured Data | 80 | **89** | 10% | 8.9 |
+| Performance (CWV) | 55 | **92** | 10% | 9.2 |
+| AI Search Readiness (GEO 65, agent readiness 86) | 62 | **74** | 10% | 7.4 |
+| Images | 45 | **65** | 5% | 3.3 |
+| **Total** | **59.7** | | | **76.3** |
 
----
+These are reported but not weighted:
+- Search experience (SXO): 52 → **63**
+- Visual and mobile: 72 → **84**
+- Sitemap: 84 → **92**
 
-## Top 5 critical issues
+The technical and performance work landed. Mobile Lighthouse went from 47 to about 98–100: LCP fell from 8.5 s to 1.1 s and TBT from 1,570 ms to 30–40 ms.
 
-1. **The site's text contradicts its download links (74 of 86 pages).** Every page's Organization schema, the About page, the editorial policy, the disclaimer, the terms and the legal guide all say the site gives *no downloads, no referral codes and no affiliations*. Yet 53 app pages carry "Download / Get the App" buttons with `?code=` referral parameters: 689–742 links site-wide, none with `rel="sponsored"`. For YMYL gambling content this is the biggest trust problem on the site, and it is the main reason AI Overviews will avoid citing the site. *(Content, GEO, SXO)*
-   - **Legal note:** the site's own legal guide says the 2025 online gaming law penalises advertising and facilitating real-money games. Linking to real-money apps with referral codes may create legal exposure for the site owner. This is a business decision, and a lawyer should review it before you rely on it.
-2. **Broken hero HTML.** [src/pages/index.astro:34-37](../src/pages/index.astro#L34-L37) uses curly quotes in attributes (`class=”…”`), so the hero's classes and styles are not applied and the H1 renders at 16px. This malformed paragraph is the mobile LCP element. *(Performance, Visual)*
-3. **The header logo is 1.36 MB.** `/logo.png` is 1254×1254 px but is shown at 38 px. It accounts for about 81% of the homepage's bytes and drives the 8.5 s mobile LCP. *(Performance)*
-4. **The "Recently added" link returns a 404 on every page.** The Nginx rule `^/apps/([^/]+)/$` also catches `/apps/recent/`, which redirects to `/recent/` and then 404s. *(Technical)*
-5. **Some content is hidden until the visitor scrolls.** The `.stagger` and `.anim-scale-in` items start at opacity 0. Static renders show the "In-depth profiles" and "Guides" sections as empty, and the hero logo grid is still invisible on mobile 2 s after load. Separately, the homepage HTML says "0 apps listed / 0 categories" until JavaScript runs. *(Visual, GEO, Content)*
-
-## Top 5 quick wins
-
-1. Fix the curly quotes in `index.astro` (5 minutes).
-2. Replace `logo.png` with a 76 px WebP (~3 KB) in the header and footer. Keep the full-size file only for schema and og:image.
-3. Exclude `recent` from the Nginx redirect: `location ~ ^/apps/(?!recent/)([^/]+)/$`.
-4. Put the real counts in the HTML (`>62<`, not `>0<`) and add a fallback timer that reveals `.stagger` content without scrolling.
-5. Add `rel="sponsored nofollow"` to every referral link, and redirect `www` to the bare domain.
+What holds the score back now is **content trust**. The referral buttons are disclosed, but the site still earns from apps its own guides call unsafe and possibly illegal to promote. A leftover "Downloads available" banner also appears on 78 pages, including the safety guides.
 
 ---
 
-## Technical SEO (72)
+## What was fixed (verified live)
 
-**What works:** http→https and non-slash→slash URLs return 301. `/apps/{slug}/` returns 301 to `/{slug}/`. Missing pages return a true 404. The 82 sitemap URLs are all indexable. All 87 pages have a self-canonical, `lang="en-IN"`, a viewport tag and a meta description. There are 0 broken internal links. Brotli, gzip, HTTP/2 and HTTP/3 are all on. AI crawlers (GPTBot, ClaudeBot, PerplexityBot and others) are all allowed and get a 200 response.
+**Technical**
+- www→apex 301 in a single hop.
+- `/apps/recent/` returns 200 (noindex).
+- `/apps/<slug>/` 301s to `/<slug>/`.
+- Real 404 status for unknown URLs.
+- 0 broken internal links across 96 unique hrefs.
 
-| Severity | Finding | Fix |
+**Headers and caching**
+- nosniff, X-Frame-Options, Referrer-Policy and Permissions-Policy are served.
+- `/_astro/*.css` is cached for 1 year, immutable.
+
+**Sitemap**
+- 85 URLs, all 200, indexable and self-canonical.
+- lastmod comes from real content dates on 77 URLs.
+- The noindex pages are excluded.
+
+**Performance**
+- The logo is now 4 KB (was 1.36 MB).
+- The duplicate hero grid is gone. CLS is about 0.01.
+- GTM no longer blocks FCP or LCP.
+
+**Schema**
+- The logo is an ImageObject.
+- There is a homepage WebPage node.
+- Article nodes have `@id`.
+- The ItemList counts are correct (60/60).
+
+**Content**
+- Referral disclosure appears on every button and policy page, and 686 links carry `rel="sponsored nofollow"`.
+- The privacy policy matches what the site does.
+- The guides run 1,535–2,248 words each, with 6–10 primary sources apiece.
+- Near-duplicate profile pairs fell from 78 to 14.
+
+**AI and agents**
+- llms.txt is live.
+- Content-Signal is set.
+- Lighthouse Agentic Browsing is 3/3.
+- All AI crawlers get a 200 through Cloudflare.
+
+**Visual**
+- The H1 renders at 31–42 px.
+- The counters show real numbers.
+- No horizontal overflow.
+- The sticky CTA does not overlap other content.
+
+---
+
+## Top 5 issues now
+
+1. **The referral buttons conflict with the site's own advice** (Critical, needs the owner). *(Content, SXO, GEO)*
+   - `/guides/is-yono-rummy-safe/` says "We would not deposit money… do not install". It then links to `/yono-rummy/`, which has a referral button to `yonorummy065.com`.
+   - The legal guide (line 97) says sharing referral links may count as advertising under s.6 of the 2025 Act.
+   - Disclosure fixed the deception, but not the trust and legal problem.
+   - This is the main thing stopping Google AI Overviews and Copilot from citing the site.
+2. **Leftover "Downloads available" copy on 78 pages** (High, fixable in code).
+   - The shared `LegalNotice` component says "Downloads available. Get the app directly from each profile page."
+   - It shows on the APK, safety and withdrawal guides and the disclaimer, which contradicts those pages.
+   - The homepage intro says "Download apps directly from each profile".
+   - The profile panel is titled "…Tips before you install".
+   - `yono-withdrawal-problems.md:152` says the site "is not connected to any app operator", which contradicts the referral disclosure.
+3. **The buttons go to domains the profile never checked** (Critical, needs the owner).
+   - None of the 53 buttons opens the domain the page names or checked, and the destination is never shown.
+   - Four buttons point to another brand's domain:
+     - jaiho-spin → rummyzip9.com
+     - ind-rummy → slots-win.com
+     - rummy77 → mahagames-a.com
+     - top-rummy → spinrummy.now
+   - Two go to domains with "referral" in the name: yono-arcade → yonoreferral1.com and jaiho-arcade → jaihoreferral8.com.
+   - The button text says "Opens the operator's download site" even where the profile says the operator can't be identified.
+4. **No named author or reviewer** (High, needs the owner). Every Article author is an Organization, which is weak E-E-A-T for YMYL legal and money content.
+5. **The site is not in Bing, and it has no off-site entity signals** (High). *(GEO)*
+   - A `site:` search on Bing returns nothing, and there is no IndexNow key. ChatGPT Search and Copilot depend on Bing's index.
+   - There are no `sameAs` profiles and no brand mentions found anywhere.
+
+## Top quick wins
+
+1. **Reword `LegalNotice`, the homepage intro and the "Tips before you install" title** (15 min). Remove the "Downloads available" banner from guides and policy pages.
+2. **Turn off Cloudflare email obfuscation.** It is under Scrape Shield → Email Address Obfuscation. Crawlers currently see "[email protected]" on /about/ and in the SBI guide's phishing-report FAQ answer.
+3. **Fix the heading text in extracted output** (10 min). Move the count badge out of the H2, which currently reads "What we found about Yono Rummy7". Add a space in the H1 so it doesn't read "Yono RummyApp download".
+4. **Send HSTS once.** It currently arrives twice, from Cloudflare and Nginx. Remove one source.
+5. **Make the Nginx `/apps/` redirect accept a missing slash.** `^/apps/(?!recent/?$)([^/]+)/?$`, so `/apps/101z` no longer 404s.
+6. **Set up Bing Webmaster Tools and IndexNow.** Import the site from GSC and submit the sitemap.
+7. **Purge the Cloudflare cache, then recheck `/_astro/*.js`.** It still showed `max-age=43200` from an older cached copy (the CSS is already immutable).
+
+---
+
+## Technical SEO: 89
+
+Full detail: [findings/technical.md](findings/technical.md).
+
+| Severity | Issue | Fix |
 |---|---|---|
-| High | `/apps/recent/` returns 404 because the redirect rule catches it | Add `(?!recent/)` to the Nginx regex |
-| High | No security headers. `dist/_headers` is a Netlify/Cloudflare Pages file and Nginx ignores it, so only HSTS is sent | Add `add_header` lines in Nginx (see the action plan) |
-| High | `www.indyonorummy.com` serves the full site with a 200 | Redirect www to the bare domain with a 301 |
-| Medium | `/_astro/*` hashed assets are cached for 12 h, HTML has no Cache-Control, and webp/svg/ico/xml are missing from the Nginx expires rules | Cache `/_astro/` for 1 year as immutable and add the missing extensions |
-| Low | rss.xml is served as `text/xml`, the 404 page's canonical is `/404/`, and the CSP in `_headers` uses `unsafe-inline` | Minor |
+| High | HSTS header sent twice | Keep one: either Cloudflare (SSL/TLS → Edge Certificates) or the `add_header` in seo.conf. |
+| High | `/apps/<slug>` without a slash returns 404 | `location ~ ^/apps/(?!recent/?$)([^/]+)/?$ { return 301 /$1/; }` |
+| Medium | `/_astro/*.js` served with `max-age=43200` (Cloudflare HIT) | Purge Cloudflare, then recheck. The CSS is already immutable. |
+| Medium | HTML has no Cache-Control; Cloudflare never caches it | Optional: a Cloudflare cache rule for HTML with a short edge TTL, purged on each deploy. |
+| Medium | Redirect chains: `https://www…/yono-rummy` takes 2 hops, `http://www` takes 3 | Redirect www straight to the final URL with a slash, or accept it. |
+| Medium | `/index.html` returns 200 as a duplicate of `/` | `location = /index.html { return 301 /; }` |
+| Medium | No CSP or COOP header | Deliberately skipped (GTM + inline scripts). |
+| Low | Sitemaps and RSS served as `text/xml`; the 404 page has a `/404/` canonical; the footer links to noindex `/apps/recent/` | Point the footer to `/new-yono-games/`. |
 
-## Content quality (38)
+## Content Quality: 52
 
-E-E-A-T: Experience 55, Expertise 40, Authority 25, Trust 20.
+Full detail: [findings/content.md](findings/content.md).
 
-**What works:** claims have dated sources, unverified facts are labelled honestly, the domain-registration research is original, the legal guide is accurate, and each guide opens with a short-answer block.
+**E-E-A-T composite:** about 39 (was 34).
 
-| Severity | Finding |
-|---|---|
-| Critical | Policy pages and schema say the opposite of what the download buttons do (see Critical #1) |
-| Critical | About 6–12 download buttons go to a domain that looks like a different app's (see the list in the action plan) |
-| High | No named author or legal reviewer on YMYL pages. The byline is "Editorial Desk" |
-| High | The privacy policy still describes the consent banner, which commit `ba8dfec` removed |
-| High | App pages are heavily templated: a median 40% of each is boilerplate, and 78 page pairs are at least 50% similar |
-| High | The guides are thin at 422–974 words |
-| High | No pages cover withdrawal problems, login safety or "new Yono games" searches |
-| Medium | 56 app pages show raw Google-autocomplete keyword lists |
-| Medium | A green "Website confirmed" badge next to the Download button reads like an endorsement |
-| Medium | "Related apps" links follow alphabetical order, so a few apps get 42–62 inbound links and most get 3 |
+**Improved:**
+- The six guides run 1,535–2,248 words, with Flesch reading ease 53–73.
+- Question H2s have answer-first paragraphs.
+- Near-duplicate profile pairs fell from 78 to 14.
 
-## On-page SEO (66)
+**Open:**
+- Issues 1–4 above.
+- 58 of 62 profile intros share the pattern "{APP} is a {category} app in the 'Yono' family", and up to 52% of each profile is boilerplate.
+- Raw autocomplete lists are still shown on profiles.
+- Thin hub pages: homepage 218 words, rummy category 143, blog post 351.
+- `/new-yono-games/` shows all 60 apps as added on 1 Dec 2026 (the launch date), so it doesn't show real "first seen" history yet.
+- The withdrawal guide cites unnamed "legal commentators" and has no sourced statistic.
+- The privacy policy refers to an internal file (`docs/analytics.md`) and gives no data-retention period.
 
-**What works:** all 87 titles and meta descriptions are unique, and every page has exactly one H1.
+## On-Page SEO: 80
 
-- On all 62 app pages the H1 is just the app name (e.g. "Yono Rummy"), with no modifier such as "APK download, legality & risks".
-- 26 pages jump from H1 straight to H3, and most sections on app pages are styled text rather than real headings.
-- 40 of 62 app meta descriptions start with the same "{App} is searched as/for…" pattern.
-- 2 category meta descriptions are cut off mid-sentence.
-- The homepage H1 renders unstyled at 16px (the curly-quote bug).
+My scan of `dist/`:
+- Titles and meta descriptions:
+  - 0 duplicate titles and 0 duplicate meta descriptions.
+  - 20 titles are over 60 characters, mostly because of the ` | IndYonoRummy` suffix. The longest is `/guides/rummy-vs-teen-patti/` at 84.
+  - 22 descriptions are over 160 characters. No description is under 110.
+  - 43 of 62 profile descriptions still open "{APP} is searched as…".
+- Headings: every page has exactly one H1, and profile sections are now real H2s.
 
-## Schema (80)
+## Schema: 89
 
-**What works:** 0 parse errors across 87 pages, consistent `@id`s, Organization and WebSite on every page, BreadcrumbList on 84 pages, and Article on the guides. There are no fake ratings: app pages are WebPage with SoftwareApplication only under `mentions`.
+Full detail: [findings/schema.md](findings/schema.md).
+- No parse errors, and every `@id` resolves.
+- BreadcrumbList is rich-result eligible.
+- **Open:**
+  - The author is an Organization, not a Person.
+  - No `sameAs`.
+  - Every Article uses the same `og-default.png`.
+  - FAQPage is still present. It is valid, but Google no longer shows it as a rich result, so don't add more.
+  - `/categories/teen-patti/` has no ItemList.
 
-- Medium: the Organization `logo` is a plain string, and there is no `sameAs` or `contactPoint`. The Organization `description` also claims "no downloads" (see Critical #1).
-- Medium: the Article author is the Organization, and every article uses the same `og-default.png` image.
-- Info: FAQPage is on 4 guides. It is valid, but Google retired FAQ rich results, so adding more brings no benefit.
-- Low: the `/apps/` ItemList says 60 items but there are 62, the homepage has no WebPage node, `/apps/recent/` has no breadcrumb, and Article has no `@id`.
+## Performance: 92
 
-## Performance (55)
+Full detail: [findings/performance.md](findings/performance.md).
 
-These are Lighthouse lab results for the homepage. There is no field (CrUX) data yet because the site is new.
+| Page (mobile, lab) | Score | LCP | TBT | CLS |
+|---|---|---|---|---|
+| Home (before) | 47 | 8.5 s | 1,570 ms | 0.071 |
+| Home (now, median of 4) | 100 | 1.1 s | 30–40 ms | 0.01–0.02 |
+| /yono-rummy/ | 97–100 | 0.9–1.0 s | 70–190 ms | 0 |
+| /guides/is-yono-rummy-safe/ | 98–100 | 0.9–1.0 s | 50–80 ms | 0 |
 
-| Metric | Mobile | Desktop |
+There was one cold run at 73, with TBT 1,350 ms, when GTM (about 180 KiB) executed inside the measurement window. If field INP is poor, move GTM to first interaction only.
+
+There is no CrUX field data yet.
+
+## AI Search Readiness: 74
+
+Full detail: [findings/geo.md](findings/geo.md) and [findings/agentic.md](findings/agentic.md).
+
+**GEO 65** (was 55). Per platform, from before to now:
+
+| Platform | Before | Now |
 |---|---|---|
-| Lighthouse score | 47 | 100 |
-| LCP (Largest Contentful Paint) | **8.5 s** ✗ | 0.3 s |
-| TBT (Total Blocking Time) | 1,570 ms (INP at risk) | — |
-| CLS (layout shift) | 0.071 | 0 |
-| TTFB (server response) | 120–180 ms | |
+| Google AI Overviews | 30 | 38 |
+| ChatGPT | 40 | 48 |
+| Perplexity | 50 | 62 |
+| Copilot | 35 | 42 |
 
-Causes, in order of impact:
-1. The 1.36 MB logo.
-2. The broken hero markup.
-3. Entrance animations delay the LCP text (827 ms render delay).
-4. The 12-icon grid is rendered twice, at 64 px and 72 px, plus a 46 px strip.
-5. GTM is 184 KB and takes about 465 ms of main-thread time; defer it to idle.
-6. Infinite shimmer and pulse animations repaint continuously.
+**What works:**
+- 37 of 47 guide H2s are questions, each with a 26–53-word direct answer.
+- The guides include original stats.
 
-## Images (45)
+**Open:**
+- Bing indexing.
+- Authorship and `sameAs`.
+- Cloudflare email obfuscation.
+- The llms.txt app entries have no descriptions, and it lists the noindex `/categories/teen-patti/`.
+- No original images or video.
 
-- **Good:** the 60 app icons are WebP at 2–7 KB, all 984 `<img>` tags have width and height, and lazy loading is used.
-- **Problems:** all 984 images have `alt=""`. That is fine for decorative duplicates, but the linked app icons and the logo need real alt text. `logo.png` is 1.36 MB and `icon-512.png` is 303 KB.
+**Agent readiness 86** (was 78), with Lighthouse Agentic Browsing at 3/3.
 
-## AI search readiness (62)
+**Open:**
+- No Markdown delivery.
+- No `/.well-known/security.txt`.
+- Content-Signal has no `ai-train` value.
+- No WebMCP on the search form. It is an optional draft standard.
 
-**GEO 55:** citability 60, structure 68, authority 25, technical 85.
+## Images: 65
 
-- Critical: the contradiction in Critical #1 makes the site's passages unsafe for AI systems to quote.
-- High:
-  - There is no `/llms.txt`.
-  - No page directly answers "Is Yono Rummy safe?".
-  - App pages have almost no H2 headings.
-  - There is no named author and no `sameAs`.
-- Medium: guide H2s are statements rather than questions, and the SBI guide lacks primary SBI/PIB sources.
+**Fixed:** the logo is 4 KB, `icon-512.png` is about 60 KB, and the app icons are WebP.
 
-**Agent readiness 78:** Lighthouse Agentic Browsing passes 2/2, and landmarks and labelled forms are good.
+The 739 icons with a bare `alt` count as empty alt. They are correctly decorative, because the name or aria-label sits beside them.
 
-- No WebMCP `search_apps` tool, no Markdown delivery, and no robots.txt Content-Signal.
-- The 36 download buttons on the homepage are all labelled "Download available", so AI agents can't tell them apart.
+**Open:**
+- No app screenshots.
+- No per-guide OG images.
+- The homepage loads its 68 px rail icons eagerly. Only the first row needs `loading="eager"`.
 
-## Sitemap & architecture (84)
+## Search experience (SXO): 63
 
-- **Good:** the sitemap is valid, and the 5 excluded pages are correctly noindexed (404, `/apps/recent/`, teen-patti category and 2 apps). Maximum click depth is 2, there are no orphan pages, and all 62 apps are linked from their category page.
-- **High:** no `<lastmod>`. Use `lastChecked` from apps.json and `updated` from frontmatter.
-- **Medium:** add an image sitemap for the app icons. The only blog post has a single inbound link. Add a reserved-slug guard against root-level route collisions.
+Full detail: [findings/sxo.md](findings/sxo.md).
 
-## Search experience (52)
+Persona scores:
 
-| Query | Fit |
-|---|---|
-| is yono rummy legal | ✓ The legal guide is the strongest page |
-| all yono games | ~ Page type matches, but there is no comparison table and the title says "apps" |
-| yono rummy / yono 777 / yono vip | ~ The profiles are only a partial match for these searches |
-| yono rummy apk download | ✗ About 80% of results are APK-listing sites |
-| new yono app 2026 | ✗ Results are dominated by SBI YONO 2.0. Target "new Yono games 2026" instead |
-| yono withdrawal / login problem | ✗ No page exists; Trustpilot dominates these results |
+| Persona | Before | Now |
+|---|---|---|
+| Withdrawal help | 34 | 82 |
+| First-timer | 66 | 80 |
+| SBI-confused | — | 63 |
+| New-games browser | — | 60 |
+| Bonus seeker | 51 | 55 |
+| APK seeker | — | 46 |
 
-Persona scores: cautious first-timer 66, bonus seeker 51, returning player needing withdrawal help 34.
+**Still mismatched:**
+- "<app> apk" searches: about 80% of results are APK download listings. Add an "Is there an official APK?" answer box under the profile H1.
+- "yono withdrawal problem": about 35% of results are about SBI's YONO app. Add a "Using SBI YONO? This guide isn't about that…" note at the top.
 
-## Visual / mobile (72)
+## Visual and mobile: 84
 
-- **Good:** no horizontal overflow, and the primary call to action is above the fold on the homepage and app pages.
-- **Problems:**
-  - Content is hidden until scroll (Critical #5).
-  - The H1 is 16px.
-  - Tap targets are under 44 px: 90 on `/apps/`, plus 36 px download icons, breadcrumbs and table-of-contents links.
-  - On mobile, the sticky download bar and the tab bar together take 113 px of the 844 px screen and overlap by 1 px.
+Full detail: [findings/visual.md](findings/visual.md). Screenshots are in `screenshots/rerun-*.png`.
 
-Screenshots: `screenshots/{home,app,apps,guide}-{desktop,mobile}-{fold,full}.png`
-
----
-
-Specialist detail is in `findings/`: technical, content, schema, performance, geo, agentic, sitemap, sxo and visual.
+**Open:**
+- Inline links are 16–20 px tall, and the desktop nav is 36 px, so tap targets are below the 44 px minimum.
+- Text is 11–12.5 px in places.
+- The stagger content flashes blank for about 1.5 s on mobile.
+- The homepage's referral notice is below the fold on mobile.

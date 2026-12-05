@@ -1,34 +1,68 @@
-# Content Quality, E-E-A-T and On-Page: indyonorummy.com
+# Content Quality and E-E-A-T Re-audit: indyonorummy.com
 
-Audit date: 2 December 2026. Method: all 87 built HTML pages in `dist/` were parsed with a stdlib Python script (main-content text excluding header, footer and nav; titles, meta, headings, JSON-LD, links). Spot-checks of `/`, `/jaiho-spin/` and `/guides/is-yono-rummy-legal-in-india/` on the live site returned 200 and matched dist, including the referral-coded download links. `src/data/apps.json` and `docs/keyword-master-sheet.csv` were cross-referenced. No project source was edited.
+Re-audit date: 2 December 2026. Previous run: `previous-run/findings/content.md` (same day, before commits `4cfd08b` and `9db808d`).
 
-| Score | Value |
-|---|---|
-| **Content Quality** | **38 / 100** |
-| **On-Page SEO** | **66 / 100** |
-| AI citation readiness | 60 / 100 |
+**Method.**
+- Fetched 22 live URLs with curl: 10 app profiles, all 6 guides, the blog post, `/new-yono-games/`, `/`, `/about/`, `/apps/recent/` and `/categories/rummy/`. All returned 200, and `/` is byte-identical to `dist/`.
+- Parsed main content (inside `<main>`, excluding header, footer, nav and aside) with a stdlib Python script.
+- Duplication metrics were run over all 62 built profiles in `dist/`.
+- `src/data/apps.json`, the guide markdown, `[slug].astro`, `LegalNotice.astro`, `AppCard.astro` and all policy pages were read directly.
+- The bundled `render_page.py` and `metadata_template.py` could not run ("Claude SEO runtime is not ready"). Their checks were reproduced with deterministic string comparison.
+- No project source was edited. Referral destinations were deliberately not fetched.
+
+Live profile sample (10): `/yono-rummy/`, `/jaiho-spin/`, `/boss-rummy/`, `/inr-rummy/`, `/money-rummy/`, `/yono-arcade/`, `/saga-slots/`, `/yn-777/`, `/top-rummy/`, `/maha-games/`.
+
+| Score | Previous | Now |
+|---|---|---|
+| **Content Quality** | 38 / 100 | **52 / 100** |
+| AI citation readiness | 60 / 100 | **70 / 100** |
 
 ### E-E-A-T breakdown (this skill's internal weighting, not Google's)
 
-| Factor | Weight | Score | Basis |
-|---|---|---|---|
-| Experience | 20% | 55 | Original first-hand checks: RDAP domain registration dates, shared site templates across 32 domains, direct reads of Play listings, APK hosting observations. No hands-on testing of any app. |
-| Expertise | 25% | 40 | Legal guide is accurate and well sourced (India Code, PIB, SCC Online). There are no named authors, credentials or legal reviewer. The byline is "IndYonoRummy Editorial Desk" (Organization). Content is AI-assisted per the about page. |
-| Authoritativeness | 25% | 25 | New site; all 87 pages are dated 1 December 2026. No external recognition, no named people, no organisation details (no address or legal entity). |
-| Trustworthiness | 30% | 20 | The site's core trust claims ("no downloads, no referral codes, no affiliate commission") are contradicted on 53 profiles and on every guide. The privacy policy describes a consent banner that the latest commit removed. Details below. |
-| **Weighted** | | **~34** | |
+| Factor | Weight | Prev | Now | Basis |
+|---|---|---|---|---|
+| Experience | 20% | 55 | 60 | More original first-hand checks are now in the guides: APK file sizes from server headers, a 32-of-73 template count, the "Yono Tech Co.Ltd. Inc." operator string found on 17 sites, and six sites serving ~30.1 MB files. The guides state plainly "We did not install the app and we did not deposit money." There is still no hands-on testing. |
+| Expertise | 25% | 40 | 45 | The legal guide is accurate and nuanced: sections 5 to 10, 14 and 18, the 2026 Rules, and the interplay with state law. The withdrawal guide correctly limits what the RBI Ombudsman can do. There is still no named author, credentials or legal reviewer (open by design). |
+| Authoritativeness | 25% | 25 | 25 | Unchanged. The site is new, has no external recognition, and publishes no named person or legal entity. |
+| Trustworthiness | 30% | 20 | 30 | The undisclosed-affiliate deception is fixed: there is a disclosure on every CTA, `rel="sponsored nofollow"` on 686 of 686 links, policies rewritten, Organization schema corrected and the privacy policy made accurate. Trust is now held down by a different problem. The site earns referral income from the apps its own guides call unsafe and prohibited, and its legal guide says that sharing such referral links may itself be an advertisement under the Act. Every CTA also goes to a domain the site never checked. |
+| **Weighted** | | **~34** | **~39** | |
+
+The overall content score (52) is above the E-E-A-T composite. The guide depth, sourcing, readability and structure gains are real and substantial. Trust is the cap. On a YMYL money topic, the score cannot rise much further while C1 stands.
 
 ---
 
-## What works
+## Comparison with the previous run
 
-- **Sourcing discipline is strong.** Every profile lists sources with access dates and marks unverified facts as "Not verified" rather than inventing them. apps.json has developer verified for only 2 of 62 apps and package verified for 2 of 62, and the pages say so honestly.
-- **There is real original research.** The `editorialNotes` (median 172 words, 3 to 7 per app) contain domain registration dates, shared-buyer patterns and template reuse across 32 domains. Scraper competitors do not have this, and it is the site's best differentiator.
-- **The guides are answer-first.** Each opens with a "Short answer" block, then uses tables (rummy vs teen patti, product-vs-legal-status), FAQ blocks with FAQPage JSON-LD, and Article schema with datePublished and dateModified.
-- **The legal guide is accurate and well cited.** It covers the Promotion and Regulation of Online Gaming Act 2025, S.O. 1994(E), and the Rules in force from 1 May 2026, with 7 sources including India Code and PIB.
-- **YMYL safety content fits the topic.** It covers 1930, cybercrime.gov.in, Tele-MANAS 14416, SMS-OTP malware warnings and practical UPI-limit steps. The SBI/YONO trademark disclaimer appears on every page.
-- **Readability is reasonable for the audience.** Flesch Reading Ease is 53 to 65 on the guides (FK grade 7.9 to 9.8). The blog (FRE 43, grade 11.4) and about page (FRE 45) are denser.
-- **No duplicate titles or meta descriptions** across all 87 pages. Every page has exactly one H1.
+| Prev ID | Issue | Status | Evidence now |
+|---|---|---|---|
+| C1 | Undisclosed referral CTAs contradict "no downloads, no referral codes" | **Partly resolved: deception fixed, harm remains** | The disclosure "This is a referral link; we may earn if you sign up" appears on every profile CTA. All 686 `get-app` links carry `rel="sponsored nofollow noopener noreferrer"`. `/about/` has a "How we are funded" section. `/editorial-policy/`, `/disclaimer/`, `/terms/`, `/verification-policy/` and the Organization JSON-LD all describe referral links. The strings "no downloads", "no referral" and "no affiliations" appear on 0 pages. The monetisation conflict with the legal and safety content remains: see new **C1**. |
+| C2 | Download buttons go to another app's domain | **Open, and wider** | jaiho-spin goes to rummyzip9.com, top-rummy to spinrummy.now, ind-rummy to slots-win.com and rummy77 to mahagames-a.com. New cases: yono-arcade goes to **yonoreferral1.com** and jaiho-arcade to **jaihoreferral8.com**. **0 of 53** CTA hosts match the domain the profile checked. See **C2**. |
+| H1 | No named author or reviewer | Open (by design) | The byline is "By IndYonoRummy Editorial Desk" and Article `author` is an Organization. |
+| H2 | Privacy policy describes the removed consent banner | **Resolved** | The policy now says "every page loads Google Tag Manager and Google Analytics 4 … Google sets cookies", and covers referral-code tracking. The word "consent" appears on 0 pages. A residual nit is listed under L4. |
+| H3 | Templated app profiles | **Improved** | Boilerplate share: median 37% (was 40%), range 19 to 52%. 5-word-shingle Jaccard: median 0.30; pairs at 0.5 or above fell from **78 to 14**; pairs at 0.6 or above fell from 8 to 0; the maximum fell from 0.68 to 0.56 (inr-rummy vs money-rummy). Main-content words: median 591, minimum 451 (`/boss-rummy/`), maximum 959 (`/yono-rummy/`). There are still no family hubs, 60 of 62 profiles remain indexable, and the description intro "{APP} is a {category} app in the 'Yono' family" covers **58 of 62**. See H3. |
+| H4 | Thin guides | **Resolved** | Main-content words: is-yono-rummy-safe 2,248; yono-withdrawal-problems 2,161; legal 2,133 (was 974); APK safety 1,964 (was 608); rummy-vs-teen-patti 1,819 (was 422); SBI vs Yono 1,535 (was 528). Each has 6 to 10 sources. The blog post has not been expanded (351 words). |
+| H5 | Unserved safe intents | **Mostly resolved** | Added: the withdrawal guide, the is-it-safe guide and `/new-yono-games/` (indexable; `/apps/recent/` is now noindex, so there is no cannibalisation). Still missing: a login and phishing guide. |
+| M1 | Raw autocomplete lists on profiles | **Open** | For example, `/yono-rummy/` lists "yono rummy download all list apk" and "yono rummy app all games download apk". |
+| M2 | "Website confirmed" badge reads as an endorsement next to Download | **Partly resolved** | Renamed "Domain checked", and the verification policy defines it as "not a safety or legality rating". It is still paired with a "Download X" button on every card, and the checked domain is not the one the button opens (C2). |
+| M3 | Thin hubs | **Open** | Homepage 218 words, `/categories/rummy/` 143 words with no H2, blog post 351 words. |
+| M4 | Skewed internal linking | **Improved** | Every profile now links the safe, legal and withdrawal guides. Related apps are rotated by position rather than alphabetical. |
+| M5 | Counters render 0 without JS | **Resolved** | The live HTML text reads "62 apps listed", "5 categories". |
+| M6 | Shallow freshness | Open (acceptable for now) | All 62 apps have `lastChecked` and `addedOn` of 2026-12-01. Guides are dated 1 to 2 Dec 2026. There is no changelog yet. |
+| OP2/OP3 | Bare H1; profile sections in `<span>`s; H1 to H3 skips | **Resolved** | H1 is "{App}" plus "App download, legality & risks". Panels are H2s, with H3 "Sources" nested under them. A new nit is listed under L1. |
+| OP4 | Templated meta descriptions | **Open** | 43 of 62 descriptions start "{APP} is searched as/for/with/by…" and about 38 of 62 close with "See what is known/verified about…". See M3. |
+| OP5 | Meta and schema contradict behaviour | **Resolved** | |
+| OP6 | Hub targeting | Mostly resolved | `/new-yono-games/` targets "new yono games". Category H1s are still generic ("Rummy apps"). |
+
+---
+
+## What works (new or improved)
+
+- **The guides are now strong YMYL content.** They use question H2s with a bold one-sentence answer first, numbered "do these first" steps, and honest limits ("It does not promise that you will get your money back, because often you will not"). They have FAQ blocks and 6 to 10 sources each, weighted towards primary sources: India Code, PIB, RBI, MeitY and Google Help.
+- **They are specific.** `is-yono-rummy-safe` contains the kind of first-hand detail scraper sites do not have: yonorummy.com registered 17 Jan 2022 via NameSilo, a 31.7 MB `yonorummy1.apk` on CloudFront against a 66 MB mirror file, the "Yono Tech Co.Ltd. Inc." operator wording, and "Zero Fraud" and "RNG Certified" claims with no evidence.
+- **The withdrawal guide is genuinely helpful.** It explains the 1930 and I4C process, UPI dispute escalation via NPCI, the precise scope of the RBI Ombudsman (bank or wallet only, after 30 days), fee-to-unlock and recovery-agent scams, Sanchar Saathi, and Tele-MANAS.
+- **Readability is good.** Guides score Flesch Reading Ease 53 to 73 and FK grade 6.8 to 10.8, with 15 to 20 words per sentence. Profiles score FRE 56 to 73. The densest page is the legal guide (FRE 53, 20 words per sentence).
+- **Disclosure is now clear and consistent** across the CTAs, about page, editorial policy, disclaimer, terms, verification policy, privacy policy and schema.
+- **Profile structure is fixed.** Real H2 sections, a contextual "Is it safe / legal / withdrawal" link row, and a "Same-name apps on Google Play" panel with quoted no-real-money statements.
 
 ---
 
@@ -36,147 +70,151 @@ Audit date: 2 December 2026. Method: all 87 built HTML pages in `dist/` were par
 
 ### CRITICAL
 
-**C1. Referral-coded download CTAs directly contradict the site's own editorial, verification and legal statements. This is a trust and YMYL failure across the site.**
-- Evidence: 53 of 62 profiles have a primary "Get the App" button. All 53 `downloadUrl` values carry a `?code=` referral parameter, for example `/jaiho-spin/` links to `https://rummyzip9.com/?code=416UJGRDPU9&t=…`. In total there are **689 `data-nav="get-app"` links** site-wide, including the related-app cards on every guide, the blog post and the homepage. All 689 use `rel="noopener noreferrer"` only, with no `sponsored` or `nofollow`.
-- On the same pages, the site states:
-  - `/editorial-policy/`: "We publish no download links to APKs, no referral codes and no bonus or earning claims. Indian law prohibits advertising online money games."
-  - `/about/`: "What we never do: Publish referral codes… Accept payment, affiliate commission or free credit from any app operator."
-  - `/guides/is-yono-rummy-legal-in-india/`: "Because the Act prohibits advertising and facilitation, IndYonoRummy does not link to APK files. We do not publish referral codes…" This is immediately followed by the boilerplate "Downloads available. Get the app directly from each profile page" and "Download Yono Rummy" buttons.
-  - `/guides/yono-apk-safety-checklist/`: "We advise against installing any Yono APK", followed by the same download banner.
-  - Every profile: "We do not provide APK files, download links, codes or login access." Every profile also links its own sources as "not linked" because they "promote APK downloads, referral codes or bonuses."
-  - Meta descriptions of `/disclaimer/` and `/terms/` ("offers no downloads or gaming services") and Organization JSON-LD ("We provide no downloads and have no affiliations").
-- Under the September 2025 QRG, a YMYL page whose stated purpose contradicts what it does, and that monetises through undisclosed affiliate links to apps it describes as likely illegal and unsafe, fits Lowest-quality deceptive-purpose criteria. Google's spam policies also require `rel="sponsored"` on paid or affiliate links. The site's own legal guide says the 2025 Act penalises **advertising and facilitating** online money games. 51 of the 53 linked apps have `realMoney: "unknown"`, and the profiles say most are reported as real-money.
-- Fix, recommended: remove `downloadUrl` CTAs, the "Downloads available" banner and the related-card download icons. That brings the site in line with its published policies and with the legal position it explains. If the owner still wants to monetise, take legal advice under the 2025 Act first. Any remaining links would need, at minimum, `rel="sponsored nofollow"`, a prominent affiliate disclosure, and rewrites of the about, editorial, verification, disclaimer and terms pages, the Organization schema and the guides. Even then, the "independent, we never promote" positioning that the E-E-A-T case rests on would be lost.
+**C1. The site earns referral income from apps that its own content calls unsafe, prohibited and possibly illegal to promote.**
 
-**C2. Some download buttons send users to a domain for a different app.**
-- Evidence: 6 profiles have a CTA domain that does not match the app: `/jaiho-spin/` → rummyzip9.com, `/ind-rummy/` → slots-win.com, `/rummy77/` → mahagames-a.com, `/top-rummy/` → spinrummy.now, `/yono-games/` → youonogamelotto.com, `/yono-vip/` → uonovipfast.com. The jaiho-spin profile itself notes that jaihospin.com "serves a page titled 'Rummy Zip', which is a different app's name."
-- This is a factual-accuracy and user-deception problem on YMYL pages. It is resolved by removing the CTAs (C1).
+Disclosure removed the deception, but the conflict is now stated on the record by the site itself.
+
+The site's own words:
+- Legal guide, line 87: "The advertising ban covers anything that 'directly or indirectly' promotes or induces anyone to play an online money game."
+- Legal guide, line 97: "**If you share referral links** or post videos urging others to join a real-money app, **you may be 'causing' an advertisement under section 6.** Many 'earning app' promoters on social media are doing exactly that."
+- Legal guide, line 85: section 14 allows "any content linked to an online money gaming service to be blocked."
+- The same guide, line 152: "App profiles may carry a 'Get the App' button, which is a disclosed referral link to the operator's own download site; we may earn from it."
+- `/guides/is-yono-rummy-safe/` answers: "No. We would not deposit money in the real-money Yono Rummy app." Its checklist asks: "Did the link come from a referral post…? Do not install APKs sent this way." It ends: "If any answer is wrong, do not deposit and do not install."
+
+What the site does:
+- `/yono-rummy/`, which the safety guide links to, opens with "Download available … Get the App" pointing to `yonorummy065.com/?code=DAARJX9WDGJ`.
+- 53 of 62 profiles carry referral CTAs (686 links site-wide).
+- 51 of those 53 apps have `realMoney: "unknown"`, yet the site sends users to the operator sign-up flow.
+
+QRG view (September 2025):
+- On a YMYL financial-harm topic, monetising sign-ups to services the page itself says are prohibited and likely to lose users' money is a "harmful to users or society" signal. Disclosure does not neutralise that.
+- Raters are told to consider the page's purpose and potential for harm, not only its honesty.
+- The "independent directory that warns you" positioning (site tagline, Organization schema, each profile's `name: "{App}: independent profile"`) is undercut by a commercial interest in the opposite action.
+
+Business and legal risk: the site's own reading of sections 6 and 14 suggests possible exposure and IT Act blocking risk for the domain. This is not legal advice; the owner should get it.
+
+Fix, preferred: remove `downloadUrl` CTAs, the sticky bar, card download icons and the "Downloads available" banners. Monetise, if at all, through something consistent with the content, such as display ads that exclude gambling categories.
+
+Fix, if the owner keeps the CTAs after legal advice:
+- remove them from every app that takes deposits;
+- never place a CTA on a page whose findings include withdrawal complaints (yono-rummy, yono-games);
+- rewrite the safety guide's verdict and checklist so the site is not advising against what it sells.
+
+**C2. CTAs send users to unchecked domains, sometimes another brand's, while labelled "the operator's download site" next to a "Domain checked" badge.**
+
+- **0 of 53** CTA hosts equal the profile's checked `website.domain` or `finalHost`. Every CTA goes to an unverified variant: yonorummy065.com (checked: yonorummy.com), yono777register2027.com, youonogamelotto.com, uonovipfast.com, join567slots0.cc, hindi777agent1.com, rummyludo6.download, and others. None has an RDAP or content check in `sources`.
+- Different brand, or an explicit referral domain:
+
+| Profile | CTA domain |
+|---|---|
+| `/jaiho-spin/` | rummyzip9.com (the profile itself says jaihospin.com "serves a page titled 'Rummy Zip', which is a different app's name") |
+| `/top-rummy/` | spinrummy.now |
+| `/ind-rummy/` | slots-win.com |
+| `/rummy77/` | mahagames-a.com |
+| `/yono-arcade/` | **yonoreferral1.com** |
+| `/jaiho-arcade/` | **jaihoreferral8.com** |
+
+- Shared hosts: rummyzip9.com serves both jaiho-spin and rummy-zip, spinrummy.now serves top-rummy and spin-rummy, and mahagames-a.com serves rummy77 and maha-games.
+- The CTA microcopy, "Opens the operator's download site", is an unverifiable claim: on the same page, Developer is "Not verified" and the editorial notes say the operator cannot be identified.
+- The green "Domain checked" badge refers to a domain the button does not open.
+- This is a factual-accuracy defect on YMYL pages, and the shape of it (numbered, rotating domains) matches the churn-domain pattern the guides themselves describe.
+- Fix: covered by C1. If the CTAs are kept, check each CTA host (RDAP, content, brand match) and record it as a source. Remove CTAs whose brand does not match. Change the microcopy to "Opens a third-party site we have not verified."
 
 ### HIGH
 
-**H1. No named, accountable authors on YMYL legal, financial-safety and app-safety content.**
-- Evidence: Article JSON-LD `author` is `{"@type":"Organization","name":"IndYonoRummy Editorial Desk"}`. There are no person bylines, bios, credentials or reviewer on any page. The about page says "Research is assisted by software tools, including AI", without naming the human who "checks every published fact". No legal entity, address or named owner is given. The contact page offers only a generic email.
-- Fix: add a named editor with a bio page (Person schema, `sameAs` to LinkedIn or press), and a "Legally reviewed by [name, Advocate, Bar Council enrolment]" line on the legal guide and blog. Add the publisher entity name and city on the about page. Show "Written by / Reviewed by / Last checked" on each guide.
+**H1. Leftover copy contradictions about downloads and independence.**
 
-**H2. The privacy policy is inaccurate after the latest commit (consent banner removed, GTM fires immediately).**
-- Evidence: commit `ba8dfec` "Remove analytics consent banner — load GTM directly". GTM is present in `dist/index.html`. `/privacy-policy/` still says "consent-based Google Analytics only" in its meta description, and its body says "clearing this site's data… The consent banner will then reappear."
-- A privacy policy that misstates data collection is a Trust defect. It is also a compliance question under the DPDP Act 2023, which the policy itself cites.
-- Fix: restore consent gating, or rewrite the privacy policy and meta description to match actual behaviour. Get compliance review.
+| Where | Text | Conflict |
+|---|---|---|
+| `LegalNotice` (compact), on **78 pages**: all 62 profiles, all 6 guides, home, categories, `/new-yono-games/` | "**Downloads available.** Get the app directly from each profile page." | It sits in the sidebar of `/guides/yono-apk-safety-checklist/` ("We advise against installing any Yono APK") and `/guides/is-yono-rummy-safe/` ("do not install"). The full `LegalNotice` variant opens "Use the 'Get the App' button on each app's page to download directly." |
+| `yono-withdrawal-problems.md:152` | "IndYonoRummy is an independent directory and **is not connected to any app operator**" | The site has referral relationships with the operators. |
+| Homepage intro | "Download apps directly from each profile." | The site's own safety guides advise against it. |
+| Site footer | "Independent app directory with facts, sources and **download links**." | This positions the site as a download directory. |
+| Profile panel heading | "Is {App} safe? **Tips before you install**" | The heading assumes installation. The tips themselves say APKs can steal OTPs and deposits are unrecoverable. |
+| Profile H1 subtitle | "App **download**, legality & risks" | This leads with download intent. |
+| `AppSearchContext` footnote | "We do not host APK files or provide login access" | It sits directly under a list of "…download apk" queries. |
 
-**H3. App profiles are heavily templated, and the actual differentiation is thin.**
-- Main-content words per profile: median 624, minimum 484 (`/boss-rummy/`). That clears a ~300-word floor, but:
-  - **Median 40% of each profile** (range 22% to 57%) is lines repeated on 50% or more of profiles once the app name is normalised: the facts grid, safety tips, the source disclaimer and the download banner. 20 lines appear verbatim on all 62 profiles.
-  - 5-word-shingle Jaccard similarity between profile pairs: median 0.33, **78 pairs at 0.5 or above, 8 pairs at 0.6 or above**. The highest are `/inr-rummy/` vs `/money-rummy/` at 0.68, `/maha-games/` vs `/rummy-ludo/` at 0.64, and `/saga-slots/` vs `/yn-777/` at 0.64.
-  - The intro `description` field (median 26 words) follows 5 templates covering 50 of 62 apps, for example `{APP} is a rummy app in the "Yono" family. Its website, {domain}, names the…` (13 apps).
-  - Editorial notes are also patterned: "The domain {D} responds, and serves a page using the 'Trusted Online Gaming site' title template…" appears on 25 apps, and "first registered on {DATE} through {registrar}" on 28.
-  - The facts grid shows Version and Android requirement as "Not verified" on 62 of 62 profiles, and Package name as "Not verified" on 60. On most pages the "Key facts" block is a grid of "Not verified" and "Unknown" values.
-- Risk: under the QRG's scaled-content criteria (repetitive structure across pages, little unique value per page), most of the 62 URLs look like one page with names swapped. That is especially true for the ~20 "Trusted Online Gaming site" template apps.
-- Fix: consolidate low-differentiation apps into family hubs, for example a "Jaiho family" page (jaiho-rummy, -slots, -777, -spin, -win, -arcade, -91 share a registrar day and template) and a "Trusted Online Gaming template network" page. Keep standalone profiles only where there is unique evidence: Play listings, APK hosting details, a named operator, complaints. Collapse the all-"Not verified" facts grid into one sentence. Apply the noindex rule the editorial policy already promises ("A profile that contains only a name and a source is… marked noindex") more strictly: currently 60 of 62 are indexable.
+Fix: remove the "Downloads available" banner from all guides and from the full notice, at minimum. Correct the withdrawal guide's closing line. Reword the homepage, footer and panel heading to safety-first copy ("Before you consider installing…").
 
-**H4. The guides are thin for the YMYL questions they target.**
-- Words: legal guide 974, APK safety 608, SBI vs Yono 528, rummy vs teen patti 422, blog post 445. All are below a 1,500-word coverage floor for article content. Only 4 guides and 1 post support 62 profiles.
-- Missing depth: state-law interplay (Tamil Nadu, Karnataka, Telangana), what players can do to recover money (bank chargeback, UPI dispute, NPCI, 1930 timeline), how to read APK permissions or check a signing certificate step by step, and screenshots.
-- Fix: expand the legal and APK guides to 1,500 to 2,000 words with these sections. Add the gap guides listed in H5.
+**H2. No named, accountable author or reviewer on YMYL legal and financial guidance** (carried over, open by design).
+- The byline links to `/about/`, which names no person, legal entity or location. The guides give legal-procedure guidance (RBI Ombudsman timelines, section 6 exposure).
+- The withdrawal guide relies on "Legal commentators note…" without naming one.
+- Fix when ready: a named editor with a bio and Person schema, plus a "Reviewed by [Advocate]" line on the legal and withdrawal guides.
 
-**H5. There are content gaps against actual search intent, and the safe, high-value intents are unserved.**
-- `docs/keyword-master-sheet.csv` lists 710 autocomplete queries. It deliberately leaves "money-promo" intents such as "123 rummy game yono withdrawal" untargeted (correct). However, there is no informational page that serves those users safely:
-  - **Withdrawal or bonus queries** ("yono withdrawal not received", "yono 777 bonus", "₹51 bonus"): add a guide such as "Yono App Withdrawal Not Received: What You Can Do". It would cover the bank or UPI dispute, 1930, cybercrime.gov.in, why bonus offers are illegal since 1 May 2026, and fake "customer care" numbers. It fits the site's purpose and E-E-A-T.
-  - **Login queries** ("yono 777 login", "… games login"; 9 profile titles include "Login"): add a "Yono app login page safety / phishing" guide. Login intent currently ends in a profile with no login content beyond an H3 on some pages.
-  - **"new yono app" / "new yono game 2026"**: `/apps/recent/` ("Recently Added Yono Apps", 319 words) is the natural target but neither its title nor its H1 ("Recently added") uses "new". Retitle it to something like "New Yono Apps (December 2026): Recently Listed and Checked".
-  - **"yono rummy apk download"**: answer it on the APK safety guide and the Yono Rummy profile with a clear section such as "Looking for the Yono Rummy APK download? Read this first". At present that intent is answered by an affiliate button (C1).
-  - **"all yono games list"**: `/apps/` targets it well. Add a short intro and counts by verification status.
+**H3. App profiles remain templated at scale, though much less than before.**
+- 14 profile pairs have Jaccard similarity of 0.5 or above. In the live sample: inr-rummy vs money-rummy 0.56, saga-slots vs yn-777 0.54.
+- Boilerplate is 37% median and up to 52%.
+- 58 of 62 intros follow "{APP} is a {rummy|slots|multi-game} app in the 'Yono' family. Its website is {domain}, which does not name an operator company."
+- On `/jaiho-spin/`, every fact row (Developer, Package, Version, Android) reads "Not verified. Not stated by any source we checked."
+- The real differentiation is in 3 to 7 editorial notes per app (median 151 words).
+- 60 of 62 are indexable, while the editorial policy says only profiles "with original findings of our own" are indexable. Most do have at least a domain and RDAP note, so this is defensible but thin.
+- Fix:
+  - Build family hubs: Jaiho ×7 (same registrar day), the "Trusted Online Gaming site" template network (32 domains), and the "Yono Tech Co.Ltd. Inc." group (17 sites).
+  - Noindex or canonicalise profiles whose only unique content is a domain or RDAP line.
+  - Collapse the all-"Not verified" fact rows into one sentence.
 
 ### MEDIUM
 
-**M1. A "What people search for" block shows raw autocomplete lists on 56 of 62 profiles.**
-- Evidence: `/jaiho-spin/` lists "jaiho spin apk game latest version download", "jaiho spin game download for android", "jaiho spin app link" and so on. This is a visible keyword list with no answers attached. It reads as keyword stuffing and adds no user value.
-- Fix: turn each query into a short Q&A that answers it, for example "Is there a Jaiho Spin iOS app? No App Store listing was found on 1 Dec 2026.", or remove the block.
+**M1. The "What people search for" block is still a raw autocomplete list on most profiles.** It contains download-intent queries and answers none of them. Convert each one to a one-line answered Q&A, or remove the block. (Carried over.)
 
-**M2. The "Website confirmed" badge reads like an endorsement and sits next to the Download button.**
-- Evidence: 60 of 62 are `site-confirmed`. The green badge plus "Download X" appears in every card. For jaiho-spin the "confirmed" site actually serves a different app (Rummy Zip).
-- Fix: rename the badge to "Website found (operator unconfirmed)" or a neutral grey "Site found", and never pair it with a CTA.
+**M2. Thin hubs and the blog post.**
+- Homepage: 218 words.
+- `/categories/rummy/`: 143 words, no H2. Other categories were similarly thin last run.
+- Blog post: 351 words. It is a timeline plus three paragraphs, and it is the only "latest update" on the homepage.
+- Fix: write 300 to 500-word category intros (how the game type works, its legal status, specific red flags, links to the relevant guides), and expand the blog post or fold it into the legal guide.
 
-**M3. Thin hub pages.**
-- `/blog/` has 42 words, `/categories/arcade-bingo/` 58, `/categories/teen-patti/` 67, `/categories/multi-game/` 91, `/categories/slots/` 136, `/categories/rummy/` 156, and the homepage 213 (well under a 500-word floor). Category pages are lists with one intro sentence and no H2s.
-- Fix: give each category page 300 to 500 words: how the game type works, its legal status, red flags specific to the category, and links to the relevant guide.
+**M3. Templated meta descriptions.** This is a deterministic check; the bundled script could not run.
+- 43 of 62 profile descriptions open "{APP} is searched as/for/with/by…".
+- About 38 of 62 close with the same stock sentence: "See what is known about…" ×18, "See what is verified about…" ×18, "See what we could verify about…" ×4.
+- 4 of 62 descriptions restate the title. No brand suffix appears in descriptions.
+- A repeated closing CTA on more than half the URLs is the strongest bulk-metadata indicator. Estimated site_risk: moderate; templated_ratio about 0.6 (opening pattern 0.69, closing pattern about 0.61).
+- Fix: lead each description with the profile's single most distinctive finding, and drop the stock closer.
 
-**M4. Internal linking is skewed by alphabetical "Related apps" lists, and key guides are under-linked.**
-- In-content inbound links per profile: median 5, minimum 3 (`/ind-rummy/`, `/jeet-spin/`, `/joy-rummy/`, `/love-rummy/`, `/max-rummy/`, `/ok-rummy/` and others). Alphabetically early apps get 42 to 62: `/789-jackpots/` 62, `/bingo-101/` 61, `/101z/` 53.
-- The most important YMYL page, `/guides/is-yono-rummy-legal-in-india/`, has only **7** in-content inbound links. The APK guide has 75 and the SBI guide 64. The blog post has **1**. 55 of 62 profiles link to only 2 guides.
-- Fix: replace "Related apps" with same-family or same-category neighbours, and drop the alphabetical fill. Add a contextual "Is this legal?" link in every profile's real-money row. Link the blog post from the legal guide and the homepage. Cross-link all 4 guides to each other (the APK guide links 0 other guides).
+**M4. `/new-yono-games/` uses "new" to mean "new to the directory".**
+- All 60 entries were added on site launch (1 Dec 2026), and each entry is the templated first sentence of the description. The 1,233 words are mostly the list; readability metrics are meaningless here.
+- The intro is good ("A new name is not a new safe option").
+- Fix: show `website.registered` dates, so users see which apps are genuinely new. Add 2 to 3 sentences per month on what changed, or the page will read as a re-skinned A-Z list.
 
-**M5. The homepage stat counters render "0 apps listed / 0 categories" without JavaScript.**
-- `<strong class="count-up" data-target="62">0</strong>`. Crawlers, AI fetchers and no-JS users see "0 apps listed".
-- Fix: render the real number server-side and animate from it.
-
-**M6. Freshness signals are shallow.**
-- All 87 pages show "1 December 2026" (site launch). The editorial policy promises 90-day rechecks.
-- Fix: show "Last checked" per profile, which is already in the data, and add a public changelog or "What changed" line when rechecks happen. That will build genuine update signals over time.
+**M5. Freshness.** Every app is `lastChecked` 2026-12-01, and the guides' `updated` dates equal `published`. That is fine at launch. Add a public changelog, and show "Rechecked" lines when the promised 90-day cycle runs.
 
 ### LOW
 
-**L1.** The blog post (FRE 43, grade 11.4) and about page (FRE 45) are denser than the guides. Shorten sentences and lead with plain-language summaries.
-
-**L2.** The rummy-vs-teen-patti guide has the strongest unique angle: both "Yono Rummy" Play listings are actually Teen Patti. It is underused at 422 words with 8 inbound links. Promote it from the rummy category page and from all 24 rummy profiles.
-
-**L3.** Some source labels contain a mojibake character in apps.json (`yonostore.pages.dev � "Yono App Game Types"`). Check how em-dashes render in source titles.
+- **L1.** The count badge is rendered inside the H2 (`Panel.astro`), so heading text reads "What we found about Yono Rummy7" and "Sources & guides8" for extractors and screen readers. Move the `<span>` outside the `<h2>`, or give it `aria-hidden` plus a visually hidden " (7 items)".
+- **L2.** The withdrawal guide cites the RBI BE(A)WARE PDF as `kind: "search-snippet"` ("seen in search results"). Read and cite the PDF directly. Name the "legal commentators" or cite the Act's section 9 directly.
+- **L3.** The legal guide is the densest page (FRE 53, FK 10.8, 20 words per sentence). Split its long sentences. The blog post is FRE 45.5, FK 11.4.
+- **L4.** The privacy policy says retention is set "in our Google Analytics configuration (see docs/analytics.md in our records)". That is an internal reference that means nothing to users. State the period (for example, 14 months). Separately, loading GA4 on every page without consent is a DPDP compliance question for the owner, not a content defect.
+- **L5.** Category H1s are still generic ("Rummy apps"). Use "Yono rummy apps".
 
 ---
 
-## AI citation readiness: 60 / 100
+## Safety advice vs referral buttons: consistency matrix
 
-- Positive: "Short answer" blocks, dated and sourced statements ("As of 1 December 2026…"), comparison tables, FAQPage and Article JSON-LD, and quotable facts such as the Act number, commencement date, S.O. number and penalties.
+| Page | Safety verdict on page | CTA or download prompt on the same page |
+|---|---|---|
+| `/guides/is-yono-rummy-safe/` | "No. We would not deposit money"; "do not install" | Sidebar: "Downloads available. Get the app directly from each profile page." Links to `/yono-rummy/`, which has a CTA. |
+| `/guides/yono-apk-safety-checklist/` | "We advise against installing any Yono APK" | Same sidebar banner |
+| `/guides/yono-withdrawal-problems/` | Users report deposits not credited; stop depositing | Same banner. Cites `/yono-arcade/` as evidence, and that profile's CTA goes to yonoreferral1.com |
+| `/guides/is-yono-rummy-legal-in-india/` | Sharing referral links "may be causing an advertisement" | Same banner, plus a disclosure that the site does exactly that |
+| `/yono-rummy/` | Notes cite Trustpilot reports of withdrawals that never arrived; "Tips before you install" | "Download available / Get the App" to yonorummy065.com, plus a sticky mobile "Get App" bar |
+| `/` | "Is it legal?" button | "Download apps directly from each profile"; 6 "Download X" icons |
+
+---
+
+## AI citation readiness: 70 / 100 (was 60)
+
+- Positive:
+  - Question H2s, each followed by a bold one-sentence answer.
+  - "Short answer" frontmatter.
+  - Dated, sourced, quotable facts: the Act number, S.O. 1994(E), the 1 May 2026 commencement, the 3-year / ₹1 crore penalty, 1930, 14416, Ombudsman timelines.
+  - FAQPage and Article JSON-LD on 6 guides.
+  - Profile sections are real H2s.
+  - Homepage counters render server-side.
+  - llms.txt is present.
 - Negative:
-  - Contradictory statements on the same page ("we don't link downloads" next to download links) make the site an unreliable source to quote.
-  - The 0-value counters, missing Person authors, and app-profile sections marked up as `<span>` instead of headings (Key facts, What we found, Similar names, Safety tips) give LLM extractors no section structure on 62 pages.
-
----
-
-## On-Page SEO: 66 / 100
-
-Scripted over all 87 dist pages.
-
-| Check | Result |
-|---|---|
-| Unique titles | 87 of 87 unique |
-| Unique meta descriptions | 87 of 87 unique |
-| Exactly one H1 | 87 of 87 |
-| Title length > 60 chars | 10 pages: `/guides/rummy-vs-teen-patti/` 70, `/guides/yono-apk-safety-checklist/` 69, `/categories/` 68, `/guides/is-yono-rummy-legal-in-india/` 67, `/blog/online-gaming-rules-2026-what-changed/` 67, `/`, `/apps/`, `/guides/` 65, `/guides/yono-rummy-vs-sbi-yono/` 66, `/disclaimer/` 63. All are caused by the " \| IndYonoRummy" suffix, so the keyword part survives truncation. |
-| Title length < 30 chars | `/about/`, `/contact/`, `/privacy-policy/`, 404 (acceptable for utility pages) |
-| Description > 160 chars | `/apps/` 164, `/categories/` 162, `/disclaimer/` 162 |
-| Description < 120 chars | `/about/` 119, 404 61 |
-| App titles | 44 to 56 chars, no brand suffix (fine). Patterns: "{APP} APK…" ×23, "{APP} App…" ×10. "apk" is in 38 of 62 titles. |
-| Heading-level skips (H1 → H3) | **26 profiles**, e.g. `/yono-777/` H1 "Yono 777" → H3 "Old and 'latest version' APK files" |
-| Profile sections as headings | On all 62 profiles only H1 + H2 "Sources" + H2 "Related apps" are real headings. "Key facts", "Full details", "What we found", "What people search for", "Similar names" and "Safety tips" are `<span>`s. |
-
-### On-page findings
-
-**OP1 (High). Two category meta descriptions are truncated mid-sentence.**
-- `/categories/rummy/`: "…while others use three-card games under a  24 apps listed with sources."
-- `/categories/teen-patti/`: "Several well-known Teen Patti titles on Google Play state 2 apps listed with sources."
-- The template cuts the intro sentence before appending the count. Fix the truncation logic so it cuts at a sentence boundary.
-
-**OP2 (High). Profile H1 is the bare app name on 62 of 62 pages, while the titles carry the intent.**
-- For example, the title is "Jaiho Spin APK Game: Latest Version & iOS Questions" but the H1 is "Jaiho Spin". The H1 is acceptable for entity matching but gives up the modifier.
-- Fix: use an H1 such as "Jaiho Spin app: who runs it, APK and iOS facts" and keep the bare name in the eyebrow or breadcrumb.
-
-**OP3 (High). Profile section structure: promote the `<span>` section labels to H2/H3 and fix the 26 H1→H3 skips.** Make "What we found" an H2 and nest the topical H3s under it.
-
-**OP4 (Medium). Templated meta descriptions.**
-- 40 of 62 profile descriptions start "{APP} is searched as/for/with/by…" (29 use "is searched as"), and 38 end with "See what is known…".
-- The descriptions do not echo the titles and there is no repeated CTA, so this is the secondary `description_echoes`-style pattern rather than high-severity `templated_metadata`. It still reads as SEO-first copy ("is searched as an APK game, a latest version and on iOS").
-- Fix: lead with the finding, for example "Jaiho Spin's site shows a different app's name, and its domain was registered alongside two other Jaiho apps on 18 Mar 2024. No Play or App Store listing found."
-- Note: the bundled `metadata_template.py` could not run (runtime not set up). These checks were reproduced with deterministic string comparison.
-
-**OP5 (Medium). Meta descriptions and schema contradict page behaviour.**
-- `/disclaimer/` and `/terms/` say "offers no downloads". `/privacy-policy/` says "consent-based Google Analytics only". The Organization JSON-LD says "We provide no downloads and have no affiliations." Align these with C1 and H2.
-
-**OP6 (Medium). Weak keyword targeting on hubs.**
-- `/apps/recent/` (H1 "Recently added") should target "new yono apps".
-- Category H1s are generic ("Rummy apps", "Slots and 777 apps"). Use "Yono rummy apps", "Yono slots & 777 apps".
-- `/blog/` H1 is "Updates" with 42 words.
-
-**OP7 (Low).** Shorten the 10 guide and hub titles that exceed 60 characters, or drop the brand suffix on guides. Trim the three descriptions over 160 characters. Add ItemList JSON-LD to `/categories/teen-patti/`, which is the only category without it.
+  - The same page says "do not install" and "Downloads available", which makes the site a risky source to quote on safety.
+  - The Organization author.
+  - Count digits fused into H2 text.
+  - Templated profile intros give LLMs little to quote per app beyond the editorial notes.
 
 ---
 
@@ -185,31 +223,30 @@ Scripted over all 87 dist pages.
 ```json
 {
   "category": "Content Quality",
-  "score": 38,
-  "onpage_score": 66,
-  "ai_citation_readiness": 60,
-  "eeat": {"experience": 55, "expertise": 40, "authoritativeness": 25, "trustworthiness": 20},
+  "score": 52,
+  "previous_score": 38,
+  "ai_citation_readiness": 70,
+  "eeat": {"experience": 60, "expertise": 45, "authoritativeness": 25, "trustworthiness": 30},
+  "word_counts": {"is-yono-rummy-safe": 2248, "yono-withdrawal-problems": 2161, "is-yono-rummy-legal-in-india": 2133, "yono-apk-safety-checklist": 1964, "rummy-vs-teen-patti": 1819, "yono-rummy-vs-sbi-yono": 1535, "blog/online-gaming-rules-2026": 351, "home": 218, "categories/rummy": 143, "new-yono-games": 1233, "profiles_median": 591, "profiles_min": 451},
+  "profile_similarity": {"boilerplate_median_pct": 37, "jaccard_median": 0.30, "pairs_ge_0_5": 14, "pairs_ge_0_6": 0, "max": 0.56},
+  "metadata_template": {"site_risk": "moderate (estimated; script unavailable)", "templated_ratio": 0.6, "shared_cta_phrases": ["See what is known about", "See what is verified about", "See what we could verify about"], "opening_pattern": "{APP} is searched as/for/with/by (43/62)"},
   "findings": [
-    {"id": "C1", "severity": "critical", "title": "Referral-coded download CTAs contradict stated no-download/no-referral policy and legal guide", "evidence": "53/62 profiles with ?code= downloadUrl; 689 get-app links sitewide, none rel=sponsored; editorial-policy, about, legal guide, disclaimer, terms, Organization schema all state no downloads/referrals", "fix": "Remove CTAs, or take legal review under the 2025 Act and add rel=sponsored plus disclosure and rewrite policies"},
-    {"id": "C2", "severity": "critical", "title": "Download buttons point to domains of different apps", "evidence": "jaiho-spin->rummyzip9.com, ind-rummy->slots-win.com, rummy77->mahagames-a.com, top-rummy->spinrummy.now, yono-games->youonogamelotto.com, yono-vip->uonovipfast.com", "fix": "Remove (see C1)"},
-    {"id": "H1", "severity": "high", "title": "No named authors/reviewers on YMYL content", "evidence": "Article author = Organization 'IndYonoRummy Editorial Desk'; no bios, credentials, legal reviewer, entity/address", "fix": "Named editor with Person schema; legal reviewer on legal pages"},
-    {"id": "H2", "severity": "high", "title": "Privacy policy describes removed consent banner", "evidence": "commit ba8dfec loads GTM directly; policy says consent-based GA and banner reappears", "fix": "Restore consent or rewrite policy; compliance review"},
-    {"id": "H3", "severity": "high", "title": "Templated app profiles", "evidence": "median 40% boilerplate; 78 pairs Jaccard>=0.5, max 0.68; 5 intro templates cover 50/62; Version/Android 'Not verified' on 62/62", "fix": "Family hub consolidation; noindex low-evidence profiles; collapse empty facts grid"},
-    {"id": "H4", "severity": "high", "title": "Thin guides for YMYL topics", "evidence": "974/608/528/422 words; blog 445", "fix": "Expand to 1500-2000 words with recovery, state law, permission checks"},
-    {"id": "H5", "severity": "high", "title": "Unserved safe search intents", "evidence": "no withdrawal-problem, login-phishing, 'new yono app' or APK-download-intent content", "fix": "Add withdrawal/scam, login safety guides; retitle /apps/recent/"},
-    {"id": "M1", "severity": "medium", "title": "Raw autocomplete keyword lists on 56 profiles", "fix": "Convert to answered Q&A or remove"},
-    {"id": "M2", "severity": "medium", "title": "'Website confirmed' badge reads as endorsement next to Download", "fix": "Neutral 'Site found (operator unconfirmed)' label"},
-    {"id": "M3", "severity": "medium", "title": "Thin hubs", "evidence": "blog 42w, categories 58-156w, home 213w", "fix": "300-500 word category intros"},
-    {"id": "M4", "severity": "medium", "title": "Skewed internal linking", "evidence": "profiles min 3 inbound vs 62 for 789-jackpots; legal guide 7 inbound; blog post 1", "fix": "Family/category related links; link legal guide from every profile"},
-    {"id": "M5", "severity": "medium", "title": "Homepage counters render 0 without JS", "fix": "Server-render values"},
-    {"id": "M6", "severity": "medium", "title": "Single launch date on all pages", "fix": "Per-profile last-checked + changelog"},
-    {"id": "OP1", "severity": "high", "title": "Truncated category meta descriptions", "evidence": "/categories/rummy/, /categories/teen-patti/"},
-    {"id": "OP2", "severity": "high", "title": "Profile H1 = bare name on 62/62"},
-    {"id": "OP3", "severity": "high", "title": "Profile sections in spans; 26 H1->H3 skips"},
-    {"id": "OP4", "severity": "medium", "title": "Templated meta descriptions ('is searched as' 40/62, 'See what is known' 38/62)"},
-    {"id": "OP5", "severity": "medium", "title": "Meta/schema contradict page behaviour (no downloads, consent GA)"},
-    {"id": "OP6", "severity": "medium", "title": "Weak hub keyword targeting (/apps/recent/, category H1s, /blog/)"},
-    {"id": "OP7", "severity": "low", "title": "10 titles >60 chars, 3 descriptions >160, teen-patti category lacks ItemList"}
-  ]
+    {"id": "C1", "severity": "critical", "status": "new (replaces prev C1)", "title": "Referral monetisation of apps the site calls unsafe and prohibited; legal guide says sharing referral links may be advertising under s.6", "evidence": "legal guide lines 87, 97, 152; is-yono-rummy-safe verdict 'No... do not install'; /yono-rummy/ CTA to yonorummy065.com; 53/62 profiles, 686 links; 51/53 realMoney unknown", "fix": "Remove CTAs; or legal advice + remove from deposit-taking apps and from pages with withdrawal complaints"},
+    {"id": "C2", "severity": "critical", "status": "open, wider", "title": "CTAs go to unchecked and sometimes other-brand domains labelled 'operator's download site' beside 'Domain checked'", "evidence": "0/53 CTA hosts equal checked domain; jaiho-spin->rummyzip9.com, top-rummy->spinrummy.now, ind-rummy->slots-win.com, rummy77->mahagames-a.com, yono-arcade->yonoreferral1.com, jaiho-arcade->jaihoreferral8.com", "fix": "Remove; or verify each CTA host, drop mismatches, change microcopy"},
+    {"id": "H1", "severity": "high", "status": "new", "title": "Leftover download/independence contradictions", "evidence": "LegalNotice 'Downloads available' on 78 pages incl. APK and safety guides; withdrawal guide 'not connected to any app operator'; homepage 'Download apps directly'; footer 'download links'; 'Tips before you install'", "fix": "Remove banner from guides, fix copy"},
+    {"id": "H2", "severity": "high", "status": "open by design", "title": "No named author/reviewer on YMYL guides", "fix": "Named editor + legal reviewer"},
+    {"id": "H3", "severity": "high", "status": "improved", "title": "Templated profiles", "evidence": "14 pairs J>=0.5 (was 78); boilerplate 37%; intro template 58/62; 60/62 indexable", "fix": "Family hubs; noindex domain-only profiles; collapse Not-verified rows"},
+    {"id": "M1", "severity": "medium", "status": "open", "title": "Raw autocomplete query lists on profiles"},
+    {"id": "M2", "severity": "medium", "status": "open", "title": "Thin hubs/blog", "evidence": "home 218w, categories/rummy 143w, blog 351w"},
+    {"id": "M3", "severity": "medium", "status": "open", "title": "Templated meta descriptions with shared closing CTA", "evidence": "43/62 open 'is searched'; ~38/62 close 'See what is known/verified about'"},
+    {"id": "M4", "severity": "medium", "status": "new", "title": "/new-yono-games/ lists launch-day additions as 'new' with templated blurbs"},
+    {"id": "M5", "severity": "medium", "status": "open", "title": "Single launch date everywhere; no changelog"},
+    {"id": "L1", "severity": "low", "status": "new", "title": "Panel count badge inside H2 ('Yono Rummy7')"},
+    {"id": "L2", "severity": "low", "status": "new", "title": "RBI PDF cited via search snippet; unnamed 'legal commentators'"},
+    {"id": "L3", "severity": "low", "status": "open", "title": "Legal guide and blog densest (FRE 53 / 45.5)"},
+    {"id": "L4", "severity": "low", "status": "new", "title": "Privacy policy references internal docs/analytics.md; retention unstated"},
+    {"id": "L5", "severity": "low", "status": "open", "title": "Generic category H1s"}
+  ],
+  "resolved_since_previous": ["prev C1 deception (disclosure + rel=sponsored + policy rewrite)", "prev H2 privacy policy", "prev H4 guide depth", "prev H5 withdrawal/safety/new-games intents", "prev M5 counters", "prev OP2/OP3 headings", "prev OP5 schema/meta contradictions", "prev OP6 /apps/recent noindex + /new-yono-games/"]
 }
 ```

@@ -1,6 +1,35 @@
 # Action Plan: indyonorummy.com
 
-Audit score on 2 December 2026: **60/100**. Projected after Phases 1–3: **about 80**. Re-run the audit to confirm.
+The first audit (2 December 2026) scored **60/100**. The re-run after Phases 0–3 scored **76/100**; see [FULL-AUDIT-REPORT.md](FULL-AUDIT-REPORT.md). The first run is kept in [previous-run/](previous-run/).
+
+## Phase 5: from the re-run (2 December 2026)
+
+**Code: can be done now**
+1. Reword `src/components/LegalNotice.astro` ("Downloads available…") and show it only on app profiles, not on guides or policy pages.
+2. Remove "Download apps directly from each profile" from the homepage intro.
+3. Rename the profile panel "Tips before you install" to "Before you install anything".
+4. Fix `yono-withdrawal-problems.md:152`, which says "not connected to any app operator".
+5. Move the count badge out of the profile H2s, and add a space between the H1 name and its subtitle.
+6. Add an "Is there an official APK?" answer box under the profile H1.
+7. Add an SBI YONO note at the top of the withdrawal guide.
+8. Point the footer link to `/new-yono-games/` instead of `/apps/recent/`.
+9. Remove the noindex `/categories/teen-patti/` from llms.txt and add one-line app descriptions.
+10. Shorten the 20 titles that are over 60 characters and the 22 descriptions that are over 160.
+11. Vary the 43 profile descriptions that start "{APP} is searched as…".
+12. Lazy-load the homepage rail icons beyond the first row.
+13. Add `/.well-known/security.txt`.
+
+**Server and Cloudflare: the owner does these**
+- Send HSTS only once. Remove either the Cloudflare setting or the seo.conf header.
+- Turn off Cloudflare Scrape Shield → Email Address Obfuscation.
+- Nginx: `location ~ ^/apps/(?!recent/?$)([^/]+)/?$ { return 301 /$1/; }` and `location = /index.html { return 301 /; }`.
+- Purge Cloudflare, then check that `/_astro/*.js` returns `immutable`.
+- Bing Webmaster Tools: import from GSC, submit the sitemap, and enable IndexNow.
+
+**Owner decisions**
+- Keep or remove the referral buttons. The re-run rates this the main remaining blocker for trust and for AI citation.
+- Remove the 4 cross-brand buttons (jaiho-spin, ind-rummy, rummy77, top-rummy) and the 2 `*referral*` domains (yono-arcade, jaiho-arcade).
+- Name an author or reviewer. Create social profiles for `sameAs`.
 
 ## Status (2 December 2026)
 

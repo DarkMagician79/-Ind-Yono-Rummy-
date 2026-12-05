@@ -1,67 +1,66 @@
-# Performance / CWV Audit - indyonorummy.com (2026-12-02)
+# Performance / CWV Re-measurement - indyonorummy.com (2026-12-02, post-fix)
 
-Method: Lighthouse 13 (Chrome 158, headless) mobile + desktop on `/` (live), curl headers, static analysis of dist. No CrUX field data pulled; lab values only.
+Method: Lighthouse (npx, Node 22.23, mobile emulation, simulated slow 4G, headless, performance category only), live site. PSI API without a key returned HTTP 429, so local Lighthouse was used. Two runs per page, four for the homepage. No CrUX field data pulled; these are lab values only.
 
-## Score: 55/100 (mobile lab 47, desktop lab 100)
+## Score: 98/100 (mobile lab median; was 47 mobile / 55 overall)
 
-| Metric | Mobile (simulated slow 4G) | Desktop | Status |
+| Page | Runs (score) | Median score | LCP | TBT | CLS | FCP | Speed Index |
+|---|---|---|---|---|---|---|---|
+| Homepage `/` | 73*, 100, 100, 100 | 100 | 1.1 s | 30-40 ms | 0.011-0.024 | 1.1 s | 1.7 s |
+| `/yono-rummy/` (app) | 97, 100 | 97-100 | 0.9-1.0 s | 70-190 ms | 0 | 0.9-1.0 s | 1.6-2.2 s |
+| `/guides/is-yono-rummy-safe/` | 98, 100 | 98-100 | 0.9-1.0 s | 50-80 ms | 0 | 0.9-1.0 s | 1.2-3.7 s |
+
+*Run 1 on the homepage was an outlier (LCP 1.8 s, TBT 1,350 ms; main thread showed 1.7 s script plus 1.5 s style/layout, with GTM tasks of 580 and 467 ms). The next three runs were stable, so I treat it as a cold-start or CPU-contention artefact. It still shows that when the CPU is busy, the GTM idle-time load can land inside the load window. Treat TBT 30-1,350 ms as the observed range, with 30-40 ms typical.
+
+## Before vs. after (homepage, mobile)
+
+| Metric | Before (prior run) | After (median of 4) | Change |
 |---|---|---|---|
-| LCP | 8.5 s (score 0.02) | 0.3 s | Mobile FAIL |
-| INP | not measurable in lab; TBT 1,570 ms means at risk (est. 250-400 ms) | TBT 0 | Mobile at risk |
-| CLS | 0.071 | 0 | Pass (near limit) |
-| FCP | 1.2 s | 0.3 s | Pass |
-| TTFB | 120-180 ms | 140 ms | Pass |
-| Speed Index | 3.5 s | 0.9 s | Pass |
+| Performance score | 47 | 100 (73 in worst run) | +53 |
+| LCP | 8.5 s | 1.1 s (worst 1.8 s) | -7.4 s |
+| TBT | 1,570 ms | 30-40 ms (worst 1,350 ms) | -97% typical |
+| CLS | 0.071 | 0.011-0.024 | pass, well under 0.1 |
+| FCP | 1.2 s | 1.1 s | about equal |
+| Speed Index | 3.5 s | 1.7 s | -1.8 s |
+| Transfer size | 1,493 KiB | 286 KiB (first run) | -81% |
+| Requests | 24-32 | 24 | about equal |
+| DOM elements | 984 `<img>` site-wide, duplicated grids | 549 nodes | down |
 
-LCP breakdown (mobile): TTFB 179 ms, element render delay 827 ms. The LCP node is the hero `<p class="anim-fade">` lead paragraph (see Critical #2). The 1.24 MB logo.png also competes for bandwidth on the throttled profile.
+Core Web Vitals (lab): LCP pass, CLS pass on all three pages. INP cannot be measured in the lab. TBT is low (30-190 ms), so INP risk is low. The homepage outlier run is the only sign of risk.
 
-## Page weight (homepage, transfer)
-- Total 1,493 KiB mobile / 1,531 KiB desktop, 24-32 requests.
-- HTML 10.4 KB (br; 74 KB raw), CSS 10.1 KB (46 KB raw), site JS 1.5 KB (page.js), **logo.png 1,241 KB (about 81% of page)**, 12-18 app icons ~4-5 KB each WebP, GTM 184 KB, Cloudflare beacon 10 KB, GA collect 0.5 KB, favicon.svg 9 KB.
-- /yono-rummy/: 45.6 KB raw HTML, same CSS/logo, icons lazy. /apps/ is 139 KB raw HTML (/apps/recent 123 KB), still brotli-compressed.
-- dist total 5.9 MB: 87 html, 60 webp, 6 png, 3 js (fuse.js 26 KB only on search), 1 css.
+## Page weight and resources
+- Homepage: 286 KiB, 24 requests. Guide: 232 KiB, 10 requests. App page: 261 KiB, 17 requests.
+- The largest item on every page is now gtm.js (about 180 KiB), followed by about 10 KB each for the HTML, the CSS (`Base.CkIabsYX.css`) and one other 10 KB asset (the favicon.svg in the prior run).
+- `logo-76.webp` is 3,986 B with `Cache-Control: max-age=2592000` (30 days).
+- LCP breakdown (mobile): TTFB 167-332 ms, element render delay 841-997 ms on the first runs. The LCP element is text, so the load delay and duration are 0. Render delay is now the main LCP component, but the total is still near 1 s.
+- Main-thread cost on the app and guide pages is mostly first-party document work (1.5 s and 0.4 s of "own" time on the cold runs) and GTM (190-300 ms).
+- GTM is loaded in the Lighthouse run (deferred to idle), so it is still counted in TBT. It is no longer in the critical path before FCP/LCP.
 
-## Findings
+## Fix verification
+| Fix | Result |
+|---|---|
+| 1.36 MB logo replaced with logo-76.webp (4 KB) | Confirmed, 3,986 B. Main driver of the LCP drop and about 1.2 MB less transfer. |
+| GTM deferred to interaction or idle | Confirmed in effect: FCP/LCP no longer wait on it. It still loads during the Lighthouse window and costs 190-580 ms of tasks, so TBT depends on timing. |
+| Duplicate hero icon grid removed | Confirmed: DOM 549 on the homepage, 438-465 on the other pages. |
+| Hero entrance animations removed | Confirmed: LCP 1.1 s with no opacity gating. CLS dropped from 0.071 to about 0.01-0.02. |
+| `/_astro/` immutable cache | Confirmed: `Cache-Control: public, max-age=31536000, immutable`, `cf-cache-status: HIT`. |
 
-### Critical
-1. **/logo.png is 1,355,920 B (1254x1254 px) displayed at 38x38 px** in the header on every page. 1.24 MB per first visit, Lighthouse est. savings 1,212 KiB. Fix: export 76x76 (2x) WebP/AVIF or use SVG (~1-3 KB). Expected mobile LCP 8.5 s down to about 2-3 s.
-2. **Curly quotes in `src/pages/index.astro` lines 34-37 (hero)**: `class=”anim-fade eyebrow” style=”--i:0”`. Live HTML renders `<h1 class="”anim-fade" mt-2 text-[1.95rem] ...>`, so hero Tailwind and animation classes are broken attributes (mt-*, text sizes, text-ink-2, stagger delay `--i`). Lighthouse's LCP snippet shows the same malformed markup. Fix: replace ” with " on those 4 lines (`grep -n '=”' src`), rebuild, re-measure LCP element.
-
-### High
-3. **Mobile TBT 1,570 ms**; main thread: Style & Layout 1,438 ms, script eval 954 ms (GTM about 437 ms), Other 1,803 ms. The homepage emits the same 12 icons twice (64px and 72px variants) plus a 46px strip: 984 `<img>` across the site. Fix: render the icon grid once with responsive sizing; reduce DOM.
-4. **Hidden duplicate icon grids still fetch**: Lighthouse downloaded 12-18 icons on load. Use one grid; keep `loading=eager` only for visible above-fold icons; others lazy.
-5. **Entrance-animation gating**: `.js .stagger > *:not(.anim-bounce){opacity:0}` and `.anim-fade` (0.6 s plus --i x 70 ms delay, `both` fill) keep hero text at opacity 0 until the animation runs. The hero text is the LCP candidate, so LCP waits on it (827 ms render delay). Fix: no opacity entrance on above-fold LCP text (transform-only or none); limit `.stagger` hiding to below-fold content.
-6. **GTM third-party cost**: 184 KB, about 465 ms main thread, 75 KiB unused JS, plus GA collect and Cloudflare Insights beacon (10 KB) and cdn-cgi/rum. Load GTM on idle/first interaction (or 3 s timeout) and prune unused tags.
-
+## Remaining findings
 ### Medium
-7. **Caching headers not applied**: `public/_headers` is Netlify/Cloudflare-Pages syntax and ignored by Nginx. Live: HTML has no Cache-Control and cf-cache-status DYNAMIC, webp icons `max-age=14400` (4 h), logo.png 30 d. Add Nginx: `/_astro/` expires 1y immutable; images 30 d+; HTML must-revalidate plus a Cloudflare Cache Rule for HTML. The CSP/HSTS/security headers in `_headers` are likely not served either (verify with `curl -I`).
-8. **Render-blocking CSS**: one 10 KB (br) stylesheet; insight score 0.5. Inline critical CSS optional (about 100 ms mobile).
-9. **`@view-transition { navigation: auto }`** plus per-icon `view-transition-name` on app pages can delay paint of the next page on slow devices; consider scoping.
+1. **HTML is not cached at the edge**: `cf-cache-status: DYNAMIC` on `/`, and no Cache-Control on the HTML response. Add a Cloudflare Cache Rule for HTML or send `s-maxage` plus `stale-while-revalidate` from Nginx. TTFB is already 170-330 ms, so this is optional but would make it more stable.
+2. **Security headers still partial**: the response showed only HSTS and Referrer-Policy. No CSP or other headers from `public/_headers` (Netlify syntax, ignored by Nginx) appeared in the grep. Move them into `seo.conf` or Nginx.
+3. **GTM tail risk**: gtm.js is 180 KiB and produced 467-580 ms tasks in the one bad run. Consider a longer idle timeout (for example 3-4 s or first interaction only) and pruning unused tags.
+4. **Logo cache lifetime**: logo and icons are `max-age=2592000` (30 days) without `immutable`. Fine, but use hashed filenames or a longer TTL for static images.
 
 ### Low
-10. CLS 0.071: source is the absolute decorative blob in the hero (`div.pointer-events-none`, -left-24, 256 px). Add `contain: layout`. System fonts, so no font-swap shift.
-11. Infinite animations (button shimmer, `dl-cta` box-shadow pulse, `glow-pulse` on every hero icon, `anim-float`) repaint continuously; box-shadow animation is not compositor-only. Rendering cost 536 ms. Trim on mobile.
-12. Compression is fine: br on HTML (8,970 B of 74 KB), gzip on PNG; HTTP/3 advertised via alt-svc. Prefer WebP/AVIF over gzip'd PNG.
-13. Site JS is small (count-up/IO scripts 1.5 KB + 4.3 KB); INP risk comes from GTM and DOM size, not first-party code.
+5. App page TBT 190 ms in the first run vs 70 ms in the second: first-party document work (own time 1.5 s of cold main thread on the first run) varies with CPU load. Check view-transition and infinite animations (shimmer, glow-pulse, box-shadow pulse) for continuing paint cost.
+6. Alt text: the prior audit found all `<img>` with `alt=""`. This run did not re-check it (not a performance metric).
+7. `icon-512.png` (303 KB, manifest only) was not re-checked. It does not affect page load.
 
-## Images (score: 45/100)
+## Prioritised next steps
+1. Cache HTML at Cloudflare (Cache Rule) and move the security headers into Nginx.
+2. Push the GTM load to first interaction only (or a longer idle timeout) to remove the TBT outlier.
+3. Check the animations and view transitions if app-page TBT stays above 100 ms.
+4. Add CrUX or RUM field data once traffic allows. Lab scores here are from a fast developer machine with simulated throttling.
 
-| Check | Result |
-|---|---|
-| Formats | 60 app icons are WebP, 128x128, 2-7 KB each (excellent). PNG chrome: logo.png 1.36 MB, icon-512.png 303 KB, icon-192 52 KB, apple-touch-icon 46 KB, og-default.png 52 KB (1200x630, fine). |
-| Oversized | **logo.png 1254x1254 displayed at 38x38 (1.24 MB wasted).** icon-512.png 303 KB (manifest only; quantize to about 40 KB). Icons 128px shown at 46-84px (fine for 2x). |
-| width/height attrs | 984 of 984 `<img>` have both (CLS-safe). |
-| Lazy loading | Hero first 6 eager, rest lazy; app-page icons lazy. Good. Duplicate hidden grids undermine it. |
-| Alt text | **0 of 984 `<img>` have non-empty alt; all 984 are `alt=""`.** Fine for icons beside an app-name label in the same link, but the header logo and standalone/linked app icons need alt (e.g. "IndYonoRummy logo", "Yono Rummy app icon"). Lost image-search signal. |
-| srcset | None; unnecessary for fixed-size icons, but the logo needs a right-sized asset. |
-
-## Prioritised fix list
-1. Replace logo.png with about 76px WebP/SVG (-1.2 MB, mobile LCP -4 to -5 s).
-2. Fix curly quotes in index.astro hero.
-3. Remove opacity entrance animation from above-fold LCP text.
-4. Defer GTM to idle/interaction (TBT about -400 ms).
-5. De-duplicate hero icon grids and trim DOM.
-6. Fix Nginx cache headers and Cloudflare HTML caching; confirm security headers are actually served.
-7. Add meaningful alt text on linked/standalone images; compress icon-512.png.
-
-Raw Lighthouse JSON: C:\Users\R\AppData\Local\Temp\claude\eebc78689534fdb6\a44f8823-e365-4ab6-ac5c-a0bdc80175c5\scratchpad\m.json (mobile) and d.json (desktop).
+Raw Lighthouse JSON: C:\Users\R\AppData\Local\Temp\claude\eebc78689534fdb6\a44f8823-e365-4ab6-ac5c-a0bdc80175c5\scratchpad\new\ (home, home2-4, app, app2, guide, guide2).

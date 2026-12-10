@@ -12,6 +12,7 @@ export const orgLd = {
   image: { '@id': `${SITE.url}/#logo` },
   description: SITE.description,
   email: SITE.contactEmail,
+  sameAs: SITE.social.map((s) => s.url),
   contactPoint: { '@type': 'ContactPoint', contactType: 'editorial', email: SITE.contactEmail, url: abs('/contact/'), availableLanguage: ['en'] },
 };
 

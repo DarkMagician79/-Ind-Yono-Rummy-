@@ -1,0 +1,17 @@
+---
+// Floating social bar pinned to the right edge, vertically centred. Profiles come from SITE.social.
+import { SITE } from '@/lib/site';
+---
+<nav aria-label="Follow IndYonoRummy" class="fixed right-0 top-1/2 z-30 -translate-y-1/2">
+  <ul class="flex flex-col gap-2 rounded-l-xl border border-r-0 border-rule bg-forest-900/95 p-1.5 shadow-lg backdrop-blur">
+    {SITE.social.map((s) => (
+      <li>
+        <a href={s.url} target="_blank" rel="noopener me" data-nav="social" data-social={s.name.toLowerCase()}
+          aria-label={`${SITE.name} on ${s.name} (opens in a new tab)`} title={`${SITE.name} on ${s.name}`}
+          class="block rounded-full transition-transform hover:scale-110 focus-visible:scale-110">
+          <img src={s.icon} alt="" width="36" height="36" class="block h-9 w-9" decoding="async" />
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

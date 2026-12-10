@@ -8,6 +8,8 @@ export const SITE = {
   locale: 'en_IN',
   lang: 'en-IN',
   contactEmail: 'editorial@indyonorummy.com',
+  // Official social profiles. Drives the floating social bar and Organization `sameAs`.
+  social: [{ name: 'Telegram', url: 'https://t.me/IndYonorummy', icon: '/icons/social/telegram.webp' }],
   // Legal/editorial baseline used across pages. Update together with docs/content-publishing.md.
   legal: {
     actName: 'Promotion and Regulation of Online Gaming Act, 2025',

@@ -20,6 +20,7 @@ export async function getStaticPaths() {
 
 const { app } = Astro.props;
 const d = app.data;
+const ctaHost = d.downloadUrl ? new URL(d.downloadUrl).hostname.replace(/^www\./, '') : '';
 const category = (await getEntry(d.category))!;
 const all = await getCollection('apps');
 const cats = await getCollection('categories');
@@ -72,7 +73,7 @@ const td = 'px-3 py-2.5';
     <header class="mt-5 flex items-center gap-4">
       <AppTile id={app.id} name={d.name} alt={`${d.name} app logo`} size={84} icon={d.icon?.src} eager vt class="logo-glow" />
       <div class="min-w-0">
-        <h1 class="text-[1.9rem] leading-tight sm:text-[2.4rem]">{d.name}<span class="mt-1 block font-sans text-base font-normal text-ink-3 sm:text-lg">App download, legality &amp; risks</span></h1>
+        <h1 class="text-[1.9rem] leading-tight sm:text-[2.4rem]">{d.name}{" "}<span class="mt-1 block font-sans text-base font-normal text-ink-3 sm:text-lg">Who runs it, legality &amp; risks</span></h1>
         <p class="mt-2 flex flex-wrap items-center gap-2 text-sm text-ink-3">
           <StatusBadge status={d.verificationStatus} />
           <a href={`/categories/${category.id}/`} data-nav="profile-category">{category.data.short}</a>
@@ -84,8 +85,8 @@ const td = 'px-3 py-2.5';
       <div class="dl-cta mt-5 rounded-xl border border-emerald-700/30 bg-emerald-50 p-4">
         <div class="flex items-center gap-4">
           <div class="min-w-0 flex-1">
-            <p class="text-sm font-semibold text-emerald-700">Download available</p>
-            <p class="mt-0.5 text-xs text-ink-3">Opens the operator's download site. This is a <a href="/disclaimer/" class="text-ink-3">referral link</a>; we may earn if you sign up.</p>
+            <p class="text-sm font-semibold text-emerald-700">Third-party site · referral link</p>
+            <p class="mt-0.5 text-xs text-ink-3">Opens <strong class="font-semibold">{ctaHost}</strong>, a site we have not verified{d.website?.domain && ctaHost !== d.website.domain.replace(/^www\./, '') && <> (the domain we checked was {d.website.domain}, a different site)</>}. This is a <a href="/disclaimer/" class="text-ink-3">referral link</a>; we may earn if you sign up. <a href="#risks" class="text-ink-3">Read the risks first</a>.</p>
           </div>
           <a href={d.downloadUrl} target="_blank" rel="sponsored nofollow noopener noreferrer" class="btn btn-primary shrink-0 inline-flex items-center gap-2 !text-base" data-nav="get-app">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -161,7 +162,7 @@ const td = 'px-3 py-2.5';
             </Panel>
           )}
 
-          <Panel title={`Is ${d.name} safe? Tips before you install`}>
+          <Panel title={`Is ${d.name} safe? Risks to know first`} id="risks" open>
             <ul class="list-disc space-y-1.5 pl-5 text-[0.95rem] text-ink-2">
               <li>APK files from download sites skip Google Play's review and can carry malware that reads SMS one-time passwords.</li>
               <li>Never install an app sent to you as an APK on WhatsApp, Telegram or SMS.</li>

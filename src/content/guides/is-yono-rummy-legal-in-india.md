@@ -8,7 +8,7 @@ order: 2
 relatedApps: ["yono-rummy", "yono-games", "teen-patti-master"]
 faq:
   - q: "Can I be punished for playing Yono Rummy?"
-    a: "The offences in section 9 of the Act apply to people who offer online money games, advertise them, or process payments for them. None of them is framed against a person who only plays, and legal commentators read the Act the same way. However, money deposited in a prohibited app is not legally protected, and other laws, such as state gambling laws, can still apply."
+    a: "The offences in section 9 of the Act apply to people who offer online money games, advertise them, or process payments for them. None of them is framed against a person who only plays. However, money deposited in a prohibited app is not legally protected, and other laws, such as state gambling laws, can still apply."
   - q: "Is rummy a game of skill, so it is still allowed?"
     a: "Not when money is staked. Before 2025, courts treated rummy as mainly a game of skill. The 2025 Act defines an online money game as one played by paying fees or depositing money with an expectation of winnings, \"irrespective of whether such game is based on skill, chance, or both\". Free rummy with no deposits or cash prizes is not an online money game."
   - q: "Are the Google Play apps called Yono Rummy legal?"

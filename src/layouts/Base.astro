@@ -100,7 +100,8 @@ const gscToken = import.meta.env.PUBLIC_GSC_VERIFICATION ?? '';
     </main>
     <Footer />
     <MobileTabBar />
-    <SocialBar />
+    {/* Hidden on guides: they warn readers about Telegram-based scams, so a Telegram button there sends a mixed signal. */}
+    {!Astro.url.pathname.startsWith('/guides/') && <SocialBar />}
 
     <script>
       const w = window as any;

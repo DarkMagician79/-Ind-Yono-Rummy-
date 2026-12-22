@@ -5,20 +5,20 @@ interface Props { compact?: boolean }
 const { compact = false } = Astro.props;
 ---
 {compact ? (
-  <aside class="rounded-xl border border-emerald-700/30 bg-emerald-50 px-4 py-3 text-sm text-ink-2" aria-label="Downloads">
+  <aside class="rounded-xl border border-emerald-700/30 bg-emerald-50 px-4 py-3 text-sm text-ink-2" aria-label="Before you install">
     <span class="flex items-center gap-2">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-emerald-700" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      <span><strong class="text-emerald-700">Downloads available.</strong> Get the app directly from each profile page. <a href="/guides/yono-apk-safety-checklist/">APK safety tips</a></span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-emerald-700" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span><strong class="text-emerald-700">Before installing any Yono app,</strong> read our <a href="/guides/yono-apk-safety-checklist/">APK safety checklist</a>. Some profiles carry disclosed <a href="/disclaimer/">referral links</a>.</span>
     </span>
   </aside>
 ) : (
-  <aside class="rounded-xl border border-emerald-700/30 bg-emerald-50 px-5 py-4" aria-label="Downloads and legal">
+  <aside class="rounded-xl border border-emerald-700/30 bg-emerald-50 px-5 py-4" aria-label="Before you install, and the law">
     <p class="flex items-center gap-2 font-semibold text-emerald-700">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      Downloads available
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Before you install
     </p>
     <p class="mt-1 text-ink-2">
-      Use the "Get the App" button on each app's page to download directly.
+      Some app profiles carry disclosed referral links to third-party sites we have not verified.
       Sideloaded APKs carry malware risk — check our <a href="/guides/yono-apk-safety-checklist/">APK safety checklist</a> before installing.
     </p>
     <p class="mt-2 text-xs text-ink-3">

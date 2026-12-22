@@ -18,7 +18,7 @@ faq:
   - q: "Someone on Telegram says they can recover my money for a fee. Is it real?"
     a: "Treat it as a scam. Government help through 1930 and cybercrime.gov.in is free. Anyone who asks for an upfront payment to recover lost money should be reported as a fresh fraud."
   - q: "Will I get in trouble for reporting it?"
-    a: "Legal commentators note that the Online Gaming Act, 2025 penalises those who offer, advertise or facilitate online money games, not players. We cannot give legal advice on your situation; if you are worried, speak to a lawyer or legal aid service before you file."
+    a: "The offences in section 9 of the Online Gaming Act, 2025 apply to those who offer, advertise or facilitate online money games; none is framed against a person who only plays. We cannot give legal advice on your situation; if you are worried, speak to a lawyer or legal aid service before you file."
 sources:
   - title: "PIB (Ministry of Home Affairs): Strengthening the mechanism to deal with cyber frauds, 6 August 2024"
     url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2042130"
@@ -84,7 +84,7 @@ Probably not in any useful sense. A Telegram handle, WhatsApp number or "help" w
 
 Be careful with:
 
-- **Numbers found through a web search.** RBI's BE(A)WARE booklet on financial fraud warns that contact details shown on search engines are often altered by scammers to look genuine, and advises getting customer care details only from official websites. It also notes that genuine customer care numbers are not in the form of mobile numbers.
+- **Numbers found through a web search.** RBI's BE(A)WARE booklet on financial fraud (as quoted in search results; see the RBI press release in our sources) warns that contact details shown on search engines are often altered by scammers to look genuine, and advises getting customer care details only from official websites. It also notes that genuine customer care numbers are not in the form of mobile numbers.
 - **Requests for your UPI PIN, OTP, card details or screen sharing.** Do not share these with anyone who says they are arranging a refund. RBI's root-cause analysis of complaints found that customers sharing confidential information is one of the major causes of financial fraud.
 - **People who contact you first** after you post a complaint publicly, saying they are from the app, your bank, the police or "cyber cell".
 
@@ -141,7 +141,7 @@ Your best chance comes from reporting quickly on 1930 or cybercrime.gov.in with 
 
 Watch out for a second loss. People who have lost money are often targeted by "recovery agents", "cyber lawyers" or "refund cells" who find them through review sites, Telegram groups or social media posts. They may claim to be from the police, a bank or the government. Government reporting through 1930 and cybercrime.gov.in costs nothing. Anyone who asks for an upfront fee, your UPI PIN, an OTP or remote access to your phone to "recover" your money should be treated as a scammer and reported as a new complaint.
 
-Legal commentators note that the 2025 Act penalises those who offer, advertise or facilitate online money games and payment facilitators, not players. We are not lawyers and cannot advise on your individual case.
+The offences in section 9 of the 2025 Act apply to those who offer, advertise or facilitate online money games, including by processing payments; none is framed against a person who only plays (see our [legal explainer](/guides/is-yono-rummy-legal-in-india/)). We are not lawyers and cannot advise on your individual case.
 
 ## If this has hit you hard
 
@@ -149,4 +149,4 @@ Losing money this way is stressful, and it is common to feel ashamed or to want 
 
 Before you install any similar app again, read [Is Yono Rummy safe?](/guides/is-yono-rummy-safe/) for the checks we run on these apps.
 
-*This guide carries no download links. IndYonoRummy is an independent directory and is not connected to any app operator, bank, NPCI or government body.*
+*This guide carries no download links. IndYonoRummy is not run by any app operator, bank, NPCI or government body. Some app profiles on this site carry disclosed [referral links](/disclaimer/).*

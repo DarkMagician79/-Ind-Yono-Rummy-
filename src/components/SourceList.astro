@@ -4,6 +4,13 @@
 interface Props { sources: { title: string; url?: string; accessed?: string; kind?: string }[]; heading?: string; compact?: boolean }
 const { sources, heading = 'Sources', compact = false } = Astro.props;
 const UNLINKED = new Set(['apk-mirror', 'third-party-listing', 'search-snippet', 'store-unlinked', 'operator-site']);
+const KIND_NOTE: Record<string, string> = {
+  'third-party-listing': 'unverified listing, not linked',
+  'search-snippet': 'seen in search results only, not linked',
+  'apk-mirror': 'APK mirror, not linked',
+  'store-unlinked': 'store listing, not linked',
+  'operator-site': 'checked, not linked',
+};
 const host = (u: string) => new URL(u).hostname.replace(/^www\./, '');
 const hasUnlinked = sources.some((s) => s.kind && UNLINKED.has(s.kind));
 ---
@@ -18,12 +25,12 @@ const hasUnlinked = sources.some((s) => s.kind && UNLINKED.has(s.kind));
           {!s.url
             ? <span>{s.title}</span>
             : s.kind && UNLINKED.has(s.kind)
-            ? <span>{s.title} <span class="text-ink-3">({host(s.url)}, not linked)</span></span>
+            ? <span>{s.title} <span class="text-ink-3">({host(s.url)}, {KIND_NOTE[s.kind]})</span></span>
             : <a href={s.url} rel="nofollow noopener noreferrer" target="_blank">{s.title}</a>}
           {s.accessed && <span class="text-ink-3">: accessed {s.accessed}</span>}
         </li>
       ))}
     </ol>
-    {hasUnlinked && <p class="mt-2 text-xs text-ink-3">Sources marked "not linked" are third-party promotion sites. We cite them only to show where a name or claim appears.</p>}
+    {hasUnlinked && <p class="mt-2 text-xs text-ink-3">Sources marked "not linked" are cited as text only. Unverified listings and APK mirrors are third-party promotion sites: we cite them only to show where a name or claim appears, not as evidence that it is true.</p>}
   </section>
 )}

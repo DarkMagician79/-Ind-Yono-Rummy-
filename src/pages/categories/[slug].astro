@@ -16,12 +16,14 @@ const apps = (await getCollection('apps', (a) => a.data.category.id === cat.id))
   .sort((a, b) => Number(b.data.indexable) - Number(a.data.indexable) || a.data.name.localeCompare(b.data.name));
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Categories', href: '/categories/' }, { name: cat.data.short, href: `/categories/${cat.id}/` }];
 const reviewed = apps.filter((a) => a.data.indexable);
+// Rummy and teen patti are this site's focus, so only they use "Yono" in the title and H1; other categories get a plain label.
+const CARD_TITLE: Record<string, string> = { rummy: 'Yono Rummy Apps', 'teen-patti': 'Yono Teen Patti Apps' };
 // A category is indexed only when it lists at least one reviewed profile; otherwise it is a thin list of noindex pages.
 const indexable = reviewed.length > 0;
 const itemList = reviewed.length ? { '@type': 'ItemList', name: cat.data.name, numberOfItems: reviewed.length,
   itemListElement: reviewed.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: a.data.name, url: `https://indyonorummy.com/${a.id}/` })) } : null;
 ---
-<Base title={`${cat.data.short} Yono Apps: ${apps.length} Listed & Sourced`} index={indexable} description={`${cat.data.description.slice(0, 110)} ${apps.length} apps listed with sources.`.slice(0, 160)}
+<Base title={CARD_TITLE[cat.id] ? `${CARD_TITLE[cat.id]}: ${apps.length} Checked for Safety` : `${cat.data.short} Apps: Safety Notes on ${apps.length} Apps`} index={indexable} description={`${cat.data.description.slice(0, 110)} ${apps.length} apps listed with sources.`.slice(0, 160)}
   jsonLd={[breadcrumbLd(crumbs), itemList]}>
   <div class="wrap pt-6">
     <Breadcrumbs crumbs={crumbs} />
@@ -29,7 +31,7 @@ const itemList = reviewed.length ? { '@type': 'ItemList', name: cat.data.name, n
       <span class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">
         <CategoryIcon id={cat.id} size={30} />
       </span>
-      <h1 class="text-[1.8rem] sm:text-[2.2rem]">{cat.data.name}</h1>
+      <h1 class="text-[1.8rem] sm:text-[2.2rem]">{CARD_TITLE[cat.id] ?? cat.data.name}</h1>
     </div>
     <p class="mt-2 max-w-2xl text-ink-2">{cat.data.description}</p>
     <nav aria-label="Other categories" class="-mx-1 mt-5 flex gap-1.5 overflow-x-auto px-1 pb-1">

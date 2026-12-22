@@ -14,22 +14,22 @@ const indexed = apps.filter((a) => a.data.indexable);
 const index = apps.map((a) => ({ id: a.id, name: a.data.name, aliases: a.data.aliases, cat: catName[a.data.category.id] }));
 const itemList = {
   '@type': 'ItemList',
-  name: 'All Yono apps listed on IndYonoRummy',
+  name: 'Yono rummy, card and other apps listed on IndYonoRummy',
   // Only reviewed (indexable) profiles are listed in structured data.
   numberOfItems: indexed.length,
   itemListElement: indexed.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: a.data.name, url: `https://indyonorummy.com/${a.id}/` })),
 };
 ---
 <Base
-  title="All Yono Apps List: Rummy, Teen Patti, Slots (A–Z)"
-  description={`Searchable A–Z list of ${apps.length} Yono apps named on third-party lists, including Yono Rummy, Yono Games and Yono 777. Each entry shows its verification status and sources.`}
+  title="Yono Rummy & Card Apps: Full List (A–Z)"
+  description={`Searchable A–Z list of Yono Rummy, teen patti and other card apps, plus the other names on the same lists (${apps.length} in all). Each shows its verification status and sources.`}
   jsonLd={[breadcrumbLd(crumbs), itemList]}
 >
   <div class="wrap pt-6">
     <Breadcrumbs crumbs={crumbs} />
-    <h1 class="mt-3 text-[1.8rem] sm:text-[2.2rem]">All Yono apps</h1>
+    <h1 class="mt-3 text-[1.8rem] sm:text-[2.2rem]">Yono rummy, teen patti &amp; card apps</h1>
     <p class="mt-2 max-w-2xl text-ink-2">
-      Every app name we have seen on public “Yono” app lists, from A to Z. If a profile is marked <strong>Unverified</strong>, all we have confirmed is that the name appears on those lists.
+      Yono Rummy, teen patti and other card apps from A to Z, together with the slots, arcade and multi-game names that appear on the same public “Yono” lists. If a profile is marked <strong>Unverified</strong>, all we have confirmed is that the name appears on those lists.
     </p>
 
     <div class="mt-6 grid gap-8 lg:grid-cols-[1fr_300px]">

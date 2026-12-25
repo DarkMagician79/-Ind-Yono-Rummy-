@@ -1,0 +1,57 @@
+---
+// Homepage countdown to an upcoming app. The date is plain HTML; JS only runs the clock.
+// At zero the clock is replaced by a neutral message: we don't claim the app is live or link to it.
+interface Props { name: string; logo: string; releaseAt: string }
+const { name, logo, releaseAt } = Astro.props;
+const at = new Date(releaseAt);
+const date = at.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
+const time = at.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kolkata' });
+const units = [['d', 'Days'], ['h', 'Hours'], ['m', 'Mins'], ['s', 'Secs']];
+---
+<section aria-labelledby="release-h" class="border-b border-amber-500/40 bg-amber-50" data-countdown={at.toISOString()}>
+  <div class="wrap flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+    <div class="flex min-w-0 items-center gap-4">
+      <span class="relative shrink-0">
+        <img src={logo} alt={`${name} logo`} width="80" height="80" loading="eager" fetchpriority="high" decoding="async" class="logo-glow h-20 w-20 rounded-[22%]" />
+        <span class="absolute -right-3 -top-2 rounded-md bg-amber-500 px-1.5 py-0.5 text-[0.68rem] font-bold uppercase leading-tight text-forest-950" data-badge>New</span>
+      </span>
+      <div class="min-w-0">
+        <h2 id="release-h" class="text-2xl">{name}</h2>
+        <p class="text-sm text-ink-2"><span data-status>Expected release:</span> <time datetime={releaseAt} class="font-semibold text-cream">{date}, {time} IST</time></p>
+        <p class="mt-0.5 text-xs text-ink-3">18+ · Not yet reviewed by us · <a href="/responsible-gaming/">Play responsibly</a></p>
+      </div>
+    </div>
+    <div data-clock role="timer" aria-label={`Countdown to ${name} release`} class="grid shrink-0 grid-cols-4 gap-1.5 rounded-xl bg-amber-500 p-1.5 text-center text-forest-950 sm:w-72">
+      {units.map(([key, label]) => (
+        <div class="rounded-lg bg-amber-600 py-1.5">
+          <span data-unit={key} class="block text-2xl font-bold leading-none tabular-nums">--</span>
+          <span class="mt-1 block text-[0.7rem] font-semibold leading-none">{label}</span>
+        </div>
+      ))}
+    </div>
+    <noscript><style is:inline>[data-clock] { display: none !important; }</style></noscript>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-countdown]').forEach((box) => {
+    const target = Date.parse(box.dataset.countdown!);
+    const clock = box.querySelector<HTMLElement>('[data-clock]')!;
+    const unit = (k: string) => clock.querySelector<HTMLElement>(`[data-unit="${k}"]`)!;
+    const els = [unit('d'), unit('h'), unit('m'), unit('s')];
+    const tick = () => {
+      const left = Math.ceil((target - Date.now()) / 1000);
+      if (left <= 0) {
+        clock.remove();
+        box.querySelector('[data-badge]')!.remove();
+        box.querySelector('[data-status]')!.textContent = 'Scheduled release date reached:';
+        return;
+      }
+      [Math.floor(left / 86400), Math.floor(left / 3600) % 24, Math.floor(left / 60) % 60, left % 60]
+        .forEach((v, i) => { els[i].textContent = String(v).padStart(2, '0'); });
+      // Re-read the clock each time so throttled background tabs stay accurate.
+      setTimeout(tick, 1000 - (Date.now() % 1000));
+    };
+    tick();
+  });
+</script>

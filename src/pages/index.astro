@@ -5,6 +5,8 @@ import AppCard from '@/components/AppCard.astro';
 import AppLogoTile from '@/components/AppLogoTile.astro';
 import LegalNotice from '@/components/LegalNotice.astro';
 import CategoryIcon from '@/components/CategoryIcon.astro';
+import ReleaseCountdown from '@/components/ReleaseCountdown.astro';
+import { UPCOMING_RELEASE } from '@/data/upcoming-release';
 import { formatDate } from '@/lib/site';
 import { webPageLd } from '@/lib/schema';
 
@@ -30,6 +32,8 @@ const heroApps = HERO.map((id) => byId[id]).filter((a) => a?.data.icon);
   description="Independent checks on Yono Rummy, teen patti and other card apps in India: who runs each app, what we verified, the legal position, withdrawal problems and risks."
   jsonLd={[webPageLd({ href: '/', name: 'Yono Rummy: Is It Safe, Legal & Who Runs It?', description: 'Independent checks on Yono Rummy, teen patti and other card apps in India: who runs each app, what we verified, the legal position, withdrawal problems and risks.', dateModified: lastChecked })]}
 >
+  <ReleaseCountdown {...UPCOMING_RELEASE} />
+
   <!-- Hero: text first on phones, logo grid beside it on large screens. -->
   <section class="relative overflow-hidden border-b border-rule bg-gradient-to-b from-forest-800/60 to-paper">
     <div aria-hidden="true" class="suit-pattern pointer-events-none absolute inset-0"></div>

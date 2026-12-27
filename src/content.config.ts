@@ -55,6 +55,10 @@ const seo = z.object({
   topics: z.array(z.enum(SEO_TOPICS)).default([]),
   related: z.array(z.string()).default([]),
   note: z.string().optional(),
+  // Direct answers to the searches this profile actually gets (Search Console). Shown open, not folded away.
+  // Date the profile text was last edited. Separate from lastChecked, which means the app facts were re-checked.
+  updated: isoDate.optional(),
+  answers: z.array(z.object({ q: z.string(), a: z.string().min(60) })).default([]),
 });
 
 const apps = defineCollection({

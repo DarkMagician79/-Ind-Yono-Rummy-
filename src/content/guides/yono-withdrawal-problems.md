@@ -1,9 +1,9 @@
 ---
-title: "Yono Rummy Withdrawal Not Received? What to Do Now"
-description: "Withdrawal stuck in a Yono rummy or slots app? What to do first, how to report it on 1930 and cybercrime.gov.in, raise a UPI dispute, and avoid recovery scams."
+title: "Yono Rummy Withdrawal Failed or Pending? What to Do Now"
+description: "Yono withdrawal failed, pending or not received? What to do first, how to report it on 1930 and cybercrime.gov.in, raise a UPI dispute, and avoid recovery scams."
 answer: "Stop depositing money and do not pay any \"fee\", \"tax\" or \"unlock charge\" to release a withdrawal. Save your evidence, then report the loss on the National Cyber Crime Helpline 1930 or at cybercrime.gov.in, and raise a complaint with your bank or UPI app. Recovery is not guaranteed: money sent to an unlicensed operator is often not returned."
 published: "2026-12-02"
-updated: "2026-12-02"
+updated: "2026-12-27"
 order: 4
 relatedApps: ["yono-rummy", "yono-games", "money-rummy", "yono-arcade"]
 faq:
@@ -69,6 +69,20 @@ What we found when checking these apps for this directory points the same way:
 - **A consistent pattern in user reports.** Trustpilot hosts review pages for domains such as yonorummy.com and yonogames.com. Many of the reviews describe deposits that were never credited and withdrawals that were delayed or never arrived. These are unverified user reports, but the pattern is consistent (see the [Yono Rummy profile](/yono-rummy/)).
 
 A "processing" or "under review" label does not tell you anything about whether the money exists or will be paid. Treat it as unpaid until it is in your bank account.
+
+## What do "pending" and "failed" really mean?
+
+These words come from the app, not your bank. Only your bank or UPI statement shows whether money was sent.
+
+| The app says | What you actually know | What to do |
+|---|---|---|
+| **Pending** | You made a request, and nothing more | Screenshot it with the date. Don't deposit more to speed it up |
+| **Failed** | The app says it didn't pay you | Screenshot the reason and your balance. Don't pay a fee to retry |
+| **Success**, but no money arrived | Nothing, until it shows in your statement | Ask for the UTR number and give it to your bank to trace |
+
+If the app can't give you a UTR, assume the money hasn't been sent.
+
+You may be told your bank details were wrong. Check them once, but never share your PIN, OTP or card number to "fix" it. You enter a UPI PIN to pay someone, never to receive money.
 
 ## Should I pay a "fee" or "tax" to unlock my withdrawal?
 

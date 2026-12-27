@@ -63,7 +63,7 @@ const td = 'px-3 py-2.5';
   brandSuffix={!d.seo}
   description={description}
   index={d.indexable}
-  jsonLd={[breadcrumbLd(crumbs), appProfileLd({ name: d.name, description: d.description, href, lastChecked: d.lastChecked, storeListings: d.storeListings })]}
+  jsonLd={[breadcrumbLd(crumbs), appProfileLd({ name: d.name, description: d.description, href, lastChecked: d.seo?.updated ?? d.lastChecked, storeListings: d.storeListings })]}
   viewEvent={{ event: 'app_profile_view', app_id: app.id, app_category: category.id, verification_status: d.verificationStatus }}
 >
   <article class="wrap pt-5">
@@ -113,6 +113,19 @@ const td = 'px-3 py-2.5';
             </tbody>
           </table>
         </div>
+
+        {d.seo && d.seo.answers.length > 0 && (
+          <section class="mt-6" aria-labelledby="answers-h">
+            <h2 id="answers-h" class="text-xl">{d.name} APK questions, answered</h2>
+            {d.seo.answers.map((x) => (
+              <div class="mt-4">
+                <h3 class="font-sans text-base font-semibold text-cream">{x.q}</h3>
+                <p class="mt-1 text-[0.95rem] text-ink-2">{x.a}</p>
+              </div>
+            ))}
+            <p class="mt-4 text-sm"><a href="/guides/yono-apk-safety-checklist/" data-nav="profile-guide">How to check an APK before installing</a></p>
+          </section>
+        )}
 
         <!-- Everything else folds away to keep the page short. -->
         <div class="mt-5">

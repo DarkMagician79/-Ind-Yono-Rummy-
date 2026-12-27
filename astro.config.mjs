@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { readFileSync, readdirSync } from 'node:fs';
 
 // Profiles that are not editorially reviewed are noindex and must stay out of the sitemap.
-/** @type {{ id: string; indexable: boolean; category: string; lastChecked: string; addedOn: string }[]} */
+/** @type {{ id: string; indexable: boolean; category: string; lastChecked: string; addedOn: string; seo?: { updated?: string } }[]} */
 const apps = JSON.parse(readFileSync(new URL('./src/data/apps.json', import.meta.url), 'utf8'));
 const noindexPaths = new Set(
   apps.filter((a) => !a.indexable).map((a) => `/${a.id}/`)
@@ -17,7 +17,7 @@ for (const c of new Set(apps.map((a) => a.category))) if (!reviewedCats.has(c)) 
 // lastmod comes from real content dates only (never build time); hubs take their newest child's date.
 /** @type {Map<string, string>} */
 const lastmod = new Map();
-for (const a of apps) lastmod.set(`/${a.id}/`, a.lastChecked);
+for (const a of apps) lastmod.set(`/${a.id}/`, a.seo?.updated ?? a.lastChecked);
 for (const [dir, base] of [['guides', '/guides'], ['blog', '/blog']]) {
   const d = new URL(`./src/content/${dir}/`, import.meta.url);
   for (const f of readdirSync(d)) {

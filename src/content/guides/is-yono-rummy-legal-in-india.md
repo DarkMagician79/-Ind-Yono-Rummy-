@@ -3,7 +3,7 @@ title: "Is Yono Rummy Legal in India? The 2025 Act Explained"
 description: "What the Promotion and Regulation of Online Gaming Act, 2025 and the 2026 Rules mean for Yono Rummy and similar real-money apps, in plain language."
 answer: "Not as a real-money app. The Promotion and Regulation of Online Gaming Act, 2025 has been in force since 1 May 2026. Under it, any online game played by depositing money in the hope of winning more is an \"online money game\". Offering, advertising or facilitating one is prohibited across India, whether it is based on skill or chance. The Act penalises operators, advertisers and payment facilitators, not players. A free game with no deposits or cash prizes is not an online money game."
 published: "2026-12-01"
-updated: "2026-12-02"
+updated: "2026-12-27"
 order: 2
 relatedApps: ["yono-rummy", "yono-games", "teen-patti-master"]
 faq:
@@ -20,6 +20,10 @@ faq:
   - q: "Does the Act cover apps run from outside India?"
     a: "Yes. Section 1 says the Act applies to online money gaming services offered within India or operated from outside India. Sites and apps that break the prohibition can be blocked under the Information Technology Act, 2000."
 sources:
+  - title: "Verdictum: Supreme Court upholds Tamil Nadu and Karnataka laws banning online rummy and poker (2026 INSC 594)"
+    url: "https://www.verdictum.in/supreme-court/state-of-tamil-nadu-v-junglee-games-india-pvt-ltd-2026-insc-594-banning-online-rummy-poker-betting-gambling-1614987"
+    accessed: "2026-12-27"
+    kind: news
   - title: "The Promotion and Regulation of Online Gaming Act, 2025 (Act No. 32 of 2025), India Code"
     url: "https://www.indiacode.nic.in/bitstream/123456789/22148/1/a2025-32.pdf"
     accessed: "2026-12-01"
@@ -126,6 +130,8 @@ Nothing in the Rules creates a licence for real-money play. There is no registra
 **State gambling laws still exist alongside the central Act, and the Act says it applies in addition to them.** Where the two conflict, section 18 gives the central Act overriding effect to the extent of the inconsistency.
 
 PIB's explainer on the Bill noted that gambling and betting were "already restricted" under laws such as the Bharatiya Nyaya Sanhita, 2023 and various state laws, and that the Act was meant to close the gap for the online domain. In practice, there is now a nationwide floor: real-money online games are prohibited everywhere in India, whatever an individual state's law says. State law can add to that, not take it away.
+
+The Supreme Court has since confirmed that states can act too. On 27 May 2026, in *State of Tamil Nadu v. Junglee Games* (2026 INSC 594), it upheld the Tamil Nadu and Karnataka laws against online rummy and poker played for stakes. Our guide to [rummy banned states in India](/guides/rummy-banned-states-india/) sets out what each state did.
 
 ## How does this apply to "Yono Rummy"?
 

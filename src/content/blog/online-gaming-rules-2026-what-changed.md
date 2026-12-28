@@ -1,5 +1,6 @@
 ---
 title: "Online Gaming Rules 2026: What Changed for Yono Apps"
+brandSuffix: false
 description: "The 2026 Online Gaming Rules took effect on 1 May 2026. A dated summary of what changed, how blocking has continued, and what it means for Yono-style apps."
 answer: "On 1 May 2026, both the Promotion and Regulation of Online Gaming Act, 2025 and its Rules came into force, following notifications issued on 22 April 2026. Together they put the ban on online money games into operation. They set up the Online Gaming Authority of India under MeitY and made e-sports registration mandatory. Real-money Yono-style apps have no route to legal operation under this framework."
 published: "2026-12-01"

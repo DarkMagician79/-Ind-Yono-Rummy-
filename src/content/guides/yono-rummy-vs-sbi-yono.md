@@ -1,5 +1,6 @@
 ---
 title: "Is Yono Rummy an SBI App? Yono Games vs YONO by SBI"
+brandSuffix: false
 description: "Yono Rummy and Yono Games have no known connection to YONO by SBI. Why the names overlap, and how scammers exploit the confusion."
 answer: "No. YONO (\"You Only Need One\") is State Bank of India's banking app, published on Google Play by State Bank of India. We found no evidence linking Yono Rummy, Yono Games or any other \"Yono\" gaming app to SBI, and no source claiming SBI operates them."
 published: "2026-12-01"

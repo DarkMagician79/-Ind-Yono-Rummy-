@@ -118,6 +118,8 @@ const articleSource = z.object({
 
 const article = z.object({
   title: z.string().max(70),
+  /** false drops the " | IndYonoRummy" ending, for titles that would otherwise pass 65 characters. */
+  brandSuffix: z.boolean().default(true),
   description: z.string().min(70).max(165),
   answer: z.string().min(40), // The direct answer shown in the summary box (AEO/GEO).
   published: isoDate,

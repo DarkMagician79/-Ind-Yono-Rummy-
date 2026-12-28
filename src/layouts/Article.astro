@@ -25,7 +25,7 @@ const catName = Object.fromEntries(cats.map((c) => [c.id, c.data.short]));
 const related = d.relatedApps.map((r: { id: string }) => apps.find((a) => a.id === r.id)).filter(Boolean);
 const toc = headings.filter((h) => h.depth === 2);
 ---
-<Base title={d.title} description={d.description} ogType="article" published={d.published} updated={d.updated}
+<Base title={d.title} brandSuffix={d.brandSuffix} description={d.description} ogType="article" published={d.published} updated={d.updated}
   jsonLd={[breadcrumbLd(crumbs), articleLd({ title: d.title, description: d.description, published: d.published, updated: d.updated, href, author: d.author }), faqLd(d.faq)]}>
   <div class="wrap pt-6">
     <Breadcrumbs crumbs={crumbs} />

@@ -1,5 +1,6 @@
 ---
 title: "Rummy vs Teen Patti: Why Some \"Rummy\" Apps Aren't Rummy"
+brandSuffix: false
 description: "How 13-card Indian Rummy differs from three-card Teen Patti, and why some apps named Yono Rummy actually use Teen Patti rules."
 answer: "Indian Rummy is a 13-card game in which you form sequences and sets, and it needs at least one pure sequence. Teen Patti is a three-card comparison game with rounds of betting, using moves such as Blind, Chaal and Show. Both Google Play apps titled \"Yono Rummy\" that we checked describe three-card Teen Patti-style play, not rummy."
 published: "2026-12-01"

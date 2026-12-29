@@ -63,6 +63,10 @@ const gscToken = import.meta.env.PUBLIC_GSC_VERIFICATION ?? '';
 
     <script type="application/ld+json" set:html={graph(orgLd, websiteLd, ...jsonLd)} />
 
+    {/* Umami. data-domains: only the live site reports. data-exclude-search: /apps/ rewrites ?q= while typing, which
+        would otherwise count as extra page views. data-auto-buttons records clicks on buttons and links by label. */}
+    <script is:inline defer src="https://stats.ind1top.com/script.js" data-website-id="de20db4b-628c-453c-be94-0ca6daf7933e" data-auto-buttons="true" data-domains="indyonorummy.com" data-exclude-search="true"></script>
+
     <!-- Google Tag Manager -->
     <script is:inline define:vars={{ gtmId, viewEvent: viewEvent ?? null }}>
       window.dataLayer = window.dataLayer || [];

@@ -2,12 +2,13 @@
 import Page from '@/layouts/Page.astro';
 import { SITE } from '@/lib/site';
 ---
-<Page title="Privacy Policy" description="How IndYonoRummy handles personal data: Google Analytics via Google Tag Manager, no advertising cookies, and your rights under India's DPDP Act, 2023." updated="2026-12-01">
+<Page title="Privacy Policy" description="How IndYonoRummy handles personal data: Google Analytics via Google Tag Manager, no advertising cookies, and your rights under India's DPDP Act, 2023." updated="2026-12-29">
   <p>This policy explains what data <strong>indyonorummy.com</strong> collects and why. We have written it with India's Digital Personal Data Protection Act, 2023 in mind.</p>
   <h2>What we collect</h2>
   <ul>
     <li><strong>Server logs:</strong> our host may keep standard server logs (IP address, browser and time) for security and for diagnosing problems.</li>
     <li><strong>Analytics:</strong> every page loads Google Tag Manager and Google Analytics 4. These record pages viewed, searches made in our directory, categories selected, download-button clicks and approximate location. Google sets cookies for this.</li>
+    <li><strong>Umami analytics:</strong> every page also loads Umami from <code>stats.ind1top.com</code>. It records pages viewed, the page or site you came from, the labels of buttons and links you click, and your browser, device type, screen size, language and approximate location. It sets no cookies and does not receive your directory searches.</li>
     <li><strong>Referral links:</strong> when you use a "Get the App" button, the operator's site may record that you arrived through our referral code. That site's own privacy policy applies.</li>
     <li><strong>If you email us:</strong> your address and message, used only to reply.</li>
   </ul>
@@ -15,7 +16,7 @@ import { SITE } from '@/lib/site';
   <h2>Your choices</h2>
   <p>You can block analytics cookies in your browser settings or with a content blocker, and clear this site's data at any time. You may ask us to access, correct or erase personal data we hold about you by writing to <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.</p>
   <h2>Retention</h2>
-  <p>Analytics data is kept for the minimum retention period set in our Google Analytics configuration (see <code>docs/analytics.md</code> in our records). Emails are deleted once a matter is closed.</p>
+  <p>Analytics data is kept for the minimum retention period set in our Google Analytics configuration (see <code>docs/analytics.md</code> in our records). Umami statistics are stored separately on our analytics server. Emails are deleted once a matter is closed.</p>
   <h2>Children</h2>
   <p>This site provides information about apps rated 18+. It is not directed at children.</p>
   <h2>Changes</h2>
